@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2, History, Trash2, MessageSquarePlus, Bot, User, Send, FileText } from "lucide-react";
+import { Loader2, Wand2, History, Trash2, Bot, User, Send, FileText } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -19,10 +19,9 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { emergentInquiry, type EmergentInquiryInput, type EmergentInquiryOutput } from "@/ai/flows/emergent-inquiry";
+import { emergentInquiry, type EmergentInquiryOutput } from "@/ai/flows/emergent-inquiry";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -46,14 +45,19 @@ type HistoryItem = {
   timestamp: string;
 };
 
+type ActiveInquiry = {
+  id: string;
+  topic: string;
+  questions: string[];
+  conversation: ConversationMessage[];
+}
+
 export default function EmergentInquiryClient() {
-  const [questions, setQuestions] = useState<string[]>([]);
-  const [currentConversation, setCurrentConversation] = useState<ConversationMessage[]>([]);
+  const [activeInquiry, setActiveInquiry] = useState<ActiveInquiry | null>(null);
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [activeHistoryId, setActiveHistoryId] = useState<string | null>(null);
 
   useEffect(() => {
     const storedHistory = localStorage.getItem("emergentInquiryHistory");
@@ -62,18 +66,14 @@ export default function EmergentInquiryClient() {
     }
   }, []);
 
-  const saveToHistory = (topic: string, questions: string[], conversation: ConversationMessage[]) => {
+  const saveToHistory = (inquiry: ActiveInquiry) => {
     const newHistoryItem: HistoryItem = {
-      id: new Date().toISOString(),
-      topic,
-      questions,
-      conversation,
+      ...inquiry,
       timestamp: new Date().toLocaleString(),
     };
-    const updatedHistory = [newHistoryItem, ...history];
+    const updatedHistory = [newHistoryItem, ...history.filter(h => h.id !== inquiry.id)];
     setHistory(updatedHistory);
     localStorage.setItem("emergentInquiryHistory", JSON.stringify(updatedHistory));
-    setActiveHistoryId(newHistoryItem.id);
   };
   
   const updateHistoryConversation = (id: string, conversation: ConversationMessage[]) => {
@@ -86,9 +86,7 @@ export default function EmergentInquiryClient() {
 
   const clearHistory = () => {
     setHistory([]);
-    setQuestions([]);
-    setCurrentConversation([]);
-    setActiveHistoryId(null);
+    setActiveInquiry(null);
     form.reset();
     localStorage.removeItem("emergentInquiryHistory");
     toast({
@@ -106,13 +104,17 @@ export default function EmergentInquiryClient() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    setQuestions([]);
-    setCurrentConversation([]);
-    setActiveHistoryId(null);
+    setActiveInquiry(null);
     try {
-      const output = await emergentInquiry(values);
-      setQuestions(output.questions);
-      saveToHistory(values.topic, output.questions, []);
+      const output: EmergentInquiryOutput = await emergentInquiry(values);
+      const newInquiry: ActiveInquiry = {
+        id: new Date().toISOString(),
+        topic: values.topic,
+        questions: output.questions,
+        conversation: []
+      };
+      setActiveInquiry(newInquiry);
+      saveToHistory(newInquiry);
     } catch (error) {
       console.error(error);
       toast({
@@ -127,23 +129,27 @@ export default function EmergentInquiryClient() {
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!message.trim() || !activeHistoryId) return;
+    if (!message.trim() || !activeInquiry) return;
 
     const newConversation: ConversationMessage[] = [
-      ...currentConversation,
+      ...activeInquiry.conversation,
       { role: 'user', content: message }
     ];
     
-    setCurrentConversation(newConversation);
-    updateHistoryConversation(activeHistoryId, newConversation);
+    const updatedInquiry = { ...activeInquiry, conversation: newConversation };
+    setActiveInquiry(updatedInquiry);
+    updateHistoryConversation(activeInquiry.id, newConversation);
     setMessage('');
   }
 
   const loadFromHistory = (item: HistoryItem) => {
     form.setValue('topic', item.topic);
-    setQuestions(item.questions);
-    setCurrentConversation(item.conversation);
-    setActiveHistoryId(item.id);
+    setActiveInquiry({
+      id: item.id,
+      topic: item.topic,
+      questions: item.questions,
+      conversation: item.conversation,
+    });
   }
 
   return (
@@ -204,7 +210,7 @@ export default function EmergentInquiryClient() {
               <CardContent>
                 <ScrollArea className="h-[300px] pr-4">
                   {history.map((item) => (
-                    <div key={item.id} className={cn("p-2 mb-2 border rounded-md hover:bg-muted cursor-pointer", activeHistoryId === item.id && "bg-muted")} onClick={() => loadFromHistory(item)}>
+                    <div key={item.id} className={cn("p-2 mb-2 border rounded-md hover:bg-muted cursor-pointer", activeInquiry?.id === item.id && "bg-muted")} onClick={() => loadFromHistory(item)}>
                         <p className="font-medium text-sm truncate">{item.topic}</p>
                         <p className="text-xs text-muted-foreground">{item.timestamp}</p>
                     </div>
@@ -215,7 +221,7 @@ export default function EmergentInquiryClient() {
           )}
       </div>
       <div className="md:col-span-2">
-        {(questions.length > 0 || currentConversation.length > 0) && (
+        {activeInquiry ? (
             <Card className="h-full flex flex-col">
               <CardHeader>
                 <CardTitle className="font-headline">Knowledge-Building Dialogue</CardTitle>
@@ -224,7 +230,7 @@ export default function EmergentInquiryClient() {
               <CardContent className="flex-grow flex flex-col h-0">
                 <ScrollArea className="flex-grow pr-4 -mr-4 h-0">
                   <div className="space-y-4">
-                    {questions.length > 0 && (
+                    {activeInquiry.questions.length > 0 && (
                         <div className="flex items-start gap-3">
                             <Avatar className="h-8 w-8">
                                 <AvatarFallback><Bot /></AvatarFallback>
@@ -232,12 +238,12 @@ export default function EmergentInquiryClient() {
                             <div className="bg-muted rounded-lg p-3 space-y-2 flex-1">
                                 <p className="font-semibold text-sm">Here are my questions to start:</p>
                                 <ul className="list-decimal list-inside space-y-1 text-sm">
-                                    {questions.map((q, i) => <li key={i}>{q}</li>)}
+                                    {activeInquiry.questions.map((q, i) => <li key={i}>{q}</li>)}
                                 </ul>
                             </div>
                         </div>
                     )}
-                    {currentConversation.map((message, index) => (
+                    {activeInquiry.conversation.map((message, index) => (
                         <div
                         key={index}
                         className={cn(
@@ -278,18 +284,17 @@ export default function EmergentInquiryClient() {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         className="flex-grow"
-                        disabled={!activeHistoryId}
+                        disabled={!activeInquiry}
                     />
-                    <Button type="submit" size="icon" disabled={!activeHistoryId}>
+                    <Button type="submit" size="icon" disabled={!activeInquiry}>
                         <Send className="h-4 w-4" />
                     </Button>
                 </form>
               </CardContent>
             </Card>
-        )}
-        {questions.length === 0 && currentConversation.length === 0 && (
+        ) : (
             <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8 border rounded-lg">
-                <p>Your knowledge-building dialogue will appear here once you start an inquiry.</p>
+                <p>{isLoading ? "Generating inquiry..." : "Your knowledge-building dialogue will appear here once you start an inquiry."}</p>
             </div>
         )}
       </div>
