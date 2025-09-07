@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary, Blend } from "lucide-react"
+import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary, Blend, HelpCircle } from "lucide-react"
 
 import {
   Sidebar,
@@ -19,6 +19,7 @@ const menuItems = [
   { href: "/paradoxical-inquiry", label: "Paradoxical Inquiry", icon: Binary },
   { href: "/adaptive-anticipation", label: "Adaptive Anticipation", icon: Sparkles },
   { href: "/creative-synthesis", label: "Creative Synthesis", icon: Blend },
+  { href: "/emergent-inquiry", label: "Emergent Inquiry", icon: HelpCircle },
   { href: "/settings", label: "Settings", icon: Settings },
 ]
 
@@ -39,7 +40,7 @@ export function AppSidebar() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === item.href}
+                isActive={pathname.startsWith(item.href)}
                 tooltip={{ children: item.label, side: "right", align: "center" }}
               >
                 <Link href={item.href}>
