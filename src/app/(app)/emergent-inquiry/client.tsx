@@ -85,6 +85,10 @@ export default function EmergentInquiryClient() {
 
   const clearHistory = () => {
     setHistory([]);
+    setQuestions([]);
+    setCurrentConversation([]);
+    setActiveHistoryId(null);
+    form.reset();
     localStorage.removeItem("emergentInquiryHistory");
     toast({
       title: "History Cleared",
@@ -103,6 +107,7 @@ export default function EmergentInquiryClient() {
     setIsLoading(true);
     setQuestions([]);
     setCurrentConversation([]);
+    setActiveHistoryId(null);
     try {
       const output = await emergentInquiry(values);
       setQuestions(output.questions);
@@ -198,7 +203,7 @@ export default function EmergentInquiryClient() {
               <CardContent>
                 <ScrollArea className="h-[300px] pr-4">
                   {history.map((item) => (
-                    <div key={item.id} className="p-2 mb-2 border rounded-md hover:bg-muted cursor-pointer" onClick={() => loadFromHistory(item)}>
+                    <div key={item.id} className={cn("p-2 mb-2 border rounded-md hover:bg-muted cursor-pointer", activeHistoryId === item.id && "bg-muted")} onClick={() => loadFromHistory(item)}>
                         <p className="font-medium text-sm truncate">{item.topic}</p>
                         <p className="text-xs text-muted-foreground">{item.timestamp}</p>
                     </div>
@@ -220,8 +225,10 @@ export default function EmergentInquiryClient() {
                   <div className="space-y-4">
                     {questions.length > 0 && (
                         <div className="flex items-start gap-3">
-                            <Bot className="h-8 w-8 mt-1" />
-                            <div className="bg-muted rounded-lg p-3 space-y-2">
+                            <Avatar className="h-8 w-8">
+                                <AvatarFallback><Bot /></AvatarFallback>
+                            </Avatar>
+                            <div className="bg-muted rounded-lg p-3 space-y-2 flex-1">
                                 <p className="font-semibold text-sm">Here are my questions to start:</p>
                                 <ul className="list-decimal list-inside space-y-1 text-sm">
                                     {questions.map((q, i) => <li key={i}>{q}</li>)}
@@ -238,7 +245,9 @@ export default function EmergentInquiryClient() {
                         )}
                         >
                         {message.role === "bot" && (
-                            <Bot className="h-8 w-8" />
+                             <Avatar className="h-8 w-8">
+                               <AvatarFallback><Bot /></AvatarFallback>
+                            </Avatar>
                         )}
                         <div
                             className={cn(
@@ -251,7 +260,9 @@ export default function EmergentInquiryClient() {
                             <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                         </div>
                         {message.role === "user" && (
-                            <User className="h-8 w-8" />
+                            <Avatar className="h-8 w-8">
+                                <AvatarFallback><User /></AvatarFallback>
+                            </Avatar>
                         )}
                         </div>
                     ))}
@@ -284,3 +295,5 @@ export default function EmergentInquiryClient() {
     </div>
   );
 }
+
+    
