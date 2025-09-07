@@ -1,0 +1,188 @@
+"use client";
+
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Loader2, Send, Sparkles, User, Bot } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
+import { adaptiveAnticipation, type AdaptiveAnticipationOutput } from "@/ai/flows/adaptive-anticipation";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
+
+const formSchema = z.object({
+  message: z.string().min(1, { message: "Message cannot be empty." }),
+});
+
+type Message = {
+  role: "user" | "bot";
+  content: string;
+};
+
+export default function AdaptiveAnticipationClient() {
+  const [result, setResult] = useState<AdaptiveAnticipationOutput | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: { message: "" },
+  });
+
+  function onMessageSubmit(values: z.infer<typeof formSchema>) {
+    setMessages((prev) => [...prev, { role: "user", content: values.message }]);
+    form.reset();
+  }
+
+  async function onAnticipate() {
+    if (messages.length === 0) {
+      toast({
+        title: "Conversation is empty",
+        description: "Please send a few messages before anticipating.",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    setResult(null);
+
+    const interactionHistory = messages
+      .map((m) => `${m.role}: ${m.content}`)
+      .join("\n");
+
+    try {
+      const output = await adaptiveAnticipation({ interactionHistory });
+      setResult(output);
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: "An error occurred.",
+        description: "Failed to get anticipation. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="lg:col-span-2 space-y-4">
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-headline">Conversation</CardTitle>
+            <CardDescription>
+              Your dialogue shapes the AI's understanding.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="border rounded-lg p-4 h-[400px] flex flex-col">
+              <ScrollArea className="flex-grow h-0 pr-4">
+                <div className="space-y-4">
+                  {messages.length === 0 && (
+                     <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8">
+                        Start the conversation by typing a message below.
+                    </div>
+                  )}
+                  {messages.map((message, index) => (
+                    <div
+                      key={index}
+                      className={cn(
+                        "flex items-start gap-3",
+                        message.role === "user" ? "justify-end" : ""
+                      )}
+                    >
+                      {message.role === "bot" && (
+                        <Avatar className="h-8 w-8">
+                           <AvatarFallback><Bot /></AvatarFallback>
+                        </Avatar>
+                      )}
+                      <div
+                        className={cn(
+                          "rounded-lg px-3 py-2 max-w-[75%]",
+                          message.role === "user"
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted"
+                        )}
+                      >
+                        <p className="text-sm">{message.content}</p>
+                      </div>
+                       {message.role === "user" && (
+                        <Avatar className="h-8 w-8">
+                          <AvatarFallback><User /></AvatarFallback>
+                        </Avatar>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>
+              <Form {...form}>
+                <form
+                  onSubmit={form.handleSubmit(onMessageSubmit)}
+                  className="mt-4 flex items-center gap-2"
+                >
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem className="flex-grow">
+                        <FormControl>
+                          <Input placeholder="Type your message..." {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" size="icon">
+                    <Send className="h-4 w-4" />
+                  </Button>
+                </form>
+              </Form>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="lg:col-span-1 space-y-4">
+        <Button onClick={onAnticipate} disabled={isLoading || messages.length === 0} className="w-full">
+          {isLoading ? (
+            <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Anticipating...</>
+          ) : (
+            <><Sparkles className="mr-2 h-4 w-4" />Anticipate Needs</>
+          )}
+        </Button>
+
+        {result && (
+          <Card className="animate-fade-in">
+            <CardHeader>
+              <CardTitle className="font-headline">Anticipation Result</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <h3 className="font-semibold">Suggestions</h3>
+                <p className="text-muted-foreground whitespace-pre-wrap">{result.suggestions}</p>
+              </div>
+              <div>
+                <h3 className="font-semibold">Support Message</h3>
+                <p className="text-muted-foreground">{result.supportMessage}</p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}
