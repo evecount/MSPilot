@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2, History, Trash2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Loader2, Wand2, History, Trash2, MessageSquarePlus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 import { contextualUnderstanding, type ContextualUnderstandingInput, type ContextualUnderstandingOutput } from "@/ai/flows/contextual-understanding";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const formSchema = z.object({
   userInput: z.string().min(10, {
@@ -33,14 +35,20 @@ type HistoryItem = {
   input: ContextualUnderstandingInput;
   output: ContextualUnderstandingOutput;
   timestamp: string;
-  feedback?: "good" | "bad";
+  feedback?: {
+    emoji: string | null;
+    text: string;
+  };
 }
+
+const feedbackEmojis = ["👍", "👎", "🤯", "🤔", "😂"];
 
 export default function ContextualUnderstandingClient() {
   const [result, setResult] = useState<ContextualUnderstandingOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [feedbackText, setFeedbackText] = useState("");
 
   useEffect(() => {
     const storedHistory = localStorage.getItem("contextualUnderstandingHistory");
@@ -70,11 +78,17 @@ export default function ContextualUnderstandingClient() {
     });
   }
 
-  const handleFeedback = (id: string, feedback: "good" | "bad") => {
+  const handleFeedback = (id: string, emoji: string | null, text: string) => {
     const updatedHistory = history.map(item => {
       if (item.id === id) {
-        // If the same feedback is clicked again, remove it. Otherwise, set it.
-        return { ...item, feedback: item.feedback === feedback ? undefined : feedback };
+        const isSameEmoji = item.feedback?.emoji === emoji;
+        return { 
+          ...item, 
+          feedback: isSameEmoji && !text && !item.feedback?.text ? undefined : { 
+            emoji: isSameEmoji && !text && !item.feedback?.text ? null : emoji, 
+            text 
+          } 
+        };
       }
       return item;
     });
@@ -84,6 +98,7 @@ export default function ContextualUnderstandingClient() {
       title: "Feedback Submitted",
       description: "Thank you for your feedback!",
     });
+    setFeedbackText("");
   };
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -188,7 +203,7 @@ export default function ContextualUnderstandingClient() {
                   </Button>
                 </div>
                 <CardDescription>
-                  Review your past analyses.
+                  Review your past analyses and provide feedback.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -197,9 +212,12 @@ export default function ContextualUnderstandingClient() {
                     {history.map((item) => (
                       <AccordionItem value={item.id} key={item.id}>
                         <AccordionTrigger>
-                          <div className="text-sm text-left">
-                            <p className="font-medium truncate">Analysis for: "{item.input.userInput}"</p>
-                            <p className="text-xs text-muted-foreground">{item.timestamp}</p>
+                          <div className="text-sm text-left flex items-center gap-2">
+                             {item.feedback?.emoji && <span className="text-lg">{item.feedback.emoji}</span>}
+                            <div className="flex-1">
+                                <p className="font-medium truncate">Analysis for: "{item.input.userInput}"</p>
+                                <p className="text-xs text-muted-foreground">{item.timestamp}</p>
+                            </div>
                           </div>
                         </AccordionTrigger>
                         <AccordionContent className="space-y-4">
@@ -215,14 +233,52 @@ export default function ContextualUnderstandingClient() {
                             <h4 className="font-semibold text-sm">Semantic Meaning</h4>
                             <p className="text-sm text-muted-foreground">{item.output.semanticMeaning}</p>
                           </div>
-                           <div className="flex items-center gap-2 pt-2 border-t">
-                            <p className="text-xs text-muted-foreground">Was this response helpful?</p>
-                            <Button variant={item.feedback === 'good' ? 'secondary' : 'ghost'} size="icon" onClick={() => handleFeedback(item.id, 'good')}>
-                              <ThumbsUp className="h-4 w-4" />
-                            </Button>
-                            <Button variant={item.feedback === 'bad' ? 'secondary' : 'ghost'} size="icon" onClick={() => handleFeedback(item.id, 'bad')}>
-                              <ThumbsDown className="h-4 w-4" />
-                            </Button>
+                           {item.feedback?.text && (
+                            <div>
+                              <h4 className="font-semibold text-sm">Your Feedback</h4>
+                              <p className="text-sm text-muted-foreground whitespace-pre-wrap">{item.feedback.text}</p>
+                            </div>
+                          )}
+                          <div className="flex items-center gap-2 pt-2 border-t">
+                            <p className="text-xs text-muted-foreground">Rate this response:</p>
+                             <Popover>
+                              <PopoverTrigger asChild>
+                                 <Button variant="ghost" size="icon">
+                                  <MessageSquarePlus className="h-4 w-4" />
+                                </Button>
+                              </PopoverTrigger>
+                              <PopoverContent className="w-80">
+                                 <div className="grid gap-4">
+                                  <div className="space-y-2">
+                                    <h4 className="font-medium leading-none">Provide Feedback</h4>
+                                    <p className="text-sm text-muted-foreground">
+                                      Help me learn by rating this response.
+                                    </p>
+                                  </div>
+                                   <div className="flex items-center gap-2">
+                                    {feedbackEmojis.map(emoji => (
+                                      <Button 
+                                        key={emoji}
+                                        variant={item.feedback?.emoji === emoji ? 'secondary' : 'ghost'} 
+                                        size="icon" 
+                                        onClick={() => handleFeedback(item.id, emoji, item.feedback?.text || "")}
+                                        className="text-lg"
+                                      >
+                                        {emoji}
+                                      </Button>
+                                    ))}
+                                  </div>
+                                  <Textarea 
+                                    placeholder="Provide additional details..."
+                                    defaultValue={item.feedback?.text}
+                                    onChange={(e) => setFeedbackText(e.target.value)}
+                                  />
+                                  <Button onClick={() => handleFeedback(item.id, item.feedback?.emoji || null, feedbackText)}>
+                                    Submit
+                                  </Button>
+                                </div>
+                              </PopoverContent>
+                            </Popover>
                           </div>
                         </AccordionContent>
                       </AccordionItem>
@@ -236,3 +292,5 @@ export default function ContextualUnderstandingClient() {
     </div>
   );
 }
+
+    

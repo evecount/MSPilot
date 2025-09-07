@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Send, Sparkles, User, Bot, History, Trash2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Loader2, Send, Sparkles, User, Bot, History, Trash2, MessageSquarePlus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Textarea } from "@/components/ui/textarea";
 
 const formSchema = z.object({
   message: z.string().min(1, { message: "Message cannot be empty." }),
@@ -37,8 +40,13 @@ type HistoryItem = {
   input: AdaptiveAnticipationInput;
   output: AdaptiveAnticipationOutput;
   timestamp: string;
-  feedback?: "good" | "bad";
+  feedback?: {
+    emoji: string | null;
+    text: string;
+  };
 }
+
+const feedbackEmojis = ["👍", "👎", "🤯", "🤔", "😂"];
 
 export default function AdaptiveAnticipationClient() {
   const [result, setResult] = useState<AdaptiveAnticipationOutput | null>(null);
@@ -46,6 +54,7 @@ export default function AdaptiveAnticipationClient() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [feedbackText, setFeedbackText] = useState("");
 
   useEffect(() => {
     const storedHistory = localStorage.getItem("adaptiveAnticipationHistory");
@@ -75,11 +84,17 @@ export default function AdaptiveAnticipationClient() {
     });
   }
 
-  const handleFeedback = (id: string, feedback: "good" | "bad") => {
+  const handleFeedback = (id: string, emoji: string | null, text: string) => {
     const updatedHistory = history.map(item => {
       if (item.id === id) {
-        // If the same feedback is clicked again, remove it. Otherwise, set it.
-        return { ...item, feedback: item.feedback === feedback ? undefined : feedback };
+        const isSameEmoji = item.feedback?.emoji === emoji;
+        return { 
+          ...item, 
+          feedback: isSameEmoji && !text && !item.feedback?.text ? undefined : { 
+            emoji: isSameEmoji && !text && !item.feedback?.text ? null : emoji, 
+            text 
+          } 
+        };
       }
       return item;
     });
@@ -89,6 +104,7 @@ export default function AdaptiveAnticipationClient() {
       title: "Feedback Submitted",
       description: "Thank you for your feedback!",
     });
+    setFeedbackText("");
   };
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -253,7 +269,7 @@ export default function AdaptiveAnticipationClient() {
                 </Button>
               </div>
               <CardDescription>
-                Review your past anticipations.
+                Review your past anticipations and provide feedback.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -262,7 +278,8 @@ export default function AdaptiveAnticipationClient() {
                   {history.map((item) => (
                     <AccordionItem value={item.id} key={item.id}>
                       <AccordionTrigger>
-                        <div className="text-sm text-left">
+                        <div className="text-sm text-left flex items-center gap-2">
+                           {item.feedback?.emoji && <span className="text-lg">{item.feedback.emoji}</span>}
                           <p className="font-medium">Anticipation from {item.timestamp}</p>
                         </div>
                       </AccordionTrigger>
@@ -279,14 +296,52 @@ export default function AdaptiveAnticipationClient() {
                           <h4 className="font-semibold text-sm">Support Message</h4>
                           <p className="text-sm text-muted-foreground">{item.output.supportMessage}</p>
                         </div>
+                         {item.feedback?.text && (
+                          <div>
+                            <h4 className="font-semibold text-sm">Your Feedback</h4>
+                            <p className="text-sm text-muted-foreground whitespace-pre-wrap">{item.feedback.text}</p>
+                          </div>
+                        )}
                         <div className="flex items-center gap-2 pt-2 border-t">
-                          <p className="text-xs text-muted-foreground">Was this response helpful?</p>
-                          <Button variant={item.feedback === 'good' ? 'secondary' : 'ghost'} size="icon" onClick={() => handleFeedback(item.id, 'good')}>
-                            <ThumbsUp className="h-4 w-4" />
-                          </Button>
-                          <Button variant={item.feedback === 'bad' ? 'secondary' : 'ghost'} size="icon" onClick={() => handleFeedback(item.id, 'bad')}>
-                            <ThumbsDown className="h-4 w-4" />
-                          </Button>
+                           <p className="text-xs text-muted-foreground">Rate this response:</p>
+                           <Popover>
+                            <PopoverTrigger asChild>
+                               <Button variant="ghost" size="icon">
+                                <MessageSquarePlus className="h-4 w-4" />
+                              </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-80">
+                               <div className="grid gap-4">
+                                <div className="space-y-2">
+                                  <h4 className="font-medium leading-none">Provide Feedback</h4>
+                                  <p className="text-sm text-muted-foreground">
+                                    Help me learn by rating this response.
+                                  </p>
+                                </div>
+                                 <div className="flex items-center gap-2">
+                                  {feedbackEmojis.map(emoji => (
+                                    <Button 
+                                      key={emoji}
+                                      variant={item.feedback?.emoji === emoji ? 'secondary' : 'ghost'} 
+                                      size="icon" 
+                                      onClick={() => handleFeedback(item.id, emoji, item.feedback?.text || "")}
+                                      className="text-lg"
+                                    >
+                                      {emoji}
+                                    </Button>
+                                  ))}
+                                </div>
+                                <Textarea 
+                                  placeholder="Provide additional details..."
+                                  defaultValue={item.feedback?.text}
+                                  onChange={(e) => setFeedbackText(e.target.value)}
+                                />
+                                <Button onClick={() => handleFeedback(item.id, item.feedback?.emoji || null, feedbackText)}>
+                                  Submit
+                                </Button>
+                              </div>
+                            </PopoverContent>
+                          </Popover>
                         </div>
                       </AccordionContent>
                     </AccordionItem>
@@ -300,3 +355,5 @@ export default function AdaptiveAnticipationClient() {
     </div>
   );
 }
+
+    
