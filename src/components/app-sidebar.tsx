@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary } from "lucide-react"
+import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary, Blend } from "lucide-react"
 
 import {
   Sidebar,
@@ -18,6 +18,7 @@ const menuItems = [
   { href: "/contextual-understanding", label: "Contextual Understanding", icon: BrainCircuit },
   { href: "/paradoxical-inquiry", label: "Paradoxical Inquiry", icon: Binary },
   { href: "/adaptive-anticipation", label: "Adaptive Anticipation", icon: Sparkles },
+  { href: "/creative-synthesis", label: "Creative Synthesis", icon: Blend },
   { href: "/settings", label: "Settings", icon: Settings },
 ]
 

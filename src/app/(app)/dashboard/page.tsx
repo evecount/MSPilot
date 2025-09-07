@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, BrainCircuit, Sparkles, Binary } from 'lucide-react'
+import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { AppHeader } from '@/components/app-header'
@@ -23,6 +23,12 @@ const features = [
     title: 'Adaptive Anticipation',
     description: 'Foresee user requirements based on past interactions.',
     href: '/adaptive-anticipation',
+  },
+  {
+    icon: <Blend className="h-8 w-8 text-primary" />,
+    title: 'Creative Synthesis',
+    description: 'Synthesize novel ideas from a combination of distinct concepts.',
+    href: '/creative-synthesis',
   },
 ];
 
@@ -52,7 +58,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <Card key={feature.title} className="flex flex-col">
               <CardHeader>
