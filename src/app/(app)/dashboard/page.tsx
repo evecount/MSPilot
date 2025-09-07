@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, BrainCircuit, Sparkles, YinYang } from 'lucide-react'
+import { ArrowRight, BrainCircuit, Sparkles, Binary } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { AppHeader } from '@/components/app-header'
@@ -13,7 +13,7 @@ const features = [
     href: '/contextual-understanding',
   },
   {
-    icon: <YinYang className="h-8 w-8 text-primary" />,
+    icon: <Binary className="h-8 w-8 text-primary" />,
     title: 'Paradoxical Inquiry',
     description: 'Identify and explore inherent paradoxes to broaden perspectives.',
     href: '/paradoxical-inquiry',
