@@ -25,6 +25,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const formSchema = z.object({
   topic: z.string().min(10, {
@@ -295,5 +296,3 @@ export default function EmergentInquiryClient() {
     </div>
   );
 }
-
-    
