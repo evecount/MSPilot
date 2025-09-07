@@ -21,7 +21,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { useToast } from "@/hooks/use-toast";
 import { emergentInquiry, type EmergentInquiryOutput } from "@/ai/flows/emergent-inquiry";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -221,7 +220,11 @@ export default function EmergentInquiryClient() {
           )}
       </div>
       <div className="md:col-span-2">
-        {activeInquiry ? (
+        {isLoading ? (
+             <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8 border rounded-lg">
+                <p>Generating inquiry...</p>
+            </div>
+        ) : activeInquiry ? (
             <Card className="h-full flex flex-col">
               <CardHeader>
                 <CardTitle className="font-headline">Knowledge-Building Dialogue</CardTitle>
@@ -294,7 +297,7 @@ export default function EmergentInquiryClient() {
             </Card>
         ) : (
             <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8 border rounded-lg">
-                <p>{isLoading ? "Generating inquiry..." : "Your knowledge-building dialogue will appear here once you start an inquiry."}</p>
+                <p>Your knowledge-building dialogue will appear here once you start an inquiry.</p>
             </div>
         )}
       </div>
