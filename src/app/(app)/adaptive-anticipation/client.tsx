@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Send, Sparkles, User, Bot } from "lucide-react";
+import { Loader2, Send, Sparkles, User, Bot, History, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,10 +17,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { adaptiveAnticipation, type AdaptiveAnticipationOutput } from "@/ai/flows/adaptive-anticipation";
+import { adaptiveAnticipation, type AdaptiveAnticipationInput, type AdaptiveAnticipationOutput } from "@/ai/flows/adaptive-anticipation";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const formSchema = z.object({
   message: z.string().min(1, { message: "Message cannot be empty." }),
@@ -31,11 +32,47 @@ type Message = {
   content: string;
 };
 
+type HistoryItem = {
+  id: string;
+  input: AdaptiveAnticipationInput;
+  output: AdaptiveAnticipationOutput;
+  timestamp: string;
+}
+
 export default function AdaptiveAnticipationClient() {
   const [result, setResult] = useState<AdaptiveAnticipationOutput | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+
+  useEffect(() => {
+    const storedHistory = localStorage.getItem("adaptiveAnticipationHistory");
+    if (storedHistory) {
+      setHistory(JSON.parse(storedHistory));
+    }
+  }, []);
+
+  const saveToHistory = (input: AdaptiveAnticipationInput, output: AdaptiveAnticipationOutput) => {
+    const newHistoryItem: HistoryItem = {
+      id: new Date().toISOString(),
+      input,
+      output,
+      timestamp: new Date().toLocaleString(),
+    };
+    const updatedHistory = [newHistoryItem, ...history];
+    setHistory(updatedHistory);
+    localStorage.setItem("adaptiveAnticipationHistory", JSON.stringify(updatedHistory));
+  };
+
+  const clearHistory = () => {
+    setHistory([]);
+    localStorage.removeItem("adaptiveAnticipationHistory");
+    toast({
+      title: "History Cleared",
+      description: "Your adaptive anticipation history has been cleared.",
+    });
+  }
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -62,10 +99,13 @@ export default function AdaptiveAnticipationClient() {
     const interactionHistory = messages
       .map((m) => `${m.role}: ${m.content}`)
       .join("\n");
+    
+    const input = { interactionHistory };
 
     try {
-      const output = await adaptiveAnticipation({ interactionHistory });
+      const output = await adaptiveAnticipation(input);
       setResult(output);
+      saveToHistory(input, output);
     } catch (error) {
       console.error(error);
       toast({
@@ -179,6 +219,54 @@ export default function AdaptiveAnticipationClient() {
                 <h3 className="font-semibold">Support Message</h3>
                 <p className="text-muted-foreground">{result.supportMessage}</p>
               </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {history.length > 0 && (
+          <Card>
+            <CardHeader>
+              <div className="flex justify-between items-center">
+                <CardTitle className="font-headline flex items-center gap-2">
+                  <History className="h-5 w-5" />
+                  History
+                </CardTitle>
+                <Button variant="ghost" size="icon" onClick={clearHistory}>
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+              <CardDescription>
+                Review your past anticipations.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ScrollArea className="h-[200px] pr-4">
+                <Accordion type="single" collapsible>
+                  {history.map((item) => (
+                    <AccordionItem value={item.id} key={item.id}>
+                      <AccordionTrigger>
+                        <div className="text-sm text-left">
+                          <p className="font-medium">Anticipation from {item.timestamp}</p>
+                        </div>
+                      </AccordionTrigger>
+                      <AccordionContent className="space-y-4">
+                         <div>
+                          <h4 className="font-semibold text-sm">Interaction History</h4>
+                          <p className="text-sm text-muted-foreground whitespace-pre-wrap">{item.input.interactionHistory}</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-sm">Suggestions</h4>
+                          <p className="text-sm text-muted-foreground whitespace-pre-wrap">{item.output.suggestions}</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-sm">Support Message</h4>
+                          <p className="text-sm text-muted-foreground">{item.output.supportMessage}</p>
+                        </div>
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </ScrollArea>
             </CardContent>
           </Card>
         )}

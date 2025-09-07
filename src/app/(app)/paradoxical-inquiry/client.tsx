@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2 } from "lucide-react";
+import { Loader2, Wand2, History, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -16,9 +16,11 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { paradoxicalInquiry, type ParadoxicalInquiryOutput } from "@/ai/flows/paradoxical-inquiry";
+import { paradoxicalInquiry, type ParadoxicalInquiryInput, type ParadoxicalInquiryOutput } from "@/ai/flows/paradoxical-inquiry";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const formSchema = z.object({
   request: z.string().min(10, {
@@ -26,10 +28,46 @@ const formSchema = z.object({
   }),
 });
 
+type HistoryItem = {
+  id: string;
+  input: ParadoxicalInquiryInput;
+  output: ParadoxicalInquiryOutput;
+  timestamp: string;
+}
+
 export default function ParadoxicalInquiryClient() {
   const [result, setResult] = useState<ParadoxicalInquiryOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+
+  useEffect(() => {
+    const storedHistory = localStorage.getItem("paradoxicalInquiryHistory");
+    if (storedHistory) {
+      setHistory(JSON.parse(storedHistory));
+    }
+  }, []);
+
+  const saveToHistory = (input: ParadoxicalInquiryInput, output: ParadoxicalInquiryOutput) => {
+    const newHistoryItem: HistoryItem = {
+      id: new Date().toISOString(),
+      input,
+      output,
+      timestamp: new Date().toLocaleString(),
+    };
+    const updatedHistory = [newHistoryItem, ...history];
+    setHistory(updatedHistory);
+    localStorage.setItem("paradoxicalInquiryHistory", JSON.stringify(updatedHistory));
+  };
+  
+  const clearHistory = () => {
+    setHistory([]);
+    localStorage.removeItem("paradoxicalInquiryHistory");
+    toast({
+      title: "History Cleared",
+      description: "Your paradoxical inquiry history has been cleared.",
+    });
+  }
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -44,6 +82,7 @@ export default function ParadoxicalInquiryClient() {
     try {
       const output = await paradoxicalInquiry(values);
       setResult(output);
+      saveToHistory(values, output);
     } catch (error) {
       console.error(error);
       toast({
@@ -57,61 +96,109 @@ export default function ParadoxicalInquiryClient() {
   }
 
   return (
-    <div className="space-y-6">
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-          <FormField
-            control={form.control}
-            name="request"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Your Request or Idea</FormLabel>
-                <FormControl>
-                  <Textarea
-                    placeholder="Describe a goal, a desire, or a contradiction you're pondering..."
-                    className="min-h-[150px] resize-none"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <Button type="submit" disabled={isLoading}>
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Exploring...
-              </>
-            ) : (
-              <>
-                <Wand2 className="mr-2 h-4 w-4" />
-                Explore Paradox
-              </>
-            )}
-          </Button>
-        </form>
-      </Form>
+    <div className="grid md:grid-cols-2 gap-6">
+      <div className="space-y-6">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="request"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Your Request or Idea</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Describe a goal, a desire, or a contradiction you're pondering..."
+                      className="min-h-[150px] resize-none"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Exploring...
+                </>
+              ) : (
+                <>
+                  <Wand2 className="mr-2 h-4 w-4" />
+                  Explore Paradox
+                </>
+              )}
+            </Button>
+          </form>
+        </Form>
 
-      {result && (
-        <div className="grid gap-4 md:grid-cols-1">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline">Paradox Exploration</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <h3 className="font-semibold">Identified Paradox</h3>
-                <p className="text-muted-foreground">{result.paradoxIdentification}</p>
-              </div>
-              <div>
-                <h3 className="font-semibold">Exploration & New Perspectives</h3>
-                <p className="text-muted-foreground">{result.paradoxExploration}</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
+        {result && (
+          <div className="grid gap-4 md:grid-cols-1 animate-fade-in">
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline">Paradox Exploration</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h3 className="font-semibold">Identified Paradox</h3>
+                  <p className="text-muted-foreground">{result.paradoxIdentification}</p>
+                </div>
+                <div>
+                  <h3 className="font-semibold">Exploration & New Perspectives</h3>
+                  <p className="text-muted-foreground">{result.paradoxExploration}</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </div>
+      <div>
+        {history.length > 0 && (
+            <Card>
+              <CardHeader>
+                <div className="flex justify-between items-center">
+                  <CardTitle className="font-headline flex items-center gap-2">
+                    <History className="h-5 w-5" />
+                    History
+                  </CardTitle>
+                  <Button variant="ghost" size="icon" onClick={clearHistory}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+                <CardDescription>
+                  Review your past inquiries.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ScrollArea className="h-[400px] pr-4">
+                  <Accordion type="single" collapsible>
+                    {history.map((item) => (
+                      <AccordionItem value={item.id} key={item.id}>
+                        <AccordionTrigger>
+                          <div className="text-sm text-left">
+                            <p className="font-medium truncate">Inquiry for: "{item.input.request}"</p>
+                            <p className="text-xs text-muted-foreground">{item.timestamp}</p>
+                          </div>
+                        </AccordionTrigger>
+                        <AccordionContent className="space-y-4">
+                          <div>
+                            <h4 className="font-semibold text-sm">Identified Paradox</h4>
+                            <p className="text-sm text-muted-foreground">{item.output.paradoxIdentification}</p>
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-sm">Exploration & New Perspectives</h4>
+                            <p className="text-sm text-muted-foreground">{item.output.paradoxExploration}</p>
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </ScrollArea>
+              </CardContent>
+            </Card>
+          )}
+      </div>
     </div>
   );
 }
