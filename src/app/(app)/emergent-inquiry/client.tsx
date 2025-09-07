@@ -103,7 +103,6 @@ export default function EmergentInquiryClient() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
-    setActiveInquiry(null);
     try {
       const output: EmergentInquiryOutput = await emergentInquiry(values);
       const newInquiry: ActiveInquiry = {
@@ -222,7 +221,10 @@ export default function EmergentInquiryClient() {
       <div className="md:col-span-2">
         {isLoading ? (
              <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8 border rounded-lg">
-                <p>Generating inquiry...</p>
+                <div className="flex flex-col items-center gap-2">
+                    <Loader2 className="h-8 w-8 animate-spin" />
+                    <p>Generating inquiry...</p>
+                </div>
             </div>
         ) : activeInquiry ? (
             <Card className="h-full flex flex-col">
