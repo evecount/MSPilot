@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2, History, Trash2 } from "lucide-react";
+import { Loader2, Wand2, History, Trash2, ThumbsUp, ThumbsDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +33,7 @@ type HistoryItem = {
   input: ParadoxicalInquiryInput;
   output: ParadoxicalInquiryOutput;
   timestamp: string;
+  feedback?: "good" | "bad";
 }
 
 export default function ParadoxicalInquiryClient() {
@@ -68,6 +69,22 @@ export default function ParadoxicalInquiryClient() {
       description: "Your paradoxical inquiry history has been cleared.",
     });
   }
+
+  const handleFeedback = (id: string, feedback: "good" | "bad") => {
+    const updatedHistory = history.map(item => {
+      if (item.id === id) {
+        // If the same feedback is clicked again, remove it. Otherwise, set it.
+        return { ...item, feedback: item.feedback === feedback ? undefined : feedback };
+      }
+      return item;
+    });
+    setHistory(updatedHistory);
+    localStorage.setItem("paradoxicalInquiryHistory", JSON.stringify(updatedHistory));
+    toast({
+      title: "Feedback Submitted",
+      description: "Thank you for your feedback!",
+    });
+  };
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -189,6 +206,15 @@ export default function ParadoxicalInquiryClient() {
                           <div>
                             <h4 className="font-semibold text-sm">Exploration & New Perspectives</h4>
                             <p className="text-sm text-muted-foreground">{item.output.paradoxExploration}</p>
+                          </div>
+                          <div className="flex items-center gap-2 pt-2 border-t">
+                            <p className="text-xs text-muted-foreground">Was this response helpful?</p>
+                            <Button variant={item.feedback === 'good' ? 'secondary' : 'ghost'} size="icon" onClick={() => handleFeedback(item.id, 'good')}>
+                              <ThumbsUp className="h-4 w-4" />
+                            </Button>
+                            <Button variant={item.feedback === 'bad' ? 'secondary' : 'ghost'} size="icon" onClick={() => handleFeedback(item.id, 'bad')}>
+                              <ThumbsDown className="h-4 w-4" />
+                            </Button>
                           </div>
                         </AccordionContent>
                       </AccordionItem>

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2, Plus, X, Lightbulb, GalleryVertical, BookOpen, History, Trash2 } from "lucide-react";
+import { Loader2, Wand2, Plus, X, Lightbulb, GalleryVertical, BookOpen, History, Trash2, ThumbsUp, ThumbsDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +34,7 @@ type HistoryItem = {
   input: CreativeSynthesisInput;
   output: CreativeSynthesisOutput;
   timestamp: string;
+  feedback?: "good" | "bad";
 }
 
 export default function CreativeSynthesisClient() {
@@ -69,6 +70,22 @@ export default function CreativeSynthesisClient() {
       description: "Your creative synthesis history has been cleared.",
     });
   }
+
+  const handleFeedback = (id: string, feedback: "good" | "bad") => {
+    const updatedHistory = history.map(item => {
+      if (item.id === id) {
+        // If the same feedback is clicked again, remove it. Otherwise, set it.
+        return { ...item, feedback: item.feedback === feedback ? undefined : feedback };
+      }
+      return item;
+    });
+    setHistory(updatedHistory);
+    localStorage.setItem("creativeSynthesisHistory", JSON.stringify(updatedHistory));
+    toast({
+      title: "Feedback Submitted",
+      description: "Thank you for your feedback!",
+    });
+  };
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -260,6 +277,15 @@ export default function CreativeSynthesisClient() {
                         <div>
                           <h4 className="font-semibold text-sm">Explanation</h4>
                           <p className="text-sm text-muted-foreground whitespace-pre-wrap">{item.output.explanation}</p>
+                        </div>
+                        <div className="flex items-center gap-2 pt-2 border-t">
+                          <p className="text-xs text-muted-foreground">Was this response helpful?</p>
+                          <Button variant={item.feedback === 'good' ? 'secondary' : 'ghost'} size="icon" onClick={() => handleFeedback(item.id, 'good')}>
+                            <ThumbsUp className="h-4 w-4" />
+                          </Button>
+                          <Button variant={item.feedback === 'bad' ? 'secondary' : 'ghost'} size="icon" onClick={() => handleFeedback(item.id, 'bad')}>
+                            <ThumbsDown className="h-4 w-4" />
+                          </Button>
                         </div>
                       </AccordionContent>
                     </AccordionItem>
