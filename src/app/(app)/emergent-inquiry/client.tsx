@@ -103,6 +103,7 @@ export default function EmergentInquiryClient() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
+    setActiveInquiry(null);
     try {
       const output: EmergentInquiryOutput = await emergentInquiry(values);
       const newInquiry: ActiveInquiry = {
@@ -219,89 +220,91 @@ export default function EmergentInquiryClient() {
           )}
       </div>
       <div className="md:col-span-2">
-        {isLoading ? (
-             <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8 border rounded-lg">
-                <div className="flex flex-col items-center gap-2">
-                    <Loader2 className="h-8 w-8 animate-spin" />
-                    <p>Generating inquiry...</p>
-                </div>
-            </div>
-        ) : activeInquiry ? (
-            <Card className="h-full flex flex-col">
-              <CardHeader>
-                <CardTitle className="font-headline">Knowledge-Building Dialogue</CardTitle>
-                <CardDescription>Answer my questions to build the knowledge base.</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-grow flex flex-col h-0">
-                <ScrollArea className="flex-grow pr-4 -mr-4 h-0">
-                  <div className="space-y-4">
-                    {activeInquiry.questions.length > 0 && (
-                        <div className="flex items-start gap-3">
-                            <Avatar className="h-8 w-8">
-                                <AvatarFallback><Bot /></AvatarFallback>
-                            </Avatar>
-                            <div className="bg-muted rounded-lg p-3 space-y-2 flex-1">
-                                <p className="font-semibold text-sm">Here are my questions to start:</p>
-                                <ul className="list-decimal list-inside space-y-1 text-sm">
-                                    {activeInquiry.questions.map((q, i) => <li key={i}>{q}</li>)}
-                                </ul>
-                            </div>
-                        </div>
-                    )}
-                    {activeInquiry.conversation.map((message, index) => (
-                        <div
-                        key={index}
-                        className={cn(
-                            "flex items-start gap-3",
-                            message.role === "user" ? "justify-end" : ""
-                        )}
-                        >
-                        {message.role === "bot" && (
-                             <Avatar className="h-8 w-8">
-                               <AvatarFallback><Bot /></AvatarFallback>
-                            </Avatar>
-                        )}
-                        <div
-                            className={cn(
-                            "rounded-lg px-3 py-2 max-w-[85%]",
-                            message.role === "user"
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted"
-                            )}
-                        >
-                            <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                        </div>
-                        {message.role === "user" && (
-                            <Avatar className="h-8 w-8">
-                                <AvatarFallback><User /></AvatarFallback>
-                            </Avatar>
-                        )}
-                        </div>
-                    ))}
+        <Card className="h-full flex flex-col">
+          <CardHeader>
+            <CardTitle className="font-headline">Knowledge-Building Dialogue</CardTitle>
+            <CardDescription>Answer my questions to build the knowledge base.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-grow flex flex-col h-0">
+          {isLoading ? (
+              <div className="flex flex-1 items-center justify-center text-muted-foreground text-center p-8">
+                  <div className="flex flex-col items-center gap-2">
+                      <Loader2 className="h-8 w-8 animate-spin" />
+                      <p>Generating inquiry...</p>
                   </div>
-                </ScrollArea>
-                <form
-                    onSubmit={handleSendMessage}
-                    className="mt-4 flex items-center gap-2 border-t pt-4"
-                >
-                    <Input 
-                        placeholder="Answer my questions here..."
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        className="flex-grow"
-                        disabled={!activeInquiry}
-                    />
-                    <Button type="submit" size="icon" disabled={!activeInquiry}>
-                        <Send className="h-4 w-4" />
-                    </Button>
-                </form>
-              </CardContent>
-            </Card>
-        ) : (
-            <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8 border rounded-lg">
-                <p>Your knowledge-building dialogue will appear here once you start an inquiry.</p>
-            </div>
-        )}
+              </div>
+          ) : activeInquiry ? (
+            <>
+              <ScrollArea className="flex-grow pr-4 -mr-4 h-0">
+                <div className="space-y-4">
+                  {activeInquiry.questions.length > 0 && (
+                      <div className="flex items-start gap-3">
+                          <Avatar className="h-8 w-8">
+                              <AvatarFallback><Bot /></AvatarFallback>
+                          </Avatar>
+                          <div className="bg-muted rounded-lg p-3 space-y-2 flex-1">
+                              <p className="font-semibold text-sm">Here are my questions to start:</p>
+                              <ul className="list-decimal list-inside space-y-1 text-sm">
+                                  {activeInquiry.questions.map((q, i) => <li key={i}>{q}</li>)}
+                              </ul>
+                          </div>
+                      </div>
+                  )}
+                  {activeInquiry.conversation.map((message, index) => (
+                      <div
+                      key={index}
+                      className={cn(
+                          "flex items-start gap-3",
+                          message.role === "user" ? "justify-end" : ""
+                      )}
+                      >
+                      {message.role === "bot" && (
+                            <Avatar className="h-8 w-8">
+                              <AvatarFallback><Bot /></AvatarFallback>
+                          </Avatar>
+                      )}
+                      <div
+                          className={cn(
+                          "rounded-lg px-3 py-2 max-w-[85%]",
+                          message.role === "user"
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-muted"
+                          )}
+                      >
+                          <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                      </div>
+                      {message.role === "user" && (
+                          <Avatar className="h-8 w-8">
+                              <AvatarFallback><User /></AvatarFallback>
+                          </Avatar>
+                      )}
+                      </div>
+                  ))}
+                </div>
+              </ScrollArea>
+              <form
+                  onSubmit={handleSendMessage}
+                  className="mt-4 flex items-center gap-2 border-t pt-4"
+              >
+                  <Input 
+                      placeholder="Answer my questions here..."
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      className="flex-grow"
+                      disabled={!activeInquiry}
+                  />
+                  <Button type="submit" size="icon" disabled={!activeInquiry}>
+                      <Send className="h-4 w-4" />
+                  </Button>
+              </form>
+            </>
+          ) : (
+              <div className="flex flex-1 items-center justify-center text-muted-foreground text-center p-8">
+                  <p>Your knowledge-building dialogue will appear here once you start an inquiry.</p>
+              </div>
+          )}
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
