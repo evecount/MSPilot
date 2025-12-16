@@ -3,7 +3,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Info, Ruler, BookText, GitCompare } from "lucide-react"
+import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Info, Ruler, BookText, GitCompare, CaseSensitive } from "lucide-react"
 
 import {
   Sidebar,
@@ -24,6 +24,7 @@ const menuItems = [
   { href: "/emergent-inquiry", label: "Emergent Inquiry", icon: HelpCircle },
   { href: "/serendipity-engine", label: "Serendipity Engine", icon: RefreshCw },
   { href: "/dimensional-analysis", label: "Dimensional Analysis", icon: Ruler },
+  { href: "/case-studies", label: "Case Studies", icon: BookText },
   { href: "/whitepaper", label: "White Paper", icon: BookText },
   { href: "/about", label: "About", icon: Info },
   { href: "/settings", label: "Settings", icon: Settings },
@@ -61,3 +62,5 @@ export function AppSidebar() {
     </Sidebar>
   )
 }
+
+    
