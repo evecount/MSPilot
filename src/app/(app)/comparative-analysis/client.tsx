@@ -56,15 +56,16 @@ export default function ComparativeAnalysisClient() {
     },
   });
 
-  useEffect(() => {
-    const conceptAParam = searchParams.get('conceptA');
-    const conceptBParam = searchParams.get('conceptB');
-    if (conceptAParam && conceptBParam) {
-      form.setValue('conceptA', conceptAParam);
-      form.setValue('conceptB', conceptBParam);
-      onSubmit({ conceptA: conceptAParam, conceptB: conceptBParam });
-    }
-  }, [searchParams, form]);
+  // We are removing this useEffect to keep the tool siloed
+  // useEffect(() => {
+  //   const conceptAParam = searchParams.get('conceptA');
+  //   const conceptBParam = searchParams.get('conceptB');
+  //   if (conceptAParam && conceptBParam) {
+  //     form.setValue('conceptA', conceptAParam);
+  //     form.setValue('conceptB', conceptBParam);
+  //     onSubmit({ conceptA: conceptAParam, conceptB: conceptBParam });
+  //   }
+  // }, [searchParams, form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
@@ -85,63 +86,69 @@ export default function ComparativeAnalysisClient() {
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-6">
-      <div className="space-y-6">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-               <FormField
-                control={form.control}
-                name="conceptA"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Concept A</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="e.g., 'Ship a tomato from Peru to France'"
-                        className="min-h-[100px] resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-               <FormField
-                control={form.control}
-                name="conceptB"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Concept B</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="e.g., 'Bring a book from Manhattan to the Bronx'"
-                        className="min-h-[100px] resize-none"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            <Button type="submit" disabled={isLoading} className="w-full">
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Analyzing...
-                </>
-              ) : (
-                <>
-                  <Wand2 className="mr-2 h-4 w-4" />
-                  Compare Concepts
-                </>
-              )}
-            </Button>
-          </form>
-        </Form>
-      </div>
-      <div>
+    <div className="space-y-6">
+        <Card>
+            <CardHeader>
+                <CardTitle>Comparison Tool</CardTitle>
+                <CardDescription>Enter two concepts to measure their semantic relationship.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                        control={form.control}
+                        name="conceptA"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Concept A</FormLabel>
+                            <FormControl>
+                            <Textarea
+                                placeholder="e.g., 'Ship a tomato from Peru to France'"
+                                className="min-h-[100px] resize-none"
+                                {...field}
+                            />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="conceptB"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Concept B</FormLabel>
+                            <FormControl>
+                            <Textarea
+                                placeholder="e.g., 'Bring a book from Manhattan to the Bronx'"
+                                className="min-h-[100px] resize-none"
+                                {...field}
+                            />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    </div>
+                    <Button type="submit" disabled={isLoading} className="w-full">
+                    {isLoading ? (
+                        <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Analyzing...
+                        </>
+                    ) : (
+                        <>
+                        <Wand2 className="mr-2 h-4 w-4" />
+                        Compare Concepts
+                        </>
+                    )}
+                    </Button>
+                </form>
+                </Form>
+            </CardContent>
+        </Card>
+      
         {result && (
           <Card className="animate-fade-in">
             <CardHeader>
@@ -188,7 +195,6 @@ export default function ComparativeAnalysisClient() {
             </CardContent>
           </Card>
         )}
-      </div>
     </div>
   );
 }

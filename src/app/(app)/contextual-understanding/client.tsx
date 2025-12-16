@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2, History, Trash2, MessageSquarePlus, GitCompare, Binary } from "lucide-react";
+import { Loader2, Wand2, History, Trash2, MessageSquarePlus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -129,42 +129,48 @@ export default function ContextualUnderstandingClient() {
   }
 
   return (
-    <div className="grid md:grid-cols-2 gap-6">
-      <div className="space-y-6">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
-              name="userInput"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Your Text</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Enter any text, phrase, or feeling you'd like to explore..."
-                      className="min-h-[150px] resize-none"
-                      {...field}
+    <div className="space-y-6">
+        <Card>
+            <CardHeader>
+                <CardTitle>Analysis Tool</CardTitle>
+                <CardDescription>Enter text to explore its hidden layers.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField
+                    control={form.control}
+                    name="userInput"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormControl>
+                            <Textarea
+                            placeholder="Enter any text, phrase, or feeling you'd like to explore..."
+                            className="min-h-[150px] resize-none"
+                            {...field}
+                            />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
                     />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" disabled={isLoading}>
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Analyzing...
-                </>
-              ) : (
-                <>
-                  <Wand2 className="mr-2 h-4 w-4" />
-                  Analyze
-                </>
-              )}
-            </Button>
-          </form>
-        </Form>
+                    <Button type="submit" disabled={isLoading} className="w-full">
+                    {isLoading ? (
+                        <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Analyzing...
+                        </>
+                    ) : (
+                        <>
+                        <Wand2 className="mr-2 h-4 w-4" />
+                        Analyze
+                        </>
+                    )}
+                    </Button>
+                </form>
+                </Form>
+            </CardContent>
+        </Card>
 
         {result && (
           <div className="grid gap-4 md:grid-cols-1 animate-fade-in">
@@ -189,8 +195,7 @@ export default function ContextualUnderstandingClient() {
             </Card>
           </div>
         )}
-      </div>
-      <div>
+
         {history.length > 0 && (
             <Card>
               <CardHeader>
@@ -289,7 +294,6 @@ export default function ContextualUnderstandingClient() {
               </CardContent>
             </Card>
           )}
-      </div>
     </div>
   );
 }

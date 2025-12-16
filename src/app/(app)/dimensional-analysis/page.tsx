@@ -1,7 +1,8 @@
 
 import { AppHeader } from "@/components/app-header";
 import DimensionalAnalysisClient from "./client";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Ruler, Sigma } from "lucide-react";
 
 export default function DimensionalAnalysisPage() {
   return (
@@ -21,7 +22,28 @@ export default function DimensionalAnalysisPage() {
                 <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Any concept can be represented as a point in a high-dimensional vector space. This is the foundation. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">x -> Rⁿ</span></p>
             </CardContent>
           </Card>
-          <DimensionalAnalysisClient />
+          <div className="grid md:grid-cols-2 gap-6">
+            <DimensionalAnalysisClient />
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2">
+                        <Sigma className="h-5 w-5"/>
+                        Mathematical Summation
+                    </CardTitle>
+                    <CardDescription>The core logic of concept definition.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="flex items-start gap-3">
+                        <Ruler className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                          <h4 className="font-medium">Concept-to-Vector Mapping</h4>
+                          <p className="text-muted-foreground text-sm">The user provides text (x), which represents a concept. The tool analyzes its semantic properties and maps it to a point in a high-dimensional space (Rⁿ), producing a vector. In this simplified tool, it's a 5-dimensional vector.</p>
+                          <p className="font-mono text-xs text-primary/80 mt-1">x -&gt; R⁵</p>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+          </div>
         </div>
       </main>
     </div>

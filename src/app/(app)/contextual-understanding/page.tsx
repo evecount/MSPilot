@@ -1,7 +1,8 @@
 
 import { AppHeader } from "@/components/app-header";
 import ContextualUnderstandingClient from "./client";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Sigma, BrainCircuit, GitCompare } from "lucide-react";
 
 export default function ContextualUnderstandingPage() {
   return (
@@ -21,7 +22,36 @@ export default function ContextualUnderstandingPage() {
                 <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Semantic Decomposition: The AI models text as a matrix of vectors (u, v), decomposing it into its literal components and subtext to construct a multi-layered model of meaning. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">{'f(x) -> { u, v }'}</span></p>
             </CardContent>
           </Card>
-          <ContextualUnderstandingClient />
+          <div className="grid md:grid-cols-2 gap-6">
+            <ContextualUnderstandingClient />
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2">
+                        <Sigma className="h-5 w-5"/>
+                        Mathematical Summation
+                    </CardTitle>
+                    <CardDescription>The core logic of semantic deconstruction.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="flex items-start gap-3">
+                        <BrainCircuit className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                          <h4 className="font-medium">Semantic Decomposition</h4>
+                          <p className="text-muted-foreground text-sm">The user provides text (x), which is decomposed into two distinct vectors: the literal meaning (u) and the emotional/intellectual subtext (v).</p>
+                          <p className="font-mono text-xs text-primary/80 mt-1">f(x) -&gt; {'{ u, v }'}</p>
+                        </div>
+                    </div>
+                     <div className="flex items-start gap-3">
+                        <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                          <h4 className="font-medium">Relational Comparison</h4>
+                          <p className="text-muted-foreground text-sm">The tool analyzes the relationship (e.g., angle, distance) between the literal vector (u) and the subtext vector (v) to identify nuances like sarcasm or irony, where the vectors might be orthogonal or opposed.</p>
+                          <p className="font-mono text-xs text-primary/80 mt-1">cos(u, v)</p>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+          </div>
         </div>
       </main>
     </div>

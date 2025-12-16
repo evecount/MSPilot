@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Send, Sparkles, User, Bot, History, Trash2, MessageSquarePlus, Plane, FolderKanban, Lightbulb, X } from "lucide-react";
+import { Loader2, Send, Sparkles, User, Bot, History, Trash2, MessageSquarePlus, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -165,8 +165,7 @@ export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickSt
   }, [messages, onQuickStart]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <div className="lg:col-span-2 space-y-4">
+    <div className="space-y-4">
         <Card>
           <CardHeader>
              <div className="flex justify-between items-center">
@@ -250,9 +249,7 @@ export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickSt
             </div>
           </CardContent>
         </Card>
-      </div>
-
-      <div className="lg:col-span-1 space-y-4">
+        
         <Button onClick={onAnticipate} disabled={isLoading || messages.length === 0} className="w-full">
           {isLoading ? (
             <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Anticipating...</>
@@ -374,7 +371,6 @@ export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickSt
             </CardContent>
           </Card>
         )}
-      </div>
     </div>
   );
 }

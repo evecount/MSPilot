@@ -3,7 +3,7 @@
 import { AppHeader } from "@/components/app-header";
 import AdaptiveAnticipationClient from "./client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane, FolderKanban, Lightbulb, Sparkles, RefreshCcw } from 'lucide-react';
+import { Plane, FolderKanban, Lightbulb, Sparkles, RefreshCcw, Sigma, GitCompare, BrainCircuit } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useState, useCallback } from "react";
 
@@ -87,37 +87,70 @@ export default function AdaptiveAnticipationPage() {
             </CardContent>
           </Card>
           
-          <Card>
-            <CardHeader>
-                <div className="flex justify-between items-center">
-                    <div>
-                        <CardTitle className="font-headline flex items-center gap-2">
-                        <Sparkles className="h-5 w-5" />
-                        Quick Start
-                        </CardTitle>
-                        <CardDescription>
-                        Don't know where to start? Try one of these scenarios.
-                        </CardDescription>
-                    </div>
-                    {clientMessages.length > 0 && (
-                        <Button variant="outline" size="sm" onClick={startOver}>
-                            <RefreshCcw className="mr-2 h-4 w-4" />
-                            Start Over
+          <div className="grid lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-4">
+                <Card>
+                    <CardHeader>
+                        <div className="flex justify-between items-center">
+                            <div>
+                                <CardTitle className="font-headline flex items-center gap-2">
+                                <Sparkles className="h-5 w-5" />
+                                Quick Start
+                                </CardTitle>
+                                <CardDescription>
+                                Don't know where to start? Try one of these scenarios.
+                                </CardDescription>
+                            </div>
+                            {clientMessages.length > 0 && (
+                                <Button variant="outline" size="sm" onClick={startOver}>
+                                    <RefreshCcw className="mr-2 h-4 w-4" />
+                                    Start Over
+                                </Button>
+                            )}
+                        </div>
+                    </CardHeader>
+                    <CardContent className="grid sm:grid-cols-3 gap-4">
+                    {quickStartScenarios.map((scenario) => (
+                        <Button key={scenario.title} variant="outline" className="h-auto py-4 flex-col gap-2" onClick={() => startScenario(scenario.messages)}>
+                        {scenario.icon}
+                        <span>{scenario.title}</span>
                         </Button>
-                    )}
-                </div>
-            </CardHeader>
-            <CardContent className="grid sm:grid-cols-3 gap-4">
-              {quickStartScenarios.map((scenario) => (
-                <Button key={scenario.title} variant="outline" className="h-auto py-4 flex-col gap-2" onClick={() => startScenario(scenario.messages)}>
-                  {scenario.icon}
-                  <span>{scenario.title}</span>
-                </Button>
-              ))}
-            </CardContent>
-          </Card>
+                    ))}
+                    </CardContent>
+                </Card>
 
-          <AdaptiveAnticipationClient key={key} onQuickStart={handleQuickStart} />
+                <AdaptiveAnticipationClient key={key} onQuickStart={handleQuickStart} />
+            </div>
+            <div className="lg:col-span-1">
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline flex items-center gap-2">
+                            <Sigma className="h-5 w-5"/>
+                            Mathematical Summation
+                        </CardTitle>
+                        <CardDescription>The core logic of intent projection.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div className="flex items-start gap-3">
+                            <BrainCircuit className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                            <div>
+                              <h4 className="font-medium">Interaction Vectorization</h4>
+                              <p className="text-muted-foreground text-sm">Each user interaction (message, action) is converted into a vector (V₁, V₂, V₃...), creating a time-series sequence representing their journey through the semantic space.</p>
+                              <p className="font-mono text-xs text-primary/80 mt-1">Interactions -> [V₁, V₂, V₃...]</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <Sparkles className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                            <div>
+                              <h4 className="font-medium">Intent Projection (Regression)</h4>
+                              <p className="text-muted-foreground text-sm">The tool applies a regression function (f) to the sequence of vectors to predict the most probable next vector (Vₙ₊₁), effectively anticipating the user's next logical need or question.</p>
+                              <p className="font-mono text-xs text-primary/80 mt-1">ƒ(V₁, V₂...Vₙ) -&gt; Vₙ₊₁</p>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+          </div>
         </div>
       </main>
     </div>
