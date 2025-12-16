@@ -1,5 +1,7 @@
+
 import { AppHeader } from "@/components/app-header";
 import SerendipityEngineClient from "./client";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function SerendipityEnginePage() {
   return (
@@ -13,6 +15,12 @@ export default function SerendipityEnginePage() {
               Spin the wheel to generate a random topic. I will start the conversation.
             </p>
           </div>
+           <Card className="bg-muted/50">
+            <CardContent className="p-4 text-sm">
+                <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of intention: The most profound discoveries are often made when we are not looking for anything in particular.</p>
+                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Constrained Randomness: The AI initiates a conversation from a randomly selected (but curated) topic, providing a structured starting point for unstructured, serendipitous exploration. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">rand(topics)</span></p>
+            </CardContent>
+          </Card>
           <SerendipityEngineClient />
         </div>
       </main>

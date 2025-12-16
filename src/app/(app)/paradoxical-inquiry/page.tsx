@@ -1,5 +1,7 @@
+
 import { AppHeader } from "@/components/app-header";
 import ParadoxicalInquiryClient from "./client";
+import { Card, CardContent } from "@/components/ui/card";
 
 export default function ParadoxicalInquiryPage() {
   return (
@@ -13,6 +15,12 @@ export default function ParadoxicalInquiryPage() {
               Identify and explore inherent paradoxes within user requests to broaden perspectives and find new meaning.
             </p>
           </div>
+           <Card className="bg-muted/50">
+            <CardContent className="p-4 text-sm">
+                <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.</p>
+                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Dialectical Synthesis: The AI models opposing ideas as vectors (u, v) and measures the conceptual tension using cosine similarity. It then generates a synthesis vector that resolves the initial conflict. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">cos(u, v)</span></p>
+            </CardContent>
+          </Card>
           <ParadoxicalInquiryClient />
         </div>
       </main>
