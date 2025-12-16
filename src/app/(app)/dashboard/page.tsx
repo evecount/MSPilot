@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link'
-import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2 } from 'lucide-react'
+import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -58,6 +58,14 @@ const features = [
     func: 'rand(topics)',
     href: '/serendipity-engine',
   },
+  {
+    icon: <Ruler className="h-6 w-6 text-primary" />,
+    title: 'Dimensional Analysis',
+    description: 'The algorithm of space: Every word, concept, or idea can be mapped to a point in a high-dimensional space. The distance and direction between these points define their relationships.',
+    architecture: 'Vector Embedding & Projection: The AI embeds text into a high-dimensional vector space (R^n) and allows for the exploration of these embeddings, revealing semantic proximity and conceptual relationships.',
+    func: 'x -> Rⁿ',
+    href: '/dimensional-analysis',
+  }
 ];
 
 export default function DashboardPage() {
