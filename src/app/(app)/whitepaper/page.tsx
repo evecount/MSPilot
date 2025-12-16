@@ -88,37 +88,41 @@ function Markdown({ content }: { content: string }) {
         elements.push(<div key={i} className="font-mono text-center text-lg my-4 p-4 bg-muted rounded-md text-primary">{line.substring(2, line.length - 2)}</div>)
     } else if (line.trim().startsWith('|')) {
         const tableRows = [];
-        while (i < lines.length && lines[i].trim().startsWith('|')) {
-            tableRows.push(lines[i]);
-            i++;
-        }
-        i--;
+        // The second line is a separator, like |---|---|
+        if (i + 1 < lines.length && lines[i+1].includes('---')) {
+            const headers = lines[i].split('|').slice(1, -1).map(h => h.trim());
+            const rows = [];
+            // Start from line after separator
+            let rowIndex = i + 2;
+            while(rowIndex < lines.length && lines[rowIndex].trim().startsWith('|')) {
+                rows.push(lines[rowIndex].split('|').slice(1, -1).map(r => r.trim()));
+                rowIndex++;
+            }
 
-        const headers = tableRows[0].split('|').slice(1, -1).map(h => h.trim());
-        const rows = tableRows.slice(2).map(row => row.split('|').slice(1, -1).map(r => r.trim()));
-
-        elements.push(
-            <div key={i} className="my-4 overflow-x-auto">
-                <table className="min-w-full divide-y divide-border">
-                    <thead className="bg-muted/50">
-                        <tr>
-                            {headers.map((header, index) => (
-                                <th key={index} className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">{header}</th>
-                            ))}
-                        </tr>
-                    </thead>
-                    <tbody className="bg-background divide-y divide-border">
-                        {rows.map((row, rowIndex) => (
-                            <tr key={rowIndex}>
-                                {row.map((cell, cellIndex) => (
-                                    <td key={cellIndex} className="px-6 py-4 whitespace-nowrap text-sm" dangerouslySetInnerHTML={{ __html: cell }}></td>
+            elements.push(
+                <div key={i} className="my-4 overflow-x-auto">
+                    <table className="min-w-full divide-y divide-border">
+                        <thead className="bg-muted/50">
+                            <tr>
+                                {headers.map((header, index) => (
+                                    <th key={index} className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">{header}</th>
                                 ))}
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-        );
+                        </thead>
+                        <tbody className="bg-background divide-y divide-border">
+                            {rows.map((row, rIndex) => (
+                                <tr key={rIndex}>
+                                    {row.map((cell, cellIndex) => (
+                                        <td key={cellIndex} className="px-6 py-4 whitespace-nowrap text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: cell }}></td>
+                                    ))}
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            );
+            i = rowIndex - 1; // Move index past the table
+        }
     } else {
       if (line.trim() !== '') {
         elements.push(<p key={i} className="my-4 text-muted-foreground leading-7" dangerouslySetInnerHTML={{ __html: line }} />);
@@ -178,7 +182,7 @@ export default async function WhitepaperPage() {
                         <TabsContent key={brief.id} value={brief.id} className="mt-6">
                             <Card className="bg-muted/50">
                                 <CardContent className="p-6 flex items-center justify-center">
-                                    <p className="font-mono text-xl md:text-2xl text-primary">{brief.math}</p>
+                                    <p className="font-mono text-base md:text-xl text-primary text-center break-all">{brief.math}</p>
                                 </CardContent>
                             </Card>
                         </TabsContent>
@@ -188,7 +192,7 @@ export default async function WhitepaperPage() {
            </Card>
 
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="p-6 md:p-8">
                 <Markdown content={content} />
             </CardContent>
           </Card>
