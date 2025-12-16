@@ -34,7 +34,7 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2 p-2">
           <Orbit className="w-8 h-8 text-primary" />
-          <h2 className="text-xl font-headline tracking-wider">ParadoxPilot</h2>
+          <h2 className="text-xl font-headline tracking-wider">MLPilot</h2>
         </div>
       </SidebarHeader>
       <SidebarContent>

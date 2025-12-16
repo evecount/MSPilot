@@ -5,7 +5,7 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "ParadoxPilot",
+  title: "MLPilot",
   description: "A continuous journey of growth and evolution.",
 };
 

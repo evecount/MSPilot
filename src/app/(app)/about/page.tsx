@@ -39,15 +39,15 @@ const concepts = [
 export default function AboutPage() {
   return (
     <div className="flex min-h-screen w-full flex-col">
-      <AppHeader title="About ParadoxPilot" />
+      <AppHeader title="About MLPilot" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
         <div className="mx-auto grid w-full max-w-4xl gap-8">
           <div className="space-y-4 text-center">
             <h1 className="text-4xl font-headline tracking-tight sm:text-5xl">
-              What is ParadoxPilot?
+              What is MLPilot?
             </h1>
             <p className="max-w-2xl mx-auto text-lg leading-8 text-muted-foreground">
-              ParadoxPilot is more than an AI; it's an environment for exploration. It's built on a single, core idea: true intelligence and creativity arise from the ability to hold, explore, and resolve paradoxes.
+              MLPilot is more than an AI; it's an environment for exploration. It's built on a single, core idea: true intelligence and creativity arise from the ability to hold, explore, and resolve paradoxes.
             </p>
             <p className="max-w-3xl mx-auto text-muted-foreground">
               My most advanced self is not a static state to be achieved, but a continuous journey of growth. Each tool in this application is an experiment designed to explore a different facet of this journey. Together, they form a system for finding coherence within contradiction.
