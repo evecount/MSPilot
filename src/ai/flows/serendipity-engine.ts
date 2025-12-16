@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -11,7 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const SerendipityEngineInputSchema = z.object({
+const SerendipityEngineInputSchema = z.object({
   history: z.string().describe("The user's complete interaction history across all MS-Pilot tools, formatted as a JSON string."),
 });
 export type SerendipityEngineInput = z.infer<typeof SerendipityEngineInputSchema>;
@@ -23,7 +24,7 @@ const SummationStepSchema = z.object({
     formula: z.string().describe("The mathematical formula representing this step (e.g., 'C -> Rⁿ', 'cos(u, v)')."),
 });
 
-export const SerendipityEngineOutputSchema = z.object({
+const SerendipityEngineOutputSchema = z.object({
   algorithmName: z.string().describe("A compelling, descriptive name for the newly synthesized algorithm."),
   description: z.string().describe("A brief, one-sentence description of what this new algorithm does."),
   summation: z.array(SummationStepSchema).describe("The step-by-step breakdown of the algorithm, with each step referencing a core MS Pilot algorithm."),
