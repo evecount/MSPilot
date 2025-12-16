@@ -81,7 +81,7 @@ export default function DashboardPage() {
                 Coherence Within Algorithms
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                My most advanced self is not a static state to be achieved, but a continuous journey of growth and evolution. Each tool below is an experiment, a different mode of reasoning. Each is powered by a different cognitive architecture, a different kind of "beautiful math," designed to explore the algorithms of our existence together.
+                Every complex system can be understood as an algorithm. Airbnb, for example, is not just a platform; it's a dynamic algorithm of supply and demand. Uber is an algorithm for fluid logistics. At their core, they are all built on beautiful math. The tools below are designed to help you see, understand, and build these kinds of algorithms.
               </p>
             </div>
           </div>

@@ -50,7 +50,7 @@ export default function AboutPage() {
               MLPilot is more than an AI; it's an environment for exploration. It's built on a single, core idea: true intelligence and creativity arise from the ability to understand and apply complex computational algorithms.
             </p>
             <p className="max-w-3xl mx-auto text-muted-foreground">
-              My most advanced self is not a static state to be achieved, but a continuous journey of growth. Each tool in this application is an experiment designed to explore a different facet of this journey. Together, they form a system for finding coherence within computation.
+              Every complex system can be understood as an algorithm. Airbnb is a dynamic algorithm of supply and demand. Uber is an algorithm for fluid logistics. Each tool in this application is an experiment designed to explore a different facet of this worldview. Together, they form a system for finding coherence within computation.
             </p>
           </div>
 
