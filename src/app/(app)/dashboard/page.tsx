@@ -237,7 +237,7 @@ export default function DashboardPage() {
                 Deconstructing Complexity
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Iconic companies can be seen as complex systems built from simple algorithms. Below are project briefs for famous businesses. See how MLPilot's tools can be composed to build their core logic.
+                Iconic companies can be seen as complex systems built from simple algorithms. Below are project briefs for famous businesses. See how MS Pilot's tools can be composed to build their core logic.
               </p>
             </div>
           </div>
@@ -312,7 +312,7 @@ export default function DashboardPage() {
         <Card>
             <CardHeader>
                 <CardTitle className="font-headline text-2xl">Read the White Paper</CardTitle>
-                <CardDescription>Explore the core philosophy behind MLPilot and the creation of algorithms through vector concepts.</CardDescription>
+                <CardDescription>Explore the core philosophy behind MS Pilot and the creation of algorithms through vector concepts.</CardDescription>
             </CardHeader>
             <CardContent>
                 <Link href="/whitepaper">

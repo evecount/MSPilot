@@ -1,4 +1,4 @@
-# MLPilot: Exploring Algorithm Creation Through Vector Concepts
+# MS Pilot: Exploring Algorithm Creation Through Vector Concepts
 
 > Contextual is what begot what.
 >
@@ -17,7 +17,7 @@
 ---
 
 ### 1.0 Introduction: Algorithm Creation in the Vector Space
-The creation of sophisticated algorithmic intelligence is often perceived as an act of complex mathematics or abstract coding. We contend that the most powerful algorithms are, at their core, simple geometric reasonings performed on patterns. This white paper documents a novel approach to building cognitive algorithms—such as those operationalized in the **MLPilot** system—by treating all data, concepts, and relationships as **vectors** within a high-dimensional space.
+The creation of sophisticated algorithmic intelligence is often perceived as an act of complex mathematics or abstract coding. We contend that the most powerful algorithms are, at their core, simple geometric reasonings performed on patterns. This white paper documents a novel approach to building cognitive algorithms—such as those operationalized in the **MS Pilot** system—by treating all data, concepts, and relationships as **vectors** within a high-dimensional space.
 
 Our goal is to demonstrate that all core decision-making processes—from observation to anticipation—can be reduced to fundamental geometric operations on vectors. An algorithm is not a rigid set of instructions, but a fluid mode of reasoning applied to a pattern. To ask, "How are these two ideas the same, even though they seem like different problems?" is to engage in a comparison of vectors.
 
@@ -25,7 +25,7 @@ All decisions are a symptom of an observation—whether it's observing differenc
 
 ---
 
-### 2.0 The Core Algorithms of MLPilot
+### 2.0 The Core Algorithms of MS Pilot
 
 #### 2.1 The Algorithm of Space: Dimensional Analysis
 
@@ -62,19 +62,19 @@ We can showcase the power of Comparative Analysis in high-stakes decision-making
 **High Similarity ($\approx +1$):** Indicates the asset's risk/return profile is in geometric alignment with the investor's tolerance. This is a match.
 **High Opposition ($\approx 0$ or negative):** Indicates misalignment. For example, a low-risk tolerance vector ($\mathbf{u}$) paired with a highly volatile asset vector ($\mathbf{v}$) results in a geometrically opposed relationship.
 
-The Comparative Analysis tool in MLPilot operates by consistently minimizing the conceptual angle ($\theta$), ensuring that all recommendations are a symptom of Geometric Alignment.
+The Comparative Analysis tool in MS Pilot operates by consistently minimizing the conceptual angle ($\theta$), ensuring that all recommendations are a symptom of Geometric Alignment.
 
 #### 2.3 The Algorithm of Novelty: Creative Synthesis
 
 True creation is not making something from nothing, but seeing the hidden connection between existing things. This algorithm generates novelty by blending the vectors of disparate concepts. In its simplest form, this is **vector addition**.
 
-Imagine a user desires a travel experience that is both `[ adventurous, rugged, remote ]` and `[ luxurious, comfortable, refined ]`. A simple average or blend of these two vectors might produce a new vector pointing towards "Glamping"—a concept that synthesizes the core desires of both inputs into a novel, coherent idea. MLPilot uses this to generate creative itineraries, combining user preferences into a unique plan.
+Imagine a user desires a travel experience that is both `[ adventurous, rugged, remote ]` and `[ luxurious, comfortable, refined ]`. A simple average or blend of these two vectors might produce a new vector pointing towards "Glamping"—a concept that synthesizes the core desires of both inputs into a novel, coherent idea. MS Pilot uses this to generate creative itineraries, combining user preferences into a unique plan.
 
 #### 2.4 The Algorithm of Assistance: Adaptive Anticipation
 
 The most effective help is not just responsive, but predictive. This algorithm functions by analyzing the trajectory of vectors over time to anticipate future states. If a user's interactions, when vectorized, form a sequence (V₁, V₂, V₃), this algorithm seeks to predict V₄.
 
-This is a regression problem in a high-dimensional space. By observing the "velocity" and "acceleration" of a user's semantic movement, the system can project their future intent. In MLPilot, this is used to suggest next steps, like recommending restaurant reservations after a user books a flight and hotel, anticipating the next logical need in their travel journey.
+This is a regression problem in a high-dimensional space. By observing the "velocity" and "acceleration" of a user's semantic movement, the system can project their future intent. In MS Pilot, this is used to suggest next steps, like recommending restaurant reservations after a user books a flight and hotel, anticipating the next logical need in their travel journey.
 
 #### 2.5 The Algorithm of Knowledge: Emergent Inquiry
 
@@ -88,4 +88,5 @@ Internally, however, this is a multi-step synthesis of our other core algorithms
 3.  **Creative & Adaptive Synthesis:** A truly insightful question often connects the user's topic to a related but distinct domain (`Creative Synthesis`) or anticipates where the user's inquiry might lead next (`Adaptive Anticipation`).
 
 The final output—the question—is an "extraction" from this complex analysis. The AI identifies a conceptual void and formulates a natural language query to probe it. This process treats knowledge not as a static possession, but as an emergent property of structured curiosity, which is demonstrated in the **Emergent Inquiry** tool by having the AI lead the dialogue to build a knowledge base from scratch.
+
 

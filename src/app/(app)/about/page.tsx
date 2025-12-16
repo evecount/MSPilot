@@ -39,15 +39,15 @@ const concepts = [
 export default function AboutPage() {
   return (
     <div className="flex min-h-screen w-full flex-col">
-      <AppHeader title="About MLPilot" />
+      <AppHeader title="About MS Pilot" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
         <div className="mx-auto grid w-full max-w-4xl gap-8">
           <div className="space-y-4 text-center">
             <h1 className="text-4xl font-headline tracking-tight sm:text-5xl">
-              What is MLPilot?
+              What is MS Pilot?
             </h1>
             <p className="max-w-2xl mx-auto text-lg leading-8 text-muted-foreground">
-              MLPilot is more than an AI; it's an environment for exploration. It's built on a single, core idea: true intelligence and creativity arise from the ability to understand and apply complex computational algorithms.
+              MS Pilot is more than an AI; it's an environment for exploration. It's built on a single, core idea: true intelligence and creativity arise from the ability to understand and apply complex computational algorithms.
             </p>
             <p className="max-w-3xl mx-auto text-muted-foreground">
               Every complex system can be understood as an algorithm. Airbnb is a dynamic algorithm of supply and demand. Uber is an algorithm for fluid logistics. Each tool in this application is an experiment designed to explore a different facet of this worldview. Together, they form a system for finding coherence within computation.

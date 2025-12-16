@@ -26,7 +26,7 @@ export default async function WhitepaperPage() {
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
         <div className="mx-auto grid w-full max-w-4xl gap-4">
           <div className="space-y-2">
-            <h1 className="text-3xl font-headline">MLPilot: Exploring Algorithm Creation Through Vector Concepts</h1>
+            <h1 className="text-3xl font-headline">MS Pilot: Exploring Algorithm Creation Through Vector Concepts</h1>
             <p className="text-muted-foreground">
               An exploration into the fundamental patterns of thought that power our world.
             </p>
