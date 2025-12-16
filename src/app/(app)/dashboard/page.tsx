@@ -237,8 +237,16 @@ export default function DashboardPage() {
                 Deconstructing Complexity
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Iconic companies can be seen as complex systems built from simple algorithms. Below are project briefs for famous businesses. See how MS Pilot's tools can be composed to build their core logic.
+                Iconic companies can be seen as complex systems built from simple algorithms. This is your invitation to build. See how MS Pilot's tools can be composed to build your own core logic.
               </p>
+              <div className="mt-10">
+                <Button asChild className="rounded-full h-16 w-48 text-lg font-headline tracking-wider" size="lg">
+                    <Link href="/dimensional-analysis">
+                        Start Building
+                        <Wand2 className="ml-2 h-5 w-5" />
+                    </Link>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -322,26 +330,6 @@ export default function DashboardPage() {
                     </Button>
                 </Link>
             </CardContent>
-        </Card>
-
-
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-headline text-2xl">Build Your Own Algorithm</CardTitle>
-            <CardDescription>You've seen how the tools work together. Now, it's your turn. Describe an algorithm you want to create.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form className="space-y-4">
-              <Textarea 
-                placeholder="I want to build an algorithm that takes a user's journal entry and generates a piece of abstract poetry based on the emotions it detects..."
-                className="min-h-[100px]"
-              />
-              <Button>
-                <Wand2 className="mr-2 h-4 w-4" />
-                Start Building
-              </Button>
-            </form>
-          </CardContent>
         </Card>
 
       </main>
