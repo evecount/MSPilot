@@ -20,41 +20,49 @@ const features = [
     icon: <BrainCircuit className="h-6 w-6 text-primary" />,
     title: 'Contextual Understanding',
     href: '/contextual-understanding',
+    description: 'Decompose language to understand its emotional and intellectual nuances.'
   },
   {
     icon: <GitCompare className="h-6 w-6 text-primary" />,
     title: 'Comparative Analysis',
     href: '/comparative-analysis',
+    description: 'Measure the semantic "distance" between two concepts to reveal hidden relationships.'
   },
    {
     icon: <Binary className="h-6 w-6 text-primary" />,
     title: 'Paradoxical Inquiry',
     href: '/paradoxical-inquiry',
+    description: 'Deconstruct a concept to find the opposing ideas held within it.'
   },
   {
     icon: <Sparkles className="h-6 w-6 text-primary" />,
     title: 'Adaptive Anticipation',
     href: '/adaptive-anticipation',
+    description: 'Foresee user requirements based on interaction history.'
   },
   {
     icon: <Blend className="h-6 w-6 text-primary" />,
     title: 'Creative Synthesis',
     href: '/creative-synthesis',
+    description: 'Combine distinct concepts to generate novel ideas, artwork, or stories.'
   },
   {
     icon: <HelpCircle className="h-6 w-6 text-primary" />,
     title: 'Emergent Inquiry',
     href: '/emergent-inquiry',
+    description: 'Provide a topic and let the AI ask questions to build a knowledge base together.'
   },
   {
     icon: <RefreshCw className="h-6 w-6 text-primary" />,
     title: 'Serendipity Engine',
     href: '/serendipity-engine',
+    description: 'The institutionalized "Aha!" moment. A completed algorithm born from collaboration.'
   },
   {
     icon: <Ruler className="h-6 w-6 text-primary" />,
     title: 'Dimensional Analysis',
     href: '/dimensional-analysis',
+    description: 'Map concepts to a high-dimensional space where distance and direction define meaning.'
   }
 ];
 
@@ -433,70 +441,28 @@ export default function DashboardPage() {
         )}
 
         <Card>
-            <CardHeader>
-                <CardTitle className="font-headline text-2xl">The Symptom of Observation</CardTitle>
-                <CardDescription>Every decision made by the system is a symptom of an observation based on these vectors. This establishes the principle that the creation of algorithms is the selection of the correct geometric operation.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <ul className="space-y-2">
-                    {observations.map((obs) => (
-                        <li key={obs.name} className="flex items-center gap-2 text-sm">
-                            {React.cloneElement(obs.icon, { className: 'h-4 w-4 text-primary'})}
-                            <span>{obs.name}</span>
-                        </li>
-                    ))}
-                </ul>
-            </CardContent>
-        </Card>
-
-        <Tabs defaultValue={briefs[0].id} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 h-auto">
-                {briefs.map((brief) => (
-                    <TabsTrigger key={brief.id} value={brief.id} className="flex gap-2 items-center">
-                        {brief.icon}
-                        {brief.name}
-                    </TabsTrigger>
-                ))}
-            </TabsList>
-            {briefs.map((brief) => (
-                <TabsContent key={brief.id} value={brief.id} className="mt-6">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline text-2xl">Project Brief: {brief.company}</CardTitle>
-                            <CardDescription>{brief.problem}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                             {brief.steps.map((step) => (
-                                <Card key={step.step} className="overflow-hidden">
-                                    <div className="p-6">
-                                        <p className="text-sm font-semibold text-primary">STEP {step.step}</p>
-                                        <h3 className="mt-1 text-xl font-headline">{step.title}</h3>
-                                        <p className="text-muted-foreground mt-2">{step.description}</p>
-                                    </div>
-                                    <div className="bg-muted/50 px-6 py-3">
-                                        <h4 className="text-xs font-semibold mb-2 text-muted-foreground">TOOLS FOR THIS STEP</h4>
-                                        <div className="flex flex-wrap gap-2">
-                                            {step.tools.map(toolName => {
-                                                const tool = features.find(f => f.title === toolName);
-                                                if (!tool) return null;
-                                                return (
-                                                    <Link key={tool.title} href={tool.href}>
-                                                        <div className="flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs hover:bg-accent">
-                                                            {React.cloneElement(tool.icon, { className: 'h-3 w-3 text-primary'})}
-                                                            <span className="font-medium">{tool.title}</span>
-                                                        </div>
-                                                    </Link>
-                                                )
-                                            })}
-                                        </div>
-                                    </div>
-                                </Card>
-                            ))}
-                        </CardContent>
-                    </Card>
-                </TabsContent>
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl">How to Use MS Pilot</CardTitle>
+            <CardDescription>
+              Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {features.map((feature) => (
+              <Link href={feature.href} key={feature.title} className="group">
+                <Card className="h-full hover:bg-accent/50 transition-colors">
+                  <CardHeader className="flex-row items-center gap-4">
+                    {feature.icon}
+                    <CardTitle className="font-headline text-xl">{feature.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">{feature.description}</p>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
-        </Tabs>
+          </CardContent>
+        </Card>
         
         <Card>
             <CardHeader>
@@ -517,5 +483,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
