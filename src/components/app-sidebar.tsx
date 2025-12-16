@@ -1,8 +1,9 @@
+
 "use client"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary, Blend, HelpCircle, RefreshCw } from "lucide-react"
+import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Info } from "lucide-react"
 
 import {
   Sidebar,
@@ -21,7 +22,11 @@ const menuItems = [
   { href: "/creative-synthesis", label: "Creative Synthesis", icon: Blend },
   { href: "/emergent-inquiry", label: "Emergent Inquiry", icon: HelpCircle },
   { href: "/serendipity-engine", label: "Serendipity Engine", icon: RefreshCw },
-  { href: "/settings", label: "Settings", icon: Settings },
+]
+
+const bottomMenuItems = [
+    { href: "/about", label: "About", icon: Info },
+    { href: "/settings", label: "Settings", icon: Settings },
 ]
 
 export function AppSidebar() {
@@ -51,6 +56,24 @@ export function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
+        </SidebarMenu>
+      </SidebarContent>
+       <SidebarContent className="mt-auto">
+        <SidebarMenu>
+            {bottomMenuItems.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith(item.href)}
+                    tooltip={{ children: item.label, side: "right", align: "center" }}
+                >
+                    <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                    </Link>
+                </SidebarMenuButton>
+                </SidebarMenuItem>
+            ))}
         </SidebarMenu>
       </SidebarContent>
     </Sidebar>

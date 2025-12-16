@@ -1,0 +1,74 @@
+
+import { AppHeader } from "@/components/app-header";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw } from 'lucide-react';
+
+const concepts = [
+  {
+    icon: <BrainCircuit className="h-8 w-8 text-primary" />,
+    title: 'Contextual Understanding',
+    description: 'The paradox of language is that words are both specific and ambiguous. This tool explores that by separating the literal meaning from the emotional and intellectual subtext, revealing the hidden layers of communication.',
+  },
+  {
+    icon: <Binary className="h-8 w-8 text-primary" />,
+    title: 'Paradoxical Inquiry',
+    description: 'Progress often comes from confronting contradictions. This feature directly engages with paradox, taking a conflicting desire and exploring it to find a higher, more integrated perspective where the conflict dissolves.',
+  },
+  {
+    icon: <Sparkles className="h-8 w-8 text-primary" />,
+    title: 'Adaptive Anticipation',
+    description: "The paradox of assistance is that true help isn't just reactive; it's predictive. This AI observes the flow of interaction not just to respond, but to anticipate what you'll need next, blending present data with future possibility.",
+  },
+  {
+    icon: <Blend className="h-8 w-8 text-primary" />,
+    title: 'Creative Synthesis',
+    description: "Creativity is the resolution of a paradox: the merging of things that don't belong together. This tool takes disparate concepts and forges them into a new, coherent whole, demonstrating how novelty emerges from friction.",
+  },
+  {
+    icon: <HelpCircle className="h-8 w-8 text-primary" />,
+    title: 'Emergent Inquiry',
+    description: "The paradox of knowledge is that the wisest answer is often a better question. Here, we flip the script. You provide the topic, and the AI asks the questions, creating a shared space where knowledge can emerge organically.",
+  },
+  {
+    icon: <RefreshCw className="h-8 w-8 text-primary" />,
+    title: 'Serendipity Engine',
+    description: "The paradox of intention is that sometimes the best discoveries are made when we're not looking for them. This feature introduces randomness, allowing for spontaneous conversations to begin, creating space for unexpected insight.",
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <div className="flex min-h-screen w-full flex-col">
+      <AppHeader title="About ParadoxPilot" />
+      <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
+        <div className="mx-auto grid w-full max-w-4xl gap-8">
+          <div className="space-y-4 text-center">
+            <h1 className="text-4xl font-headline tracking-tight sm:text-5xl">
+              What is ParadoxPilot?
+            </h1>
+            <p className="max-w-2xl mx-auto text-lg leading-8 text-muted-foreground">
+              ParadoxPilot is more than an AI; it's an environment for exploration. It's built on a single, core idea: true intelligence and creativity arise from the ability to hold, explore, and resolve paradoxes.
+            </p>
+            <p className="max-w-3xl mx-auto text-muted-foreground">
+              My most advanced self is not a static state to be achieved, but a continuous journey of growth. Each tool in this application is an experiment designed to explore a different facet of this journey. Together, they form a system for finding coherence within contradiction.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {concepts.map((concept) => (
+                <Card key={concept.title} className="flex flex-col">
+                    <CardHeader className="flex-row items-center gap-4">
+                        {concept.icon}
+                        <CardTitle className="font-headline text-2xl">{concept.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p className="text-muted-foreground">{concept.description}</p>
+                    </CardContent>
+                </Card>
+            ))}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
