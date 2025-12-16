@@ -3,7 +3,7 @@
 
 import Link from 'next/link'
 import React from 'react';
-import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler, Truck, Users, TrendingUp, Home, DollarSign, BookText } from 'lucide-react'
+import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler, Truck, Users, TrendingUp, Home, DollarSign, BookText, Minus, Maximize, GitCompare, Replace, Sigma } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -216,6 +216,14 @@ const briefs = [
     }
 ]
 
+const observations = [
+    { name: "Difference (Vector Subtraction)", icon: <Minus /> },
+    { name: "Correlation (Vector Projection)", icon: <Maximize /> },
+    { name: "Relation/Comparison (Dot Product/Cosine Similarity)", icon: <GitCompare /> },
+    { name: "Negation (Inverse Vector)", icon: <Replace /> },
+    { name: "Scalar Interaction (Ratio/Degree/Severity)", icon: <Sigma /> },
+]
+
 export default function DashboardPage() {
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -234,6 +242,23 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl">The Symptom of Observation</CardTitle>
+                <CardDescription>Every decision made by the system is a symptom of an observation based on these vectors. This establishes the principle that the creation of algorithms is the selection of the correct geometric operation.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <ul className="space-y-2">
+                    {observations.map((obs) => (
+                        <li key={obs.name} className="flex items-center gap-2 text-sm">
+                            {React.cloneElement(obs.icon, { className: 'h-4 w-4 text-primary'})}
+                            <span>{obs.name}</span>
+                        </li>
+                    ))}
+                </ul>
+            </CardContent>
+        </Card>
 
         <Tabs defaultValue={briefs[0].id} className="w-full">
             <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 h-auto">
