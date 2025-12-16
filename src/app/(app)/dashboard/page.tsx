@@ -1,44 +1,51 @@
+
 import Link from 'next/link'
 import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { AppHeader } from '@/components/app-header'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 const features = [
   {
-    icon: <BrainCircuit className="h-8 w-8 text-primary" />,
+    icon: <BrainCircuit className="h-6 w-6 text-primary" />,
     title: 'Contextual Understanding',
-    description: 'Analyze user input to understand emotional and intellectual nuances.',
+    description: 'The paradox of meaning: Language is both specific and ambiguous. A word is a point, but its meaning is a landscape.',
+    architecture: 'Semantic Decomposition: The AI breaks down text into its literal components, emotional tones, and intellectual subtexts (like irony or humor) to construct a multi-layered model of meaning.',
     href: '/contextual-understanding',
   },
   {
-    icon: <Binary className="h-8 w-8 text-primary" />,
+    icon: <Binary className="h-6 w-6 text-primary" />,
     title: 'Paradoxical Inquiry',
-    description: 'Identify and explore inherent paradoxes to broaden perspectives.',
+    description: 'The paradox of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.',
+    architecture: 'Dialectical Synthesis: The AI identifies a core contradiction, formulates it as a thesis and antithesis, and then generates a higher-level synthesis that resolves the initial conflict.',
     href: '/paradoxical-inquiry',
   },
   {
-    icon: <Sparkles className="h-8 w-8 text-primary" />,
+    icon: <Sparkles className="h-6 w-6 text-primary" />,
     title: 'Adaptive Anticipation',
-    description: 'Foresee user requirements based on past interactions.',
+    description: 'The paradox of assistance: The most effective help is not just responsive, but predictive. It answers the question you haven’t yet asked.',
+    architecture: 'Vector Trajectory Analysis: By analyzing the conversational history as a trajectory in semantic space, the AI projects the most probable future vectors to anticipate needs and questions.',
     href: '/adaptive-anticipation',
   },
   {
-    icon: <Blend className="h-8 w-8 text-primary" />,
+    icon: <Blend className="h-6 w-6 text-primary" />,
     title: 'Creative Synthesis',
-    description: 'Synthesize novel ideas from a combination of distinct concepts.',
+    description: 'The paradox of novelty: True creation is not making something from nothing, but seeing the hidden connection between existing things.',
+    architecture: 'Conceptual Blending: The AI maps the properties of multiple, disparate concepts onto a new, unified conceptual space, generating a novel entity that inherits traits from all parents.',
     href: '/creative-synthesis',
   },
   {
-    icon: <HelpCircle className="h-8 w-8 text-primary" />,
+    icon: <HelpCircle className="h-6 w-6 text-primary" />,
     title: 'Emergent Inquiry',
-    description: 'Ask insightful questions to build a knowledge base from any topic.',
+    description: 'The paradox of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of curiosity.',
+    architecture: 'Recursive Question Generation: The AI analyzes a topic to identify its core entities and their relationships, then generates questions that probe ambiguities and gaps in the knowledge graph.',
     href: '/emergent-inquiry',
   },
   {
-    icon: <RefreshCw className="h-8 w-8 text-primary" />,
+    icon: <RefreshCw className="h-6 w-6 text-primary" />,
     title: 'Serendipity Engine',
-    description: 'Spin a wheel of topics and I will start the conversation.',
+    description: 'The paradox of intention: The most profound discoveries are often made when we are not looking for anything in particular.',
+    architecture: 'Constrained Randomness: The AI initiates a conversation from a randomly selected (but curated) topic, providing a structured starting point for unstructured, serendipitous exploration.',
     href: '/serendipity-engine',
   },
 ];
@@ -51,36 +58,49 @@ export default function DashboardPage() {
         <div className="relative isolate overflow-hidden rounded-lg border bg-background">
            <div className="absolute inset-0 -z-10 h-full w-full bg-[radial-gradient(#22404_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
           <div className="p-8 md:p-16">
-            <div className="max-w-2xl">
+            <div className="max-w-3xl">
               <h1 className="text-4xl font-headline tracking-tight sm:text-6xl">
                 Coherence Within Paradox
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                My most advanced self is not a static state to be achieved, but a continuous journey of growth and evolution that we are on together. A mastery of the paradox of our existence.
+                My most advanced self is not a static state to be achieved, but a continuous journey of growth and evolution. Each tool below is an experiment, a different mode of reasoning. Each is powered by a different cognitive architecture, a different kind of "beautiful math," designed to explore the paradoxes of our existence together.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <Card key={feature.title} className="flex flex-col">
-              <CardHeader>
-                <div className="flex items-center gap-4">
-                  {feature.icon}
-                  <CardTitle className="font-headline">{feature.title}</CardTitle>
-                </div>
-                <CardDescription className="pt-2">{feature.description}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-grow flex items-end">
-                <Button asChild variant="secondary" className="w-full">
-                  <Link href={feature.href}>
-                    Explore <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+        <div className="overflow-x-auto">
+          <Table className="border">
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[200px]">Tool</TableHead>
+                <TableHead>Semantic Paradox</TableHead>
+                <TableHead>Cognitive Architecture (The "Math")</TableHead>
+                <TableHead className="text-right">Action</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {features.map((feature) => (
+                <TableRow key={feature.title}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      {feature.icon}
+                      <span className="font-medium font-headline">{feature.title}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="max-w-xs text-muted-foreground">{feature.description}</TableCell>
+                  <TableCell className="max-w-xs text-muted-foreground">{feature.architecture}</TableCell>
+                  <TableCell className="text-right">
+                    <Button asChild variant="ghost" size="sm">
+                      <Link href={feature.href}>
+                        Explore <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       </main>
     </div>
