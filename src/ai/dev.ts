@@ -6,3 +6,4 @@ import '@/ai/flows/paradoxical-inquiry.ts';
 import '@/ai/flows/adaptive-anticipation.ts';
 import '@/ai/flows/creative-synthesis.ts';
 import '@/ai/flows/emergent-inquiry.ts';
+import '@/ai/flows/spontaneous-conversation.ts';

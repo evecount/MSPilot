@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle } from 'lucide-react'
+import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { AppHeader } from '@/components/app-header'
@@ -35,6 +35,12 @@ const features = [
     title: 'Emergent Inquiry',
     description: 'Ask insightful questions to build a knowledge base from any topic.',
     href: '/emergent-inquiry',
+  },
+  {
+    icon: <RefreshCw className="h-8 w-8 text-primary" />,
+    title: 'Serendipity Engine',
+    description: 'Spin a wheel of topics and I will start the conversation.',
+    href: '/serendipity-engine',
   },
 ];
 
