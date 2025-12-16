@@ -47,8 +47,8 @@ export default function EmergentInquiryPage() {
                         <div className="flex items-start gap-3">
                             <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                             <div>
-                              <h4 className="font-medium">Gap Analysis (Relational Comparison)</h4>
-                              <p className="text-muted-foreground text-sm">The system observes what is unknown by comparing the topic vector (c) to all known concept vectors (v) in its space, identifying areas of low similarity (conceptual gaps).</p>
+                              <h4 className="font-medium">Gap & Analogy Analysis</h4>
+                              <p className="text-muted-foreground text-sm">The system compares the topic vector (c) to known vectors (v) to find both conceptual gaps (low similarity) and strong analogies (high similarity), understanding what is unknown and what is related.</p>
                               <p className="font-mono text-xs text-primary/80 mt-1">cos(c, v)</p>
                             </div>
                         </div>
@@ -56,8 +56,8 @@ export default function EmergentInquiryPage() {
                             <HelpCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                             <div>
                               <h4 className="font-medium">Question Generation</h4>
-                              <p className="text-muted-foreground text-sm">The AI generates questions (q₁, q₂, ...) designed to probe these identified gaps, effectively turning ambiguity into a path for inquiry.</p>
-                              <p className="font-mono text-xs text-primary/80 mt-1">Σ(c, Rⁿ, cos(θ), ƒ(Vₙ)) -> [q₁, q₂, ...]</p>
+                              <p className="text-muted-foreground text-sm">The AI generates questions (q) to either probe identified gaps directly or to transfer relevant questions from analogous concepts, turning both ambiguity and similarity into paths for inquiry.</p>
+                              <p className="font-mono text-xs text-primary/80 mt-1">Σ(c, Rⁿ, cos(θ)) -> [q₁, q₂, ...]</p>
                             </div>
                         </div>
                     </CardContent>
