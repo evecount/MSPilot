@@ -1,16 +1,21 @@
 
 import { AppHeader } from "@/components/app-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw } from 'lucide-react';
+import { BrainCircuit, Sparkles, Blend, HelpCircle, RefreshCw, Ruler, GitCompare } from 'lucide-react';
 
 const concepts = [
+  {
+    icon: <Ruler className="h-8 w-8 text-primary" />,
+    title: 'Dimensional Analysis',
+    description: 'The algorithm of space, our beachhead. This is where concepts are translated into vectors, creating the high-dimensional map where all other reasoning and discovery takes place. It turns abstract ideas into something tangible and measurable.',
+  },
   {
     icon: <BrainCircuit className="h-8 w-8 text-primary" />,
     title: 'Contextual Understanding',
     description: 'The algorithm of language is that words are both specific and ambiguous. This tool explores that by separating the literal meaning from the emotional and intellectual subtext, revealing the hidden layers of communication.',
   },
   {
-    icon: <Binary className="h-8 w-8 text-primary" />,
+    icon: <GitCompare className="h-8 w-8 text-primary" />,
     title: 'Comparative Analysis',
     description: 'Progress often comes from confronting contradictions. This feature directly engages with opposition, taking a conflicting desire and exploring it to find a higher, more integrated perspective where the conflict dissolves.',
   },
@@ -54,7 +59,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {concepts.map((concept) => (
                 <Card key={concept.title} className="flex flex-col">
                     <CardHeader className="flex-row items-center gap-4">
