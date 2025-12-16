@@ -1,9 +1,13 @@
 
+'use client';
+
 import Link from 'next/link'
-import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw } from 'lucide-react'
+import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Textarea } from '@/components/ui/textarea'
 
 const features = [
   {
@@ -68,6 +72,25 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl">Build Your Own Algorithm</CardTitle>
+            <CardDescription>You now have the tools. Describe an algorithm you want to create, and we can build it together.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form className="space-y-4">
+              <Textarea 
+                placeholder="I want to build an algorithm that takes a user's journal entry and generates a piece of abstract poetry based on the emotions it detects..."
+                className="min-h-[100px]"
+              />
+              <Button>
+                <Wand2 className="mr-2 h-4 w-4" />
+                Start Building
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
 
         <div className="overflow-x-auto">
           <Table className="border">
