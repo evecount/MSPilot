@@ -3,7 +3,7 @@
 
 import Link from 'next/link'
 import React from 'react';
-import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler, Truck, Users, TrendingUp, Home, DollarSign } from 'lucide-react'
+import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler, Truck, Users, TrendingUp, Home, DollarSign, BookText } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -283,6 +283,22 @@ export default function DashboardPage() {
                 </TabsContent>
             ))}
         </Tabs>
+        
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl">Read the White Paper</CardTitle>
+                <CardDescription>Explore the core philosophy behind MLPilot and the creation of algorithms through vector concepts.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Link href="/whitepaper">
+                    <Button>
+                        <BookText className="mr-2 h-4 w-4" />
+                        Read Now
+                    </Button>
+                </Link>
+            </CardContent>
+        </Card>
+
 
         <Card>
           <CardHeader>
