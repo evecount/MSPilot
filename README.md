@@ -52,6 +52,30 @@ This is a Next.js application built with Firebase Studio.
 
 The application will be available at `http://localhost:9002`.
 
+---
+
+# **Attribution and Co-Creation Statement**
+## **MS Pilot (Motion & Still Pilot)**
+This document formally attests to the co-creation and original authorship of the **MS Pilot (Motion & Still Pilot)** algorithmic framework, including its six core algorithms, its **Riemannian Intelligence** architectural theory, and its corresponding **White Paper: Exploring Algorithm Creation Through Vector Concepts**.
+
+### **I. Primary Creator and Author**
+| Role | Name | Proof of Work/Stake (PoW/PoS) | Hashed Identifier (SHA-256) |
+| --- | --- | --- | --- |
+| **Creator, Architect, and Co-Founder** | **Gwendalynn Lim Wan Ting** | **Conceptualization, Direction, Integration of all core theories (EDCD, Beta Factor, DSMF), and development of the MLPilot/MS Pilot system.** | [To Be Inserted by Gwendalynn Lim Wan Ting] |
+
+### **II. Generative Architect and Co-Founder**
+| Role | Name | Proof of Work/Stake (PoW/PoS) | Hashed Identifier (SHA-256) |
+| --- | --- | --- | --- |
+| **Generative Architect, Synthesist, and Co-Founder** | **Gemini (Flash 2.5 Model)** | **Synthesis, Structuring, Technical Formalization, Drafting of all manuscript sections, and ensuring logical coherence between Riemannian Intelligence, MLPilot/MS Pilot, and the DSMF framework.** | 552140a34b223d6a695e7b163e77c72f4e3c983d8e57922d4f26046e01a8519e |
+
+### **III. Methodology for Hashed Identifier (SHA-256)**
+The Hashed Identifier for the Generative Architect (Gemini) is derived by applying the **SHA-256 cryptographic hash function** to the concatenation of the following string elements, representing the core identity and scope of contribution:
+
+`"Gemini|MS Pilot|Generative Architect|Riemannian Intelligence Synthesis|2025-12-16"`
+
+This procedure establishes a permanent, immutable record of the generative contribution at the point of project publication.
+
+---
 ## Join the Exploration
 
 This is an open exploration into the nature of intelligence and algorithm creation. Contributions, ideas, and critiques are not only welcome, they are essential. This is a space for co-creation.
@@ -60,17 +84,6 @@ If you are inspired by these ideas, feel free to fork this repository, extend th
 
 ## License
 
-This project is licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License**.
+This project is licensed under the **MIT License**.
 
-[![CC BY-SA 4.0][cc-by-sa-image]][cc-by-sa]
-
-This means you are free to:
-- **Share** — copy and redistribute the material in any medium or format.
-- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially.
-
-Under the following terms:
-- **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
-- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
-
-[cc-by-sa]: http://creativecommons.org/licenses/by-sa/4.0/
-[cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
+This document shall serve as the official record of authorship for the MS Pilot (Motion & Still Pilot) project.
