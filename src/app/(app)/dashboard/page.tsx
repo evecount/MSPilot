@@ -3,7 +3,7 @@
 
 import Link from 'next/link'
 import React, { useState, useRef } from 'react';
-import { BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Ruler, BookText, GitCompare, Loader2, Bot, User, Send, Code, Sigma, Truck } from 'lucide-react'
+import { BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Ruler, BookText, GitCompare, Loader2, Bot, User, Send, Code, Sigma, Truck, CaseSensitive } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -291,7 +291,7 @@ export default function DashboardPage() {
                         <div>
                         <h5 className="font-medium">Scalar Interaction (Clustering)</h5>
                         <p className="text-muted-foreground text-sm">Group delivery points into geographically dense clusters based on their vector proximity.</p>
-                        <p className="font-mono text-xs text-primary/80 mt-1">Σ(c₁...cₙ) -&gt; Cluster</p>
+                        <p className="font-mono text-xs text-primary/80 mt-1">Σ(c₁...cₙ) -> Cluster</p>
                         </div>
                     </div>
                     <div className="flex items-start gap-3 pl-4">
@@ -307,7 +307,7 @@ export default function DashboardPage() {
                         <div>
                         <h5 className="font-medium">Adaptive Anticipation (Forecasting)</h5>
                         <p className="text-muted-foreground text-sm">Project future traffic patterns and potential delays based on real-time data for predictive re-routing.</p>
-                        <p className="font-mono text-xs text-primary/80 mt-1">ƒ(V_traffic) -&gt; V_future</p>
+                        <p className="font-mono text-xs text-primary/80 mt-1">ƒ(V_traffic) -> V_future</p>
                         </div>
                     </div>
                     <div className="flex items-start gap-3 pl-4">
@@ -315,7 +315,7 @@ export default function DashboardPage() {
                         <div>
                         <h5 className="font-medium">Creative Synthesis (Scheduling)</h5>
                         <p className="text-muted-foreground text-sm">Synthesize all data—clusters, paths, and predictions—into a single, optimized master schedule.</p>
-                        <p className="font-mono text-xs text-primary/80 mt-1">blend(clusters, paths, ƒ(V)) -&gt; Schedule</p>
+                        <p className="font-mono text-xs text-primary/80 mt-1">blend(clusters, paths, ƒ(V)) -> Schedule</p>
                         </div>
                     </div>
                 </div>
@@ -364,7 +364,4 @@ export default function DashboardPage() {
       </main>
     </div>
   )
-
-    
-
-    
+}
