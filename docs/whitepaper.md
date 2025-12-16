@@ -67,6 +67,13 @@ This is a regression problem in a high-dimensional space. By observing the "velo
 
 #### 2.5 The Algorithm of Knowledge: Emergent Inquiry
 
-The wisest answer is often a better question. This algorithm inverts the typical human-AI interaction. Instead of providing answers, it analyzes a topic vector to identify areas of ambiguity or low-density in the known vector space.
+The wisest answer is often a better question. This algorithm inverts the typical human-AI interaction. Instead of providing answers, it analyzes a topic vector to identify areas of ambiguity or low-density in the known vector space. It is a summation of the other algorithms, appearing as a simple extraction.
 
-It then generates questions designed to explore these voids. Each question is a probe, a request for a new vector that can be used to enrich the knowledge graph. This process treats knowledge not as a static possession, but as an emergent property of structured curiosity, which is demonstrated in the **Emergent Inquiry** tool by having the AI lead the dialogue to build a knowledge base from scratch.
+From the outside, the process appears to be a black box: a topic is provided, and a series of questions are returned. `topic -> [q1, q2, ...]`.
+
+Internally, however, this is a multi-step synthesis of our other core algorithms:
+1.  **Dimensional Analysis:** The system first maps the user's `topic` into the vector space to understand its core properties and location relative to known concepts.
+2.  **Comparative Analysis:** It then compares this topic vector against its existing knowledge graph, identifying concepts that are similar (high cosine similarity), orthogonal, or contradictory. It looks for the "gaps"—the areas of low vector density.
+3.  **Creative & Adaptive Synthesis:** A truly insightful question often connects the user's topic to a related but distinct domain (`Creative Synthesis`) or anticipates where the user's inquiry might lead next (`Adaptive Anticipation`).
+
+The final output—the question—is an "extraction" from this complex analysis. The AI identifies a conceptual void and formulates a natural language query to probe it. This process treats knowledge not as a static possession, but as an emergent property of structured curiosity, which is demonstrated in the **Emergent Inquiry** tool by having the AI lead the dialogue to build a knowledge base from scratch.
