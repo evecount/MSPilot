@@ -47,16 +47,16 @@ export default function EmergentInquiryPage() {
                         <div className="flex items-start gap-3">
                             <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                             <div>
-                              <h4 className="font-medium">Gap Analysis</h4>
-                              <p className="text-muted-foreground text-sm">The system analyzes the region around the topic vector (c), comparing it to known concepts to identify areas of low vector density—the "gaps" in its knowledge.</p>
-                              <p className="font-mono text-xs text-primary/80 mt-1">analyze(c)</p>
+                              <h4 className="font-medium">Gap Analysis (Relational Comparison)</h4>
+                              <p className="text-muted-foreground text-sm">The system observes what is unknown by comparing the topic vector (c) to all known concept vectors (v) in its space, identifying areas of low similarity (conceptual gaps).</p>
+                              <p className="font-mono text-xs text-primary/80 mt-1">cos(c, v)</p>
                             </div>
                         </div>
                          <div className="flex items-start gap-3">
                             <HelpCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                             <div>
                               <h4 className="font-medium">Question Generation</h4>
-                              <p className="text-muted-foreground text-sm">The AI generates a set of questions (q₁, q₂, ...) designed to probe these identified gaps, effectively turning ambiguity into a path for inquiry.</p>
+                              <p className="text-muted-foreground text-sm">The AI generates questions (q₁, q₂, ...) designed to probe these identified gaps, effectively turning ambiguity into a path for inquiry.</p>
                               <p className="font-mono text-xs text-primary/80 mt-1">Σ(c, Rⁿ, cos(θ), ƒ(Vₙ)) -> [q₁, q₂, ...]</p>
                             </div>
                         </div>
