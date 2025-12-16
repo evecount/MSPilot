@@ -102,11 +102,12 @@ This algorithm institutionalizes the "Aha!" moment by targeting high-value geome
 
 We have established a complete system of reasoning based on a set of core geometric operations. Each algorithm is a mode of inquiry, defined by its mathematical relationship to the underlying vector space.
 
--   **Dimensional:** Concept Definition → `C -> Rⁿ`
--   **Comparative:** Relational Measurement → `cos(θ) = (u ⋅ v) / (||u|| ⋅ ||v||)`
--   **Creative:** Novelty Generation → `blend(c₁, c₂) -> cₙ`
--   **Adaptive:** Intent Projection → `f(V₁, V₂...Vₙ) -> Vₙ₊₁`
--   **Emergent:** Structured Inquiry → `Σ(C, Rⁿ, cos(θ), f(Vₙ)) -> q`
--   **Serendipity:** Constrained Randomness → `argmax(d(c_ref, c_prop)) | cos(θ) > ε`
+-   **Dimensional:** What is what based on many whats. (Concept Definition) → `C -> Rⁿ`
+-   **Comparative:** What has instead of what. (Relational Measurement) → `cos(θ) = (u ⋅ v) / (||u|| ⋅ ||v||)`
+-   **Creative:** What is from whats. (Novelty Generation) → `blend(c₁, c₂) -> cₙ`
+-   **Adaptive:** What because of what. (Intent Projection) → `f(V₁, V₂...Vₙ) -> Vₙ₊₁`
+-   **Emergent:** The exponent of creative with context and adaptive. (Structured Inquiry) → `Σ(C, Rⁿ, cos(θ), f(Vₙ)) -> q`
+-   **Serendipity:** What exists alongside what is that is akin to. (Constrained Randomness) → `argmax(d(c_ref, c_prop)) | cos(θ) > ε`
 
 These principles form a buildable architecture. We have shown how to represent concepts and how to operate on them. Now, we will revisit the very nature of that representation.
+
