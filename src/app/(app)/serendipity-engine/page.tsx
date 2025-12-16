@@ -1,6 +1,6 @@
 
 import { AppHeader } from "@/components/app-header";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Code, Sigma, GitCompare, Blend, BrainCircuit } from "lucide-react";
 
 export default function SerendipityEnginePage() {
