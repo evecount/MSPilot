@@ -15,6 +15,7 @@ const features = [
     title: 'Contextual Understanding',
     description: 'The algorithm of meaning: Language is both specific and ambiguous. A word is a point, but its meaning is a landscape.',
     architecture: 'Semantic Decomposition: The AI models text as a matrix of vectors (u, v), decomposing it into its literal components and subtext to construct a multi-layered model of meaning.',
+    func: 'f(x) -> { u, v }',
     href: '/contextual-understanding',
   },
   {
@@ -22,6 +23,7 @@ const features = [
     title: 'Paradoxical Inquiry',
     description: 'The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.',
     architecture: 'Dialectical Synthesis: The AI models opposing ideas as vectors (u, v) and measures the conceptual tension using cosine similarity. It then generates a synthesis vector that resolves the initial conflict.',
+    func: 'cos(u, v)',
     href: '/paradoxical-inquiry',
   },
   {
@@ -29,6 +31,7 @@ const features = [
     title: 'Adaptive Anticipation',
     description: 'The algorithm of assistance: The most effective help is not just responsive, but predictive. It answers the question you haven’t yet asked.',
     architecture: 'Vector Trajectory Analysis: By analyzing the conversational history as a trajectory in semantic space, the AI projects the most probable future vectors to anticipate needs and questions.',
+    func: 'ƒ(Vn) -> Vn+1',
     href: '/adaptive-anticipation',
   },
   {
@@ -36,6 +39,7 @@ const features = [
     title: 'Creative Synthesis',
     description: 'The algorithm of novelty: True creation is not making something from nothing, but seeing the hidden connection between existing things.',
     architecture: 'Conceptual Blending: The AI maps the properties of multiple, disparate concepts onto a new, unified conceptual space, generating a novel entity that inherits traits from all parents.',
+    func: 'blend(c1, c2)',
     href: '/creative-synthesis',
   },
   {
@@ -43,6 +47,7 @@ const features = [
     title: 'Emergent Inquiry',
     description: 'The algorithm of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of curiosity.',
     architecture: 'Recursive Question Generation: The AI analyzes a topic to identify its core entities and their relationships, then generates questions that probe ambiguities and gaps in the knowledge graph.',
+    func: 'topic -> [q1, q2...]',
     href: '/emergent-inquiry',
   },
   {
@@ -50,6 +55,7 @@ const features = [
     title: 'Serendipity Engine',
     description: 'The algorithm of intention: The most profound discoveries are often made when we are not looking for anything in particular.',
     architecture: 'Constrained Randomness: The AI initiates a conversation from a randomly selected (but curated) topic, providing a structured starting point for unstructured, serendipitous exploration.',
+    func: 'rand(topics)',
     href: '/serendipity-engine',
   },
 ];
@@ -99,12 +105,12 @@ export default function DashboardPage() {
                 <TableHead className="w-[200px]">Tool</TableHead>
                 <TableHead>Core Principle</TableHead>
                 <TableHead>Cognitive Architecture (The "Math")</TableHead>
-                <TableHead className="text-right">Action</TableHead>
+                <TableHead className="text-right">Function</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {features.map((feature) => (
-                <TableRow key={feature.title}>
+                <TableRow key={feature.title} className="cursor-pointer hover:bg-muted/50" onClick={() => window.location.href = feature.href}>
                   <TableCell>
                     <div className="flex items-center gap-3">
                       {feature.icon}
@@ -114,11 +120,7 @@ export default function DashboardPage() {
                   <TableCell className="max-w-xs text-muted-foreground">{feature.description}</TableCell>
                   <TableCell className="max-w-xs text-muted-foreground">{feature.architecture}</TableCell>
                   <TableCell className="text-right">
-                    <Button asChild variant="ghost" size="sm">
-                      <Link href={feature.href}>
-                        Explore <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
-                    </Button>
+                    <span className="font-mono text-primary">{feature.func}</span>
                   </TableCell>
                 </TableRow>
               ))}
