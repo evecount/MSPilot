@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Send, Sparkles, User, Bot, History, Trash2, MessageSquarePlus } from "lucide-react";
+import { Loader2, Send, Sparkles, User, Bot, History, Trash2, MessageSquarePlus, Plane, FolderKanban, Lightbulb, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -48,7 +48,7 @@ type HistoryItem = {
 
 const feedbackEmojis = ["👍", "👎", "🤯", "🤔", "😂"];
 
-export default function AdaptiveAnticipationClient() {
+export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickStart: (messages: Message[]) => void }) {
   const [result, setResult] = useState<AdaptiveAnticipationOutput | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -62,6 +62,15 @@ export default function AdaptiveAnticipationClient() {
       setHistory(JSON.parse(storedHistory));
     }
   }, []);
+
+  const clearConversation = () => {
+    setMessages([]);
+    setResult(null);
+    toast({
+        title: "Conversation Cleared",
+        description: "The chat has been cleared.",
+    });
+  };
 
   const saveToHistory = (input: AdaptiveAnticipationInput, output: AdaptiveAnticipationOutput) => {
     const newHistoryItem: HistoryItem = {
@@ -151,15 +160,29 @@ export default function AdaptiveAnticipationClient() {
     }
   }
 
+  useEffect(() => {
+    onQuickStart(messages);
+  }, [messages, onQuickStart]);
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <div className="lg:col-span-2 space-y-4">
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline">Conversation</CardTitle>
-            <CardDescription>
-              Your dialogue shapes the AI's understanding.
-            </CardDescription>
+             <div className="flex justify-between items-center">
+                <div>
+                    <CardTitle className="font-headline">Conversation</CardTitle>
+                    <CardDescription>
+                    Your dialogue shapes the AI's understanding.
+                    </CardDescription>
+                </div>
+                 {messages.length > 0 && (
+                    <Button variant="ghost" size="sm" onClick={clearConversation}>
+                        <X className="mr-2 h-4 w-4" />
+                        Clear
+                    </Button>
+                )}
+            </div>
           </CardHeader>
           <CardContent>
             <div className="border rounded-lg p-4 h-[400px] flex flex-col">
@@ -167,7 +190,7 @@ export default function AdaptiveAnticipationClient() {
                 <div className="space-y-4">
                   {messages.length === 0 && (
                      <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8">
-                        Start the conversation by typing a message below.
+                        Start the conversation by typing a message below, or use a Quick Start scenario.
                     </div>
                   )}
                   {messages.map((message, index) => (
@@ -355,5 +378,3 @@ export default function AdaptiveAnticipationClient() {
     </div>
   );
 }
-
-    
