@@ -18,7 +18,7 @@ export default function DimensionalAnalysisPage() {
           <Card className="bg-muted/50">
             <CardContent className="p-4 text-sm">
                 <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of space: Every word, concept, or idea can be mapped to a point in a high-dimensional space. The distance and direction between these points define their relationships.</p>
-                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Vector Embedding & Projection: The AI embeds text into a high-dimensional vector space (R^n) and allows for the exploration of these embeddings, revealing semantic proximity and conceptual relationships. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">x -> Rⁿ</span></p>
+                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Any concept can be represented as a point in a high-dimensional vector space. This is the foundation. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">x -> Rⁿ</span></p>
             </CardContent>
           </Card>
           <DimensionalAnalysisClient />

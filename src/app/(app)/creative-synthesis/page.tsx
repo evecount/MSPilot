@@ -18,7 +18,7 @@ export default function CreativeSynthesisPage() {
           <Card className="bg-muted/50">
             <CardContent className="p-4 text-sm">
                 <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of novelty: True creation is not making something from nothing, but seeing the hidden connection between existing things.</p>
-                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Conceptual Blending: The AI maps the properties of multiple, disparate concepts onto a new, unified conceptual space, generating a novel entity that inherits traits from all parents. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">blend(c1, c2)</span></p>
+                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> New ideas are formed by blending the vectors of existing concepts. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">blend(c1, c2)</span></p>
             </CardContent>
           </Card>
           <CreativeSynthesisClient />

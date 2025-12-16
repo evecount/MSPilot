@@ -18,7 +18,7 @@ export default function EmergentInquiryPage() {
           <Card className="bg-muted/50">
             <CardContent className="p-4 text-sm">
                 <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of curiosity.</p>
-                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Recursive Question Generation: The AI analyzes a topic to identify its core entities and their relationships, then generates questions that probe ambiguities and gaps in the knowledge graph. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">topic -> [q1, q2...]</span></p>
+                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Asking the right questions helps define the boundaries and relationships within a vector space. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">topic -> [q1, q2...]</span></p>
             </CardContent>
           </Card>
           <EmergentInquiryClient />
