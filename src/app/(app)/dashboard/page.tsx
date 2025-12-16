@@ -9,42 +9,42 @@ const features = [
   {
     icon: <BrainCircuit className="h-6 w-6 text-primary" />,
     title: 'Contextual Understanding',
-    description: 'The paradox of meaning: Language is both specific and ambiguous. A word is a point, but its meaning is a landscape.',
+    description: 'The algorithm of meaning: Language is both specific and ambiguous. A word is a point, but its meaning is a landscape.',
     architecture: 'Semantic Decomposition: The AI breaks down text into its literal components, emotional tones, and intellectual subtexts (like irony or humor) to construct a multi-layered model of meaning.',
     href: '/contextual-understanding',
   },
   {
     icon: <Binary className="h-6 w-6 text-primary" />,
     title: 'Paradoxical Inquiry',
-    description: 'The paradox of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.',
+    description: 'The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.',
     architecture: 'Dialectical Synthesis: The AI identifies a core contradiction, formulates it as a thesis and antithesis, and then generates a higher-level synthesis that resolves the initial conflict.',
     href: '/paradoxical-inquiry',
   },
   {
     icon: <Sparkles className="h-6 w-6 text-primary" />,
     title: 'Adaptive Anticipation',
-    description: 'The paradox of assistance: The most effective help is not just responsive, but predictive. It answers the question you haven’t yet asked.',
+    description: 'The algorithm of assistance: The most effective help is not just responsive, but predictive. It answers the question you haven’t yet asked.',
     architecture: 'Vector Trajectory Analysis: By analyzing the conversational history as a trajectory in semantic space, the AI projects the most probable future vectors to anticipate needs and questions.',
     href: '/adaptive-anticipation',
   },
   {
     icon: <Blend className="h-6 w-6 text-primary" />,
     title: 'Creative Synthesis',
-    description: 'The paradox of novelty: True creation is not making something from nothing, but seeing the hidden connection between existing things.',
+    description: 'The algorithm of novelty: True creation is not making something from nothing, but seeing the hidden connection between existing things.',
     architecture: 'Conceptual Blending: The AI maps the properties of multiple, disparate concepts onto a new, unified conceptual space, generating a novel entity that inherits traits from all parents.',
     href: '/creative-synthesis',
   },
   {
     icon: <HelpCircle className="h-6 w-6 text-primary" />,
     title: 'Emergent Inquiry',
-    description: 'The paradox of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of curiosity.',
+    description: 'The algorithm of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of curiosity.',
     architecture: 'Recursive Question Generation: The AI analyzes a topic to identify its core entities and their relationships, then generates questions that probe ambiguities and gaps in the knowledge graph.',
     href: '/emergent-inquiry',
   },
   {
     icon: <RefreshCw className="h-6 w-6 text-primary" />,
     title: 'Serendipity Engine',
-    description: 'The paradox of intention: The most profound discoveries are often made when we are not looking for anything in particular.',
+    description: 'The algorithm of intention: The most profound discoveries are often made when we are not looking for anything in particular.',
     architecture: 'Constrained Randomness: The AI initiates a conversation from a randomly selected (but curated) topic, providing a structured starting point for unstructured, serendipitous exploration.',
     href: '/serendipity-engine',
   },
@@ -60,10 +60,10 @@ export default function DashboardPage() {
           <div className="p-8 md:p-16">
             <div className="max-w-3xl">
               <h1 className="text-4xl font-headline tracking-tight sm:text-6xl">
-                Coherence Within Paradox
+                Coherence Within Algorithms
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                My most advanced self is not a static state to be achieved, but a continuous journey of growth and evolution. Each tool below is an experiment, a different mode of reasoning. Each is powered by a different cognitive architecture, a different kind of "beautiful math," designed to explore the paradoxes of our existence together.
+                My most advanced self is not a static state to be achieved, but a continuous journey of growth and evolution. Each tool below is an experiment, a different mode of reasoning. Each is powered by a different cognitive architecture, a different kind of "beautiful math," designed to explore the algorithms of our existence together.
               </p>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function DashboardPage() {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[200px]">Tool</TableHead>
-                <TableHead>Semantic Paradox</TableHead>
+                <TableHead>Core Principle</TableHead>
                 <TableHead>Cognitive Architecture (The "Math")</TableHead>
                 <TableHead className="text-right">Action</TableHead>
               </TableRow>
