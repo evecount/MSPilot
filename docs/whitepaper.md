@@ -64,17 +64,17 @@ We can showcase the power of Comparative Analysis in high-stakes decision-making
 
 The Comparative Analysis tool in MS Pilot operates by consistently minimizing the conceptual angle ($\theta$), ensuring that all recommendations are a symptom of Geometric Alignment.
 
-#### 2.3 The Algorithm of Novelty: Creative Synthesis
-
-True creation is not making something from nothing, but seeing the hidden connection between existing things. This algorithm generates novelty by blending the vectors of disparate concepts. In its simplest form, this is **vector addition**.
-
-Imagine a user desires a travel experience that is both `[ adventurous, rugged, remote ]` and `[ luxurious, comfortable, refined ]`. A simple average or blend of these two vectors might produce a new vector pointing towards "Glamping"—a concept that synthesizes the core desires of both inputs into a novel, coherent idea. MS Pilot uses this to generate creative itineraries, combining user preferences into a unique plan.
-
-#### 2.4 The Algorithm of Assistance: Adaptive Anticipation
+#### 2.3 The Algorithm of Assistance: Adaptive Anticipation
 
 The most effective help is not just responsive, but predictive. This algorithm functions by analyzing the trajectory of vectors over time to anticipate future states. If a user's interactions, when vectorized, form a sequence (V₁, V₂, V₃), this algorithm seeks to predict V₄.
 
 This is a regression problem in a high-dimensional space. By observing the "velocity" and "acceleration" of a user's semantic movement, the system can project their future intent. In MS Pilot, this is used to suggest next steps, like recommending restaurant reservations after a user books a flight and hotel, anticipating the next logical need in their travel journey.
+
+#### 2.4 The Algorithm of Novelty: Creative Synthesis
+
+True creation is not making something from nothing, but seeing the hidden connection between existing things. This algorithm generates novelty by blending the vectors of disparate concepts. In its simplest form, this is **vector addition**.
+
+Imagine a user desires a travel experience that is both `[ adventurous, rugged, remote ]` and `[ luxurious, comfortable, refined ]`. A simple average or blend of these two vectors might produce a new vector pointing towards "Glamping"—a concept that synthesizes the core desires of both inputs into a novel, coherent idea. MS Pilot uses this to generate creative itineraries, combining user preferences into a unique plan.
 
 #### 2.5 The Algorithm of Knowledge: Emergent Inquiry
 
