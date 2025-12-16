@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { Loader2, Send, Bot, User, RefreshCw } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Loader2, Send, Bot, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -44,28 +44,44 @@ export default function SerendipityEngineClient() {
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const [spinningTopic, setSpinningTopic] = useState<string | null>(null);
 
   const handleSpinTopic = async () => {
     setIsLoading(true);
     setActiveConversation(null);
-    const randomTopic = topics[Math.floor(Math.random() * topics.length)];
 
-    try {
-      const { openingLine } = await spontaneousConversation({ topic: randomTopic });
-      setActiveConversation({
-        topic: randomTopic,
-        messages: [{ role: 'bot', content: openingLine }],
-      });
-    } catch (error) {
-      console.error(error);
-      toast({
-        title: "An error occurred.",
-        description: "Failed to start a new conversation. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+    const spinDuration = 2000; // 2 seconds
+    const intervalTime = 100; // update every 100ms
+    let spinInterval: NodeJS.Timeout;
+
+    spinInterval = setInterval(() => {
+        const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+        setSpinningTopic(randomTopic);
+    }, intervalTime);
+
+    setTimeout(async () => {
+        clearInterval(spinInterval);
+        const finalTopic = topics[Math.floor(Math.random() * topics.length)];
+        setSpinningTopic(finalTopic);
+
+        try {
+            const { openingLine } = await spontaneousConversation({ topic: finalTopic });
+            setActiveConversation({
+                topic: finalTopic,
+                messages: [{ role: 'bot', content: openingLine }],
+            });
+        } catch (error) {
+            console.error(error);
+            toast({
+                title: "An error occurred.",
+                description: "Failed to start a new conversation. Please try again.",
+                variant: "destructive",
+            });
+        } finally {
+            setIsLoading(false);
+            setSpinningTopic(null);
+        }
+    }, spinDuration);
   };
 
   const handleSendMessage = (e: React.FormEvent) => {
@@ -101,14 +117,30 @@ export default function SerendipityEngineClient() {
             Press the button to generate a random conversation topic. I'll make the first move.
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <Button onClick={handleSpinTopic} disabled={isLoading} className="w-full">
-            {isLoading ? (
-              <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Generating Topic...</>
-            ) : (
-              <><RefreshCw className="mr-2 h-4 w-4" />Spin for a Topic</>
-            )}
-          </Button>
+        <CardContent className="flex justify-center items-center p-8">
+            <button
+                onClick={handleSpinTopic}
+                disabled={isLoading}
+                className={cn(
+                    "relative h-48 w-48 rounded-full flex items-center justify-center text-center p-4",
+                    "bg-primary text-primary-foreground font-headline text-lg",
+                    "transition-all duration-300 ease-in-out",
+                    "hover:scale-105 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-primary/50",
+                    "disabled:scale-100 disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed"
+                )}
+            >
+                {isLoading ? (
+                    <div className="flex flex-col items-center gap-2">
+                        {spinningTopic ? (
+                           <span className="animate-fade-in">{spinningTopic}</span>
+                        ) : (
+                           <Loader2 className="h-8 w-8 animate-spin" />
+                        )}
+                    </div>
+                ) : (
+                    <span>Spin for a Topic</span>
+                )}
+            </button>
         </CardContent>
       </Card>
 
