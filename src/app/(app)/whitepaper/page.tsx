@@ -44,8 +44,7 @@ const caseStudies = [
 function Markdown({ content }: { content: string }) {
   const lines = content.split('\n');
   const elements = [];
-  let inList = false;
-
+  
   for (let i = 0; i < lines.length; i++) {
     let line = lines[i];
 
@@ -66,31 +65,34 @@ function Markdown({ content }: { content: string }) {
     } else if (line.startsWith('> ')) {
       elements.push(<blockquote key={i} className="border-l-4 border-primary pl-4 italic my-4 text-muted-foreground" dangerouslySetInnerHTML={{ __html: line.substring(2) }} />);
     } else if (line.startsWith('---')) {
-        elements.push(<hr key={i} className="my-8" />);
+      elements.push(<hr key={i} className="my-8" />);
     } else if (line.startsWith('* ')) {
-       if (!inList) {
-        inList = true;
-        elements.push(<ul key={`ul-${i}`} className="list-disc pl-5 space-y-2 my-4 text-muted-foreground"></ul>);
-      }
-      const list = elements[elements.length - 1] as React.ReactElement;
-      list.props.children.push(<li key={i} dangerouslySetInnerHTML={{ __html: line.substring(2) }}></li>);
-    } else if (line.startsWith('1. ') || line.startsWith('2. ')) {
-         if (!inList) {
-            inList = true;
-            elements.push(<ol key={`ol-${i}`} className="list-decimal pl-5 space-y-2 my-4 text-muted-foreground"></ol>);
+        const listItems = [];
+        while (i < lines.length && lines[i].trim().startsWith('* ')) {
+            const itemLine = lines[i].substring(2).replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>').replace(/`(.*?)`/g, '<code class="font-mono text-primary p-1 rounded-md bg-background text-xs">$1</code>');
+            listItems.push(<li key={`li-${i}`} dangerouslySetInnerHTML={{ __html: itemLine }}></li>);
+            i++;
         }
-        const list = elements[elements.length - 1] as React.ReactElement;
-        list.props.children.push(<li key={i} dangerouslySetInnerHTML={{ __html: line.substring(3) }}></li>);
+        i--;
+        elements.push(<ul key={`ul-${i}`} className="list-disc pl-5 space-y-2 my-4 text-muted-foreground">{listItems}</ul>);
+    } else if (line.match(/^\d+\.\s/)) {
+        const listItems = [];
+        while (i < lines.length && lines[i].match(/^\d+\.\s/)) {
+            const itemLine = lines[i].substring(lines[i].indexOf('.') + 2).replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>').replace(/`(.*?)`/g, '<code class="font-mono text-primary p-1 rounded-md bg-background text-xs">$1</code>');
+            listItems.push(<li key={`li-${i}`} dangerouslySetInnerHTML={{ __html: itemLine }}></li>);
+            i++;
+        }
+        i--;
+        elements.push(<ol key={`ol-${i}`} className="list-decimal pl-5 space-y-2 my-4 text-muted-foreground">{listItems}</ol>);
     } else if (line.startsWith('$$')) {
         elements.push(<div key={i} className="font-mono text-center text-lg my-4 p-4 bg-muted rounded-md text-primary">{line.substring(2, line.length - 2)}</div>)
     } else if (line.trim().startsWith('|')) {
-        // Simple table parsing
         const tableRows = [];
         while (i < lines.length && lines[i].trim().startsWith('|')) {
             tableRows.push(lines[i]);
             i++;
         }
-        i--; // Decrement to process the next line correctly
+        i--;
 
         const headers = tableRows[0].split('|').slice(1, -1).map(h => h.trim());
         const rows = tableRows.slice(2).map(row => row.split('|').slice(1, -1).map(r => r.trim()));
@@ -118,8 +120,9 @@ function Markdown({ content }: { content: string }) {
             </div>
         );
     } else {
-      if (inList) inList = false;
-      elements.push(<p key={i} className="my-4 text-muted-foreground leading-7" dangerouslySetInnerHTML={{ __html: line }} />);
+      if (line.trim() !== '') {
+        elements.push(<p key={i} className="my-4 text-muted-foreground leading-7" dangerouslySetInnerHTML={{ __html: line }} />);
+      }
     }
   }
 
