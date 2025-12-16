@@ -161,10 +161,8 @@ export default function EmergentInquiryClient() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex justify-between items-center">
-            <CardTitle className="font-headline">Inquiry Tool</CardTitle>
+    <>
+      <div className="flex justify-end mb-4">
             <Sheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
                 <SheetTrigger asChild>
                     <Button variant="outline" size="sm">
@@ -197,11 +195,6 @@ export default function EmergentInquiryClient() {
                 </SheetContent>
             </Sheet>
         </div>
-        <CardDescription>
-          Provide a topic and I will ask questions to build a knowledge base with you.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
         {!activeInquiry ? (
               <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -318,7 +311,6 @@ export default function EmergentInquiryClient() {
                 </Card>
             </div>
         )}
-        </CardContent>
-    </Card>
+    </>
   );
 }

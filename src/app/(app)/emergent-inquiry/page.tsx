@@ -2,7 +2,7 @@
 import { AppHeader } from "@/components/app-header";
 import EmergentInquiryClient from "./client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BrainCircuit, GitCompare, HelpCircle, Ruler, Sigma } from "lucide-react";
+import { BrainCircuit, GitCompare, HelpCircle, Ruler, Sigma, Layers } from "lucide-react";
 
 export default function EmergentInquiryPage() {
   return (
@@ -22,11 +22,22 @@ export default function EmergentInquiryPage() {
                 <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Asking the right questions helps define the boundaries and relationships within a vector space. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">topic -> [q1, q2...]</span></p>
             </CardContent>
           </Card>
+          
           <div className="grid lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
-              <EmergentInquiryClient />
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline">Inquiry Tool</CardTitle>
+                        <CardDescription>
+                            Provide a topic and I will ask questions to build a knowledge base with you.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <EmergentInquiryClient />
+                    </CardContent>
+                </Card>
             </div>
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-1 space-y-8">
                  <Card>
                     <CardHeader>
                         <CardTitle className="font-headline flex items-center gap-2">
@@ -58,6 +69,25 @@ export default function EmergentInquiryPage() {
                               <h4 className="font-medium">Question Generation</h4>
                               <p className="text-muted-foreground text-sm">The AI generates questions (q) to either probe identified gaps directly or to transfer relevant questions from analogous concepts, turning both ambiguity and similarity into paths for inquiry.</p>
                               <p className="font-mono text-xs text-primary/80 mt-1">Σ(c, Rⁿ, cos(θ)) -> [q₁, q₂, ...]</p>
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline flex items-center gap-2">
+                            <Layers className="h-5 w-5"/>
+                            Deeper Abstraction
+                        </CardTitle>
+                        <CardDescription>Relational Fingerprinting.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                         <div className="flex items-start gap-3">
+                            <BrainCircuit className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                            <div>
+                              <h4 className="font-medium">Vectors of Similarities</h4>
+                              <p className="text-muted-foreground text-sm">The set of all cosine similarity scores between our topic vector (c) and every other vector in the knowledge space (Rⁿ) forms a new, higher-order vector. This "relational fingerprint" doesn't just place the concept, it describes its unique relationship to everything else, much like a CNN feature map.</p>
+                              <p className="font-mono text-xs text-primary/80 mt-1">[cos(c,v₁), cos(c,v₂)...] -> V_relational</p>
                             </div>
                         </div>
                     </CardContent>
