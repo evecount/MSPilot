@@ -12,7 +12,6 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarFooter,
 } from "@/components/ui/sidebar"
 
 const menuItems = [
@@ -23,11 +22,8 @@ const menuItems = [
   { href: "/creative-synthesis", label: "Creative Synthesis", icon: Blend },
   { href: "/emergent-inquiry", label: "Emergent Inquiry", icon: HelpCircle },
   { href: "/serendipity-engine", label: "Serendipity Engine", icon: RefreshCw },
-]
-
-const bottomMenuItems = [
-    { href: "/about", label: "About", icon: Info },
-    { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/about", label: "About", icon: Info },
+  { href: "/settings", label: "Settings", icon: Settings },
 ]
 
 export function AppSidebar() {
@@ -59,24 +55,6 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-       <SidebarFooter>
-        <SidebarMenu>
-            {bottomMenuItems.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                    asChild
-                    isActive={pathname.startsWith(item.href)}
-                    tooltip={{ children: item.label, side: "right", align: "center" }}
-                >
-                    <Link href={item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
-                    </Link>
-                </SidebarMenuButton>
-                </SidebarMenuItem>
-            ))}
-        </SidebarMenu>
-      </SidebarFooter>
     </Sidebar>
   )
 }
