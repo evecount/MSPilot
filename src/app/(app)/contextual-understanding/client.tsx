@@ -186,15 +186,6 @@ export default function ContextualUnderstandingClient() {
                   <p className="text-muted-foreground">{result.semanticMeaning}</p>
                 </div>
               </CardContent>
-              <CardFooter className="flex-col items-start gap-2">
-                <p className="text-xs text-muted-foreground">Continue your exploration:</p>
-                  <Button asChild variant="outline" size="sm">
-                      <Link href={`/paradoxical-inquiry?concept=${encodeURIComponent(result.semanticMeaning)}`}>
-                          <Binary className="mr-2 h-4 w-4" />
-                          Explore the Paradox
-                      </Link>
-                  </Button>
-              </CardFooter>
             </Card>
           </div>
         )}

@@ -32,7 +32,6 @@ export default function ParadoxicalInquiryClient() {
   const [result, setResult] = useState<ComparativeAnalysisOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
-  const searchParams = useSearchParams();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -40,16 +39,6 @@ export default function ParadoxicalInquiryClient() {
       concept: "",
     },
   });
-  
-  useEffect(() => {
-    const conceptParam = searchParams.get('concept');
-    if (conceptParam) {
-      form.setValue('concept', conceptParam);
-      // Automatically submit the form if the concept is from the query param
-      onSubmit({ concept: conceptParam });
-    }
-  }, [searchParams, form]);
-
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
@@ -141,14 +130,6 @@ export default function ParadoxicalInquiryClient() {
              <div>
               <h3 className="font-semibold">Explanation of the Paradox</h3>
               <p className="text-muted-foreground text-sm whitespace-pre-wrap">{result.explanation}</p>
-            </div>
-            <div className="border-t pt-4">
-                <Button asChild variant="outline">
-                    <Link href={`/comparative-analysis?conceptA=${encodeURIComponent(result.conceptA)}&conceptB=${encodeURIComponent(result.conceptB)}`}>
-                        <GitCompare className="mr-2 h-4 w-4" />
-                        Analyze these concepts in Comparative Analysis
-                    </Link>
-                </Button>
             </div>
           </CardContent>
         </Card>
