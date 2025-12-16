@@ -1,9 +1,9 @@
 
 import { AppHeader } from "@/components/app-header";
-import ComparativeAnalysisClient from "./client";
+import ParadoxicalInquiryClient from "./client";
 import { Card, CardContent } from "@/components/ui/card";
 
-export default function ComparativeAnalysisPage() {
+export default function ParadoxicalInquiryPage() {
   return (
     <div className="flex min-h-screen w-full flex-col">
       <AppHeader title="Paradoxical Inquiry" />
@@ -12,16 +12,16 @@ export default function ComparativeAnalysisPage() {
           <div className="space-y-2">
             <h1 className="text-3xl font-headline">Paradoxical Inquiry</h1>
             <p className="text-muted-foreground">
-             Measure the semantic "distance" between two concepts to reveal their hidden relationships.
+             Deconstruct a concept to find the opposing ideas held within it, revealing the tension that gives it meaning.
             </p>
           </div>
            <Card className="bg-muted/50">
             <CardContent className="p-4 text-sm">
                 <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.</p>
-                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Dialectical Synthesis: The AI models opposing ideas as vectors (u, v) and measures the conceptual tension using cosine similarity. It then generates a synthesis vector that resolves the initial conflict. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">cos(u, v)</span></p>
+                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> The AI models a concept to find its internal paradoxical vectors (u, v) and measures the conceptual tension using cosine similarity. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">concept -&gt; {`{u, v}`}</span></p>
             </CardContent>
           </Card>
-          <ComparativeAnalysisClient />
+          <ParadoxicalInquiryClient />
         </div>
       </main>
     </div>

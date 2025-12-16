@@ -2,10 +2,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2, History, Trash2, MessageSquarePlus } from "lucide-react";
+import { Loader2, Wand2, History, Trash2, MessageSquarePlus, GitCompare, Binary } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +18,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { contextualUnderstanding, type ContextualUnderstandingInput, type ContextualUnderstandingOutput } from "@/ai/flows/contextual-understanding";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -185,6 +186,15 @@ export default function ContextualUnderstandingClient() {
                   <p className="text-muted-foreground">{result.semanticMeaning}</p>
                 </div>
               </CardContent>
+              <CardFooter className="flex-col items-start gap-2">
+                <p className="text-xs text-muted-foreground">Continue your exploration:</p>
+                  <Button asChild variant="outline" size="sm">
+                      <Link href={`/paradoxical-inquiry?concept=${encodeURIComponent(result.semanticMeaning)}`}>
+                          <Binary className="mr-2 h-4 w-4" />
+                          Explore the Paradox
+                      </Link>
+                  </Button>
+              </CardFooter>
             </Card>
           </div>
         )}
@@ -292,5 +302,3 @@ export default function ContextualUnderstandingClient() {
     </div>
   );
 }
-
-    

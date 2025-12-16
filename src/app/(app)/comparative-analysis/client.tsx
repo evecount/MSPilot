@@ -1,10 +1,11 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useSearchParams } from "next/navigation";
 import { Loader2, Wand2, ArrowRight, ArrowLeftRight, ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -45,6 +46,7 @@ export default function ComparativeAnalysisClient() {
   const [result, setResult] = useState<ComparativeAnalysisOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const searchParams = useSearchParams();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -53,6 +55,16 @@ export default function ComparativeAnalysisClient() {
       conceptB: "",
     },
   });
+
+  useEffect(() => {
+    const conceptAParam = searchParams.get('conceptA');
+    const conceptBParam = searchParams.get('conceptB');
+    if (conceptAParam && conceptBParam) {
+      form.setValue('conceptA', conceptAParam);
+      form.setValue('conceptB', conceptBParam);
+      onSubmit({ conceptA: conceptAParam, conceptB: conceptBParam });
+    }
+  }, [searchParams, form]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);

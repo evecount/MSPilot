@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -18,6 +19,8 @@ const ComparativeAnalysisInputSchema = z.object({
 export type ComparativeAnalysisInput = z.infer<typeof ComparativeAnalysisInputSchema>;
 
 const ComparativeAnalysisOutputSchema = z.object({
+  conceptA: z.string().describe('The first concept, potentially rephrased for clarity by the AI.'),
+  conceptB: z.string().describe('The second concept, potentially rephrased for clarity by the AI.'),
   cosineSimilarity: z.number().min(-1).max(1).describe('The cosine similarity score between -1 and 1.'),
   interpretation: z.string().describe('The geometric interpretation of the similarity score (e.g., same direction, orthogonal, opposite directions).'),
   coherenceOutcome: z.string().describe('An analysis of the relationship, such as "Maximum Redundancy," "Zero Redundancy," or "Maximum Dissipation."'),
@@ -35,7 +38,9 @@ const prompt = ai.definePrompt({
   output: {schema: ComparativeAnalysisOutputSchema},
   prompt: `You are an AI expert in vector space analysis and semantics. Your task is to analyze two concepts, determine their relationship in a high-dimensional vector space, and explain it using the principles of Cosine Similarity.
 
-You will simulate calculating the Cosine Similarity between the vector representations of Concept A and Concept B.
+First, clarify or rephrase the input concepts if needed to make them more distinct or clearer for comparison. Output these as conceptA and conceptB.
+
+Then, you will simulate calculating the Cosine Similarity between the vector representations of Concept A and Concept B.
 - If they are nearly identical in meaning (e.g., "move a package" and "transport a box"), the score should be close to 1.
 - If they are unrelated (e.g., "boiling water" and "the theory of relativity"), the score should be close to 0.
 - If they are opposite in meaning (e.g., "creation" and "destruction"), the score should be close to -1.
@@ -48,8 +53,8 @@ Based on the calculated score, provide the geometric interpretation and a "Coher
 
 Finally, provide a clear explanation for the user.
 
-Concept A: {{{conceptA}}}
-Concept B: {{{conceptB}}}
+Original Concept A: {{{conceptA}}}
+Original Concept B: {{{conceptB}}}
 `,
 });
 
