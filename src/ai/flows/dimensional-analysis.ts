@@ -1,9 +1,9 @@
 'use server';
 
 /**
- * @fileOverview A flow that uses generative AI to analyze text and represent it in a high-dimensional space.
+ * @fileOverview A flow that uses generative AI to analyze two different concepts, represent them in a high-dimensional space, and measure their structural "entanglement".
  *
- * - dimensionalAnalysis - A function that handles the dimensional analysis process.
+ * - dimensionalAnalysis - A function that handles the dimensional analysis process for two concepts.
  * - DimensionalAnalysisInput - The input type for the dimensionalAnalysis function.
  * - DimensionalAnalysisOutput - The return type for the dimensionalAnalysis function.
  */
@@ -12,15 +12,18 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const DimensionalAnalysisInputSchema = z.object({
-  text: z
+  problemA: z
     .string()
-    .describe('The text to be analyzed and mapped to a high-dimensional space.'),
+    .describe('The first problem or concept to be analyzed.'),
+  problemB: z
+    .string()
+    .describe('The second, seemingly different problem or concept to be analyzed.'),
 });
 export type DimensionalAnalysisInput = z.infer<typeof DimensionalAnalysisInputSchema>;
 
 const DimensionalAnalysisOutputSchema = z.object({
-  vector: z.array(z.number()).describe('A simplified, 5-dimensional vector representation of the text.'),
-  analysis: z.string().describe('An AI-generated analysis of the text\'s position in the semantic vector space, explaining what the dimensions might represent.'),
+  entanglementScore: z.number().min(0).max(1).describe('A score from 0 (completely unrelated) to 1 (perfectly entangled) representing the structural similarity of the two problems. This is an abstraction of vector distance.'),
+  analysis: z.string().describe('An AI-generated analysis explaining how the two seemingly different problems are structurally similar or "entangled" at an algorithmic level.'),
 });
 export type DimensionalAnalysisOutput = z.infer<typeof DimensionalAnalysisOutputSchema>;
 
@@ -32,13 +35,18 @@ const prompt = ai.definePrompt({
   name: 'dimensionalAnalysisPrompt',
   input: {schema: DimensionalAnalysisInputSchema},
   output: {schema: DimensionalAnalysisOutputSchema},
-  prompt: `You are an AI that can perceive and interpret high-dimensional vector spaces. Your task is to take a piece of text and map it to a simplified 5-dimensional vector space.
+  prompt: `You are an AI that can perceive and interpret high-dimensional vector spaces. Your task is to take two seemingly different problems, treat them as algorithms, and reveal their hidden structural similarity (their "entanglement").
 
-Each dimension in your vector should represent a fundamental, abstract concept (e.g., "concreteness vs. abstractness", "formality", "emotional intensity", "simplicity vs. complexity", "temporality"). The values should be between -1 and 1.
+For example, "making a burger faster" and "car manufacturing efficiency" are the same problem: optimizing a multi-stage assembly line.
 
-After generating the vector, provide a brief analysis explaining what each dimension in your vector represents and why the input text was mapped to those specific values.
+1.  Analyze the two problems provided below.
+2.  Abstract each one into its core algorithmic components.
+3.  Determine their structural similarity.
+4.  Produce an "Entanglement Score" from 0 (totally unrelated) to 1 (structurally identical). This is your conceptual measurement of the distance between their vectors.
+5.  Provide a clear, insightful analysis explaining the hidden connection or "entanglement" between them. Reveal the underlying algorithm they both share.
 
-Text to Analyze: {{{text}}}
+Problem A: {{{problemA}}}
+Problem B: {{{problemB}}}
 `,
 });
 

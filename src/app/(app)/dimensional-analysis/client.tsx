@@ -5,8 +5,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Loader2, Wand2 } from 'lucide-react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { Loader2, Wand2, Link as LinkIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -21,9 +20,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { dimensionalAnalysis, type DimensionalAnalysisOutput } from '@/ai/flows/dimensional-analysis';
+import { Progress } from '@/components/ui/progress';
 
 const formSchema = z.object({
-  text: z.string().min(10, {
+  problemA: z.string().min(10, {
+    message: 'Please enter at least 10 characters.',
+  }),
+  problemB: z.string().min(10, {
     message: 'Please enter at least 10 characters.',
   }),
 });
@@ -36,7 +39,8 @@ export default function DimensionalAnalysisClient() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      text: '',
+      problemA: '',
+      problemB: '',
     },
   });
 
@@ -58,81 +62,98 @@ export default function DimensionalAnalysisClient() {
     }
   }
 
-  const chartData = result?.vector.map((value, index) => ({
-    name: `Dim ${index + 1}`,
-    value: value,
-  }));
-
   return (
-    <div className="grid md:grid-cols-2 gap-6">
-      <div className="space-y-6">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
-              name="text"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Text to Analyze</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Enter any text, concept, or idea..."
-                      className="min-h-[150px] resize-none"
-                      {...field}
+    <div className="space-y-6">
+       <Card>
+            <CardHeader>
+                <CardTitle>Entanglement Measurement</CardTitle>
+                <CardDescription>Enter two seemingly different problems to reveal their shared algorithmic core.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                        control={form.control}
+                        name="problemA"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Problem A</FormLabel>
+                            <FormControl>
+                            <Textarea
+                                placeholder="e.g., 'Making a burger faster'"
+                                className="min-h-[100px] resize-none"
+                                {...field}
+                            />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
                     />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" disabled={isLoading} className="w-full">
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Analyzing...
-                </>
-              ) : (
-                <>
-                  <Wand2 className="mr-2 h-4 w-4" />
-                  Analyze in Rⁿ
-                </>
-              )}
-            </Button>
-          </form>
-        </Form>
-      </div>
-      <div>
+                    <FormField
+                        control={form.control}
+                        name="problemB"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Problem B</FormLabel>
+                            <FormControl>
+                            <Textarea
+                                placeholder="e.g., 'Improving car manufacturing efficiency'"
+                                className="min-h-[100px] resize-none"
+                                {...field}
+                            />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    </div>
+                    <Button type="submit" disabled={isLoading} className="w-full">
+                    {isLoading ? (
+                        <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Analyzing...
+                        </>
+                    ) : (
+                        <>
+                        <Wand2 className="mr-2 h-4 w-4" />
+                        Measure Entanglement
+                        </>
+                    )}
+                    </Button>
+                </form>
+                </Form>
+            </CardContent>
+        </Card>
+      
         {result && (
           <Card className="animate-fade-in">
             <CardHeader>
-              <CardTitle className="font-headline">Dimensional Analysis Result</CardTitle>
-              <CardDescription>A projection into a 5-dimensional semantic space.</CardDescription>
+              <CardTitle className="font-headline">Analysis Result</CardTitle>
+              <CardDescription>The underlying algorithmic connection between the two problems.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="h-[200px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis type="number" domain={[-1, 1]} />
-                    <YAxis dataKey="name" type="category" />
-                    <Tooltip
-                        contentStyle={{
-                            backgroundColor: 'hsl(var(--background))',
-                            borderColor: 'hsl(var(--border))'
-                        }}
-                    />
-                    <Bar dataKey="value" fill="hsl(var(--primary))" />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+            <CardContent className="space-y-6">
+                <div className="space-y-2">
+                    <div className="flex justify-between items-baseline">
+                        <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2"><LinkIcon className="h-4 w-4" />Entanglement Score</h3>
+                        <p className={`font-mono text-lg font-bold text-primary`}>
+                            {result.entanglementScore.toFixed(4)}
+                        </p>
+                    </div>
+                    <Progress value={result.entanglementScore * 100} />
+                    <div className="flex justify-between items-baseline text-xs text-muted-foreground">
+                        <span>Unrelated</span>
+                        <span>Identical</span>
+                    </div>
+                </div>
+
               <div>
-                <h3 className="font-semibold">Analysis</h3>
+                <h3 className="font-semibold">Explanation of Entanglement</h3>
                 <p className="text-muted-foreground whitespace-pre-wrap">{result.analysis}</p>
               </div>
             </CardContent>
           </Card>
         )}
-      </div>
     </div>
   );
 }
