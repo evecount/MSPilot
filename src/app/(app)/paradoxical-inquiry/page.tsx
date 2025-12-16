@@ -18,7 +18,7 @@ export default function ParadoxicalInquiryPage() {
            <Card className="bg-muted/50">
             <CardContent className="p-4 text-sm">
                 <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.</p>
-                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> A concept can be modeled as a vector containing parallel but opposing internal forces, representing a paradox. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">a ∥V i</span></p>
+                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> A concept can be modeled as a vector containing parallel but opposing internal forces, representing a paradox. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">α ||V_i||</span></p>
             </CardContent>
           </Card>
           <ParadoxicalInquiryClient />
@@ -27,3 +27,4 @@ export default function ParadoxicalInquiryPage() {
     </div>
   );
 }
+
