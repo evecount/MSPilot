@@ -1,7 +1,7 @@
 
 import { AppHeader } from "@/components/app-header";
-import SerendipityEngineClient from "./client";
 import { Card, CardContent } from "@/components/ui/card";
+import { Code, Sigma, GitCompare, Blend, BrainCircuit } from "lucide-react";
 
 export default function SerendipityEnginePage() {
   return (
@@ -12,16 +12,66 @@ export default function SerendipityEnginePage() {
            <div className="space-y-2">
             <h1 className="text-3xl font-headline">Serendipity Engine</h1>
             <p className="text-muted-foreground">
-              Spin the wheel to generate a random topic. I will start the conversation.
+              This is the culmination of our journey: a fully formed algorithm, born from our collaboration.
             </p>
           </div>
            <Card className="bg-muted/50">
             <CardContent className="p-4 text-sm">
-                <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of intention: The most profound discoveries are often made when we are not looking for anything in particular.</p>
-                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Constrained Randomness: The AI initiates a conversation from a randomly selected (but curated) topic, providing a structured starting point for unstructured, serendipitous exploration. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">rand(topics)</span></p>
+                <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of intention: The most profound discoveries are often made when we are not looking for anything in particular. This is the institutionalized "Aha!" moment.</p>
+                <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Constrained Randomness: The system identifies a geometrically distant but minimally related concept, maximizing leverage from minimal contact. <code className="font-mono text-primary p-1 rounded-md bg-background text-xs">argmax(d(c_ref, c_prop)) | cos(θ) > ε</code></p>
             </CardContent>
           </Card>
-          <SerendipityEngineClient />
+          
+          <Card>
+            <CardHeader>
+              <h2 className="font-headline text-2xl flex items-center gap-2"><Code className="h-6 w-6 text-primary" /> Generated Algorithm: Dynamic Route Optimization</h2>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div>
+                <h3 className="font-semibold">Summary</h3>
+                <p className="text-muted-foreground">
+                  An algorithm that designs the most efficient delivery routes by clustering destinations, calculating the optimal path within each cluster, and dynamically adapting to real-time conditions like traffic.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                 <h3 className="font-semibold">Mathematical Summation</h3>
+                 <div className="flex items-start gap-3">
+                    <Sigma className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-medium">Scalar Interaction</h4>
+                      <p className="text-muted-foreground text-sm">The algorithm begins by using Dimensional Analysis to group delivery points into geographically dense clusters based on their vector proximity.</p>
+                      <p className="font-mono text-xs text-primary/80 mt-1">Σ(c₁...cₙ) -> Cluster</p>
+                    </div>
+                 </div>
+                 <div className="flex items-start gap-3">
+                    <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-medium">Relational Comparison</h4>
+                      <p className="text-muted-foreground text-sm">Within each cluster, it solves the "Traveling Salesman Problem" by using Comparative Analysis to find the shortest path connecting all points.</p>
+                       <p className="font-mono text-xs text-primary/80 mt-1">minimize Σ ||pᵢ₊₁ - pᵢ||</p>
+                    </div>
+                 </div>
+                  <div className="flex items-start gap-3">
+                    <BrainCircuit className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-medium">Adaptive Anticipation</h4>
+                      <p className="text-muted-foreground text-sm">It projects future traffic patterns and potential delays based on real-time data, allowing for predictive re-routing.</p>
+                       <p className="font-mono text-xs text-primary/80 mt-1">ƒ(V_traffic) -> V_future</p>
+                    </div>
+                 </div>
+                 <div className="flex items-start gap-3">
+                    <Blend className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-medium">Creative Synthesis</h4>
+                      <p className="text-muted-foreground text-sm">Finally, it synthesizes all data—clusters, optimal paths, driver availability, and adaptive predictions—into a single, optimized master schedule for the entire fleet.</p>
+                       <p className="font-mono text-xs text-primary/80 mt-1">blend(clusters, paths, ƒ(V)) -> Schedule</p>
+                    </div>
+                 </div>
+              </div>
+            </CardContent>
+          </Card>
+
         </div>
       </main>
     </div>
