@@ -14,14 +14,14 @@ const features = [
     icon: <BrainCircuit className="h-6 w-6 text-primary" />,
     title: 'Contextual Understanding',
     description: 'The algorithm of meaning: Language is both specific and ambiguous. A word is a point, but its meaning is a landscape.',
-    architecture: 'Semantic Decomposition: The AI breaks down text into its literal components, emotional tones, and intellectual subtexts (like irony or humor) to construct a multi-layered model of meaning.',
+    architecture: 'Semantic Decomposition: The AI models text as a matrix of vectors (u, v), decomposing it into its literal components and subtext to construct a multi-layered model of meaning.',
     href: '/contextual-understanding',
   },
   {
     icon: <Binary className="h-6 w-6 text-primary" />,
     title: 'Paradoxical Inquiry',
     description: 'The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.',
-    architecture: 'Dialectical Synthesis: The AI identifies a core contradiction, formulates it as a thesis and antithesis, and then generates a higher-level synthesis that resolves the initial conflict.',
+    architecture: 'Dialectical Synthesis: The AI models opposing ideas as vectors (u, v) and measures the conceptual tension using cosine similarity. It then generates a synthesis vector that resolves the initial conflict.',
     href: '/paradoxical-inquiry',
   },
   {
