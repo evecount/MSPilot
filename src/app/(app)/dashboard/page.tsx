@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -49,15 +48,8 @@ export default function DashboardPage() {
     <div className="flex min-h-screen w-full flex-col">
       <AppHeader title="Dashboard" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
-        <div className="relative isolate overflow-hidden rounded-lg border">
-          <Image
-            src="https://picsum.photos/1200/400"
-            alt="Abstract background"
-            width={1200}
-            height={400}
-            className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20"
-            data-ai-hint="abstract space"
-          />
+        <div className="relative isolate overflow-hidden rounded-lg border bg-background">
+           <div className="absolute inset-0 -z-10 h-full w-full bg-[radial-gradient(#22404_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
           <div className="p-8 md:p-16">
             <div className="max-w-2xl">
               <h1 className="text-4xl font-headline tracking-tight sm:text-6xl">
