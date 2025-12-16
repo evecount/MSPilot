@@ -3,7 +3,7 @@
 
 import Link from 'next/link'
 import React from 'react';
-import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler, Truck, Users, TrendingUp, Home } from 'lucide-react'
+import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler, Truck, Users, TrendingUp, Home, DollarSign } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -180,6 +180,39 @@ const briefs = [
                 tools: ["Adaptive Anticipation"]
             }
         ]
+    },
+    {
+        id: "finance",
+        name: "Finance",
+        company: "Bridgewater",
+        problem: "How can we evaluate the risk and return of an investment portfolio by understanding its elemental components?",
+        icon: <DollarSign className="h-5 w-5" />,
+        steps: [
+            {
+                step: 1,
+                title: "Define Portfolio & Market Vectors",
+                description: "Represent a portfolio as a vector of asset quantities (P) and the market as a vector of asset prices (V).",
+                tools: ["Dimensional Analysis"]
+            },
+            {
+                step: 2,
+                title: "Calculate Total Value (Dot Product)",
+                description: "Calculate the total portfolio value by taking the dot product of the portfolio vector and the price vector (P · V). This projects your holdings onto market prices.",
+                tools: ["Comparative Analysis"]
+            },
+            {
+                step: 3,
+                title: "Model Future Scenarios",
+                description: "Generate potential future market price vectors (V_future) based on different economic conditions (e.g., high inflation, recession).",
+                tools: ["Creative Synthesis"]
+            },
+            {
+                step: 4,
+                title: "Anticipate Risk & Opportunity",
+                description: "Run dot products against future scenarios (P · V_future) to forecast potential gains or losses and identify which assets contribute most to volatility.",
+                tools: ["Adaptive Anticipation"]
+            }
+        ]
     }
 ]
 
@@ -203,7 +236,7 @@ export default function DashboardPage() {
         </div>
 
         <Tabs defaultValue={briefs[0].id} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 h-auto">
                 {briefs.map((brief) => (
                     <TabsTrigger key={brief.id} value={brief.id} className="flex gap-2 items-center">
                         {brief.icon}
