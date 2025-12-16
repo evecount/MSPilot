@@ -44,14 +44,25 @@ Consider the simple question: "Is a tomato more like a book, or more like an app
 When plotted in this space, the vector for the **Tomato** is clearly positioned closest to the **Apple** vector. The core function of this algorithm is to make abstract similarity or difference a quantifiable distance. This is the foundation upon which all other reasoning is built.
 
 #### 2.2 The Algorithm of Opposition: Comparative Analysis
+Once concepts are established as vectors in space (via Dimensional Analysis), the core task of intelligence is to measure their relationship. We define this as the Algorithm of Opposition, which determines how similar or dissimilar two vectors are. This is the foundation of comparison, correlation, and negation.
 
-Two opposing ideas are not a conflict to be won, but a tension to be held and transcended. This algorithm measures the relationship between two concepts by calculating the angle between their vectors using **Cosine Similarity**, a normalized dot product.
+##### 2.2.1 Operationalizing the Dot Product
+The mathematical function of this algorithm is the Dot Product, or more commonly in AI, Cosine Similarity. It measures the angle ($\theta$) between two vectors ($\mathbf{u}$ and $\mathbf{v}$). The smaller the angle, the stronger the conceptual alignment.
+$$\cos(\theta) = \frac{\mathbf{u} \cdot \mathbf{v}}{||\mathbf{u}|| \cdot ||\mathbf{v}||}$$
+Result: A score between -1 (perfect opposition) and +1 (perfect alignment).
 
-*   **A score near 1:** The vectors point in the same direction. The concepts are nearly identical (e.g., "move a package" and "transport a box").
-*   **A score near 0:** The vectors are orthogonal. The concepts are unrelated (e.g., "boiling water" and "the theory of relativity").
-*   **A score near -1:** The vectors point in opposite directions. The concepts are contradictory (e.g., "creation" and "destruction").
+##### Case Study: Investment Portfolio Alignment (Problem 5)
+We can showcase the power of Comparative Analysis in high-stakes decision-making by matching an investor's goals to an asset's profile.
 
-In the **Finance** project brief within MLPilot, this principle is extended. The dot product of a portfolio vector (shares) and a market price vector (prices) calculates the portfolio's total value, projecting holdings onto market realities.
+**Vector Definition:**
+**Investor Risk Vector ($\mathbf{u}$):** A vector quantifying the client's tolerance for volatility, time horizon, and liquidity needs.
+**Asset Performance Vector ($\mathbf{v}$):** A vector quantifying the stock or bond's historical return, market beta, and volatility profile.
+
+**Geometric Reasoning:** The algorithm calculates the Cosine Similarity between $\mathbf{u}$ and $\mathbf{v}$.
+**High Similarity ($\approx +1$):** Indicates the asset's risk/return profile is in geometric alignment with the investor's tolerance. This is a match.
+**High Opposition ($\approx 0$ or negative):** Indicates misalignment. For example, a low-risk tolerance vector ($\mathbf{u}$) paired with a highly volatile asset vector ($\mathbf{v}$) results in a geometrically opposed relationship.
+
+The Comparative Analysis tool in MLPilot operates by consistently minimizing the conceptual angle ($\theta$), ensuring that all recommendations are a symptom of Geometric Alignment.
 
 #### 2.3 The Algorithm of Novelty: Creative Synthesis
 
@@ -77,3 +88,4 @@ Internally, however, this is a multi-step synthesis of our other core algorithms
 3.  **Creative & Adaptive Synthesis:** A truly insightful question often connects the user's topic to a related but distinct domain (`Creative Synthesis`) or anticipates where the user's inquiry might lead next (`Adaptive Anticipation`).
 
 The final output—the question—is an "extraction" from this complex analysis. The AI identifies a conceptual void and formulates a natural language query to probe it. This process treats knowledge not as a static possession, but as an emergent property of structured curiosity, which is demonstrated in the **Emergent Inquiry** tool by having the AI lead the dialogue to build a knowledge base from scratch.
+
