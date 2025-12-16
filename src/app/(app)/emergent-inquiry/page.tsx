@@ -13,12 +13,12 @@ export default function EmergentInquiryPage() {
           <div className="space-y-2">
             <h1 className="text-3xl font-headline">Emergent Inquiry</h1>
             <p className="text-muted-foreground">
-              Provide a topic and I will ask the questions. Together, we will build a new knowledge base.
+              This is not a simple Q&A. Provide a topic, and I will ask questions. Our dialogue—the history of our exchange—will shape a new, shared knowledge base together.
             </p>
           </div>
           <Card className="bg-muted/50">
             <CardContent className="p-4 text-sm">
-                <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of curiosity.</p>
+                <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of a shared, evolving dialogue.</p>
                 <p className="mt-2"><span className="font-semibold text-foreground/90">Cognitive Architecture:</span> Asking the right questions helps define the boundaries and relationships within a vector space. <span className="font-mono text-primary p-1 rounded-md bg-background text-xs">topic -> [q1, q2...]</span></p>
             </CardContent>
           </Card>
@@ -29,7 +29,7 @@ export default function EmergentInquiryPage() {
                     <CardHeader>
                         <CardTitle className="font-headline">Inquiry Tool</CardTitle>
                         <CardDescription>
-                            Provide a topic and I will ask questions to build a knowledge base with you.
+                            Provide a topic to begin our dialogue. Your answers shape my next questions.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>

@@ -162,7 +162,10 @@ export default function EmergentInquiryClient() {
 
   return (
     <>
-      <div className="flex justify-end mb-4">
+      <div className="flex justify-between items-center mb-4">
+            <h3 className="text-lg font-medium">
+                {activeInquiry ? "Current Inquiry" : "Start a New Inquiry"}
+            </h3>
             <Sheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
                 <SheetTrigger asChild>
                     <Button variant="outline" size="sm">
