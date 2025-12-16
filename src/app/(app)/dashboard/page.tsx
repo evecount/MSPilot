@@ -2,10 +2,10 @@
 'use client';
 
 import Link from 'next/link'
+import React from 'react';
 import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 
@@ -68,6 +68,37 @@ const features = [
   }
 ];
 
+const algorithmSteps = [
+    {
+      step: 1,
+      title: "Understand the User's Need",
+      problem: "A user submits a vague query: 'I want to go somewhere fun for a weekend.' How do we turn this into actionable parameters?",
+      solution: "We must understand the user's true intent by analyzing the emotional and semantic content of their request.",
+      tools: ["Contextual Understanding", "Emergent Inquiry"]
+    },
+    {
+      step: 2,
+      title: "Match Listings to Intent",
+      problem: "We have thousands of listings, from 'rustic cabin in the woods' to 'modern downtown loft.' How do we find the best matches for a user who wants 'fun'?",
+      solution: "By measuring the semantic distance between the user's intent and the listing descriptions, we can find the closest conceptual matches, not just keyword matches.",
+      tools: ["Comparative Analysis", "Dimensional Analysis"]
+    },
+    {
+      step: 3,
+      title: "Generate a Creative Itinerary",
+      problem: "The user is staying in a 'modern downtown loft' and likes 'jazz music' and 'spicy food.' How do we create a compelling, personalized weekend plan?",
+      solution: "We synthesize these disparate concepts—'loft,' 'jazz,' 'spicy food'—into a novel and creative itinerary that feels handcrafted.",
+      tools: ["Creative Synthesis"]
+    },
+    {
+      step: 4,
+      title: "Anticipate Future Needs",
+      problem: "The user has booked their trip. How do we continue to provide value and make their experience seamless?",
+      solution: "By analyzing their booking and itinerary, we can anticipate their next needs: 'You might need a dinner reservation near the jazz club,' or 'Here's the weather forecast for your trip.'",
+      tools: ["Adaptive Anticipation"]
+    }
+  ];
+
 export default function DashboardPage() {
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -78,19 +109,57 @@ export default function DashboardPage() {
           <div className="p-8 md:p-16">
             <div className="max-w-3xl">
               <h1 className="text-4xl font-headline tracking-tight sm:text-6xl">
-                Coherence Within Algorithms
+                Deconstructing Complexity
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Every complex system can be understood as an algorithm. Airbnb, for example, is not just a platform; it's a dynamic algorithm of supply and demand. Uber is an algorithm for fluid logistics. At their core, they are all built on beautiful math. The tools below are designed to help you see, understand, and build these kinds of algorithms.
+                Complex systems are built from simple algorithms. A travel booking site isn't magic; it's a series of logical steps. Below is a project brief to design such a site. See how MLPilot's tools can be composed to build the solution.
               </p>
             </div>
           </div>
         </div>
 
+        <div className="space-y-8">
+            {algorithmSteps.map((step, index) => (
+                <Card key={step.step} className="overflow-hidden">
+                    <div className="p-6">
+                        <p className="text-sm font-semibold text-primary">STEP {step.step}</p>
+                        <h3 className="mt-2 text-2xl font-headline">{step.title}</h3>
+                        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 className="font-semibold">The Problem</h4>
+                                <p className="text-muted-foreground mt-1">{step.problem}</p>
+                            </div>
+                            <div>
+                                <h4 className="font-semibold">The Algorithmic Solution</h4>
+                                <p className="text-muted-foreground mt-1">{step.solution}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="bg-muted/50 px-6 py-4">
+                        <h4 className="text-sm font-semibold mb-2">Tools for This Step:</h4>
+                        <div className="flex flex-wrap gap-2">
+                            {step.tools.map(toolName => {
+                                const tool = features.find(f => f.title === toolName);
+                                if (!tool) return null;
+                                return (
+                                    <Link key={tool.title} href={tool.href}>
+                                        <div className="flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs hover:bg-accent">
+                                            {React.cloneElement(tool.icon, { className: 'h-4 w-4 text-primary'})}
+                                            <span className="font-medium">{tool.title}</span>
+                                        </div>
+                                    </Link>
+                                )
+                            })}
+                        </div>
+                    </div>
+                </Card>
+            ))}
+        </div>
+
         <Card>
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Build Your Own Algorithm</CardTitle>
-            <CardDescription>You now have the tools. Describe an algorithm you want to create, and we can build it together.</CardDescription>
+            <CardDescription>You've seen how the tools work together. Now, it's your turn. Describe an algorithm you want to create.</CardDescription>
           </CardHeader>
           <CardContent>
             <form className="space-y-4">
@@ -106,35 +175,6 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <div className="overflow-x-auto">
-          <Table className="border">
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-[200px]">Tool</TableHead>
-                <TableHead>Core Principle</TableHead>
-                <TableHead>Cognitive Architecture (The "Math")</TableHead>
-                <TableHead className="text-right">Function</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {features.map((feature) => (
-                <TableRow key={feature.title} className="cursor-pointer hover:bg-muted/50" onClick={() => window.location.href = feature.href}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      {feature.icon}
-                      <span className="font-medium font-headline">{feature.title}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="max-w-xs text-muted-foreground">{feature.description}</TableCell>
-                  <TableCell className="max-w-xs text-muted-foreground">{feature.architecture}</TableCell>
-                  <TableCell className="text-right">
-                    <span className="font-mono text-primary">{feature.func}</span>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
       </main>
     </div>
   )
