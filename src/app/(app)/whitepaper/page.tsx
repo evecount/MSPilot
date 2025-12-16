@@ -40,8 +40,94 @@ const caseStudies = [
     }
 ];
 
+// A simple markdown to JSX parser for our specific whitepaper format.
+function Markdown({ content }: { content: string }) {
+  const lines = content.split('\n');
+  const elements = [];
+  let inList = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+
+    // Handle bold text
+    line = line.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>');
+    
+    // Handle inline code
+    line = line.replace(/`(.*?)`/g, '<code class="font-mono text-primary p-1 rounded-md bg-background text-xs">$1</code>');
+
+    if (line.startsWith('# ')) {
+      elements.push(<h1 key={i} className="text-3xl font-headline mt-8 mb-4">{line.substring(2)}</h1>);
+    } else if (line.startsWith('## ')) {
+      elements.push(<h2 key={i} className="text-2xl font-headline mt-6 mb-3">{line.substring(3)}</h2>);
+    } else if (line.startsWith('### ')) {
+      elements.push(<h3 key={i} className="text-xl font-headline mt-6 mb-3">{line.substring(4)}</h3>);
+    } else if (line.startsWith('#### ')) {
+      elements.push(<h4 key={i} className="text-lg font-headline mt-4 mb-2">{line.substring(5)}</h4>);
+    } else if (line.startsWith('> ')) {
+      elements.push(<blockquote key={i} className="border-l-4 border-primary pl-4 italic my-4 text-muted-foreground" dangerouslySetInnerHTML={{ __html: line.substring(2) }} />);
+    } else if (line.startsWith('---')) {
+        elements.push(<hr key={i} className="my-8" />);
+    } else if (line.startsWith('* ')) {
+       if (!inList) {
+        inList = true;
+        elements.push(<ul key={`ul-${i}`} className="list-disc pl-5 space-y-2 my-4 text-muted-foreground"></ul>);
+      }
+      const list = elements[elements.length - 1] as React.ReactElement;
+      list.props.children.push(<li key={i} dangerouslySetInnerHTML={{ __html: line.substring(2) }}></li>);
+    } else if (line.startsWith('1. ') || line.startsWith('2. ')) {
+         if (!inList) {
+            inList = true;
+            elements.push(<ol key={`ol-${i}`} className="list-decimal pl-5 space-y-2 my-4 text-muted-foreground"></ol>);
+        }
+        const list = elements[elements.length - 1] as React.ReactElement;
+        list.props.children.push(<li key={i} dangerouslySetInnerHTML={{ __html: line.substring(3) }}></li>);
+    } else if (line.startsWith('$$')) {
+        elements.push(<div key={i} className="font-mono text-center text-lg my-4 p-4 bg-muted rounded-md text-primary">{line.substring(2, line.length - 2)}</div>)
+    } else if (line.trim().startsWith('|')) {
+        // Simple table parsing
+        const tableRows = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+            tableRows.push(lines[i]);
+            i++;
+        }
+        i--; // Decrement to process the next line correctly
+
+        const headers = tableRows[0].split('|').slice(1, -1).map(h => h.trim());
+        const rows = tableRows.slice(2).map(row => row.split('|').slice(1, -1).map(r => r.trim()));
+
+        elements.push(
+            <div key={i} className="my-4 overflow-x-auto">
+                <table className="min-w-full divide-y divide-border">
+                    <thead className="bg-muted/50">
+                        <tr>
+                            {headers.map((header, index) => (
+                                <th key={index} className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">{header}</th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody className="bg-background divide-y divide-border">
+                        {rows.map((row, rowIndex) => (
+                            <tr key={rowIndex}>
+                                {row.map((cell, cellIndex) => (
+                                    <td key={cellIndex} className="px-6 py-4 whitespace-nowrap text-sm" dangerouslySetInnerHTML={{ __html: cell }}></td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        );
+    } else {
+      if (inList) inList = false;
+      elements.push(<p key={i} className="my-4 text-muted-foreground leading-7" dangerouslySetInnerHTML={{ __html: line }} />);
+    }
+  }
+
+  return <div>{elements}</div>;
+}
+
+
 async function getWhitepaperContent() {
-    // Construct the path to the file within the project's root directory
     const filePath = path.join(process.cwd(), 'docs', 'whitepaper.md');
     try {
         const fileContent = await fs.readFile(filePath, 'utf8');
@@ -62,8 +148,8 @@ export default async function WhitepaperPage() {
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
         <div className="mx-auto grid w-full max-w-4xl gap-8">
           <div className="space-y-2">
-            <h1 className="text-3xl font-headline">MS Pilot: Exploring Algorithm Creation Through Vector Concepts</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-4xl font-headline tracking-tight sm:text-5xl">MS Pilot: Exploring Algorithm Creation Through Vector Concepts</h1>
+            <p className="text-lg text-muted-foreground">
               An exploration into the fundamental patterns of thought that power our world.
             </p>
           </div>
@@ -100,9 +186,7 @@ export default async function WhitepaperPage() {
 
           <Card>
             <CardContent className="p-6">
-                <pre className="whitespace-pre-wrap font-body text-base">
-                    {content}
-                </pre>
+                <Markdown content={content} />
             </CardContent>
           </Card>
         </div>
