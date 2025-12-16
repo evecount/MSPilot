@@ -2,13 +2,18 @@
 'use client';
 
 import Link from 'next/link'
-import React from 'react';
-import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler, Truck, Users, TrendingUp, Home, DollarSign, BookText, Minus, Maximize, GitCompare, Replace, Sigma } from 'lucide-react'
+import React, { useState } from 'react';
+import { ArrowRight, BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Wand2, Ruler, Truck, Users, TrendingUp, Home, DollarSign, BookText, Minus, Maximize, GitCompare, Replace, Sigma, Loader2, Bot, User, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Textarea } from '@/components/ui/textarea'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
+import { spontaneousConversation } from '@/ai/flows/spontaneous-conversation';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Input } from '@/components/ui/input';
 
 const features = [
   {
@@ -17,9 +22,14 @@ const features = [
     href: '/contextual-understanding',
   },
   {
-    icon: <Binary className="h-6 w-6 text-primary" />,
+    icon: <GitCompare className="h-6 w-6 text-primary" />,
     title: 'Comparative Analysis',
     href: '/comparative-analysis',
+  },
+   {
+    icon: <Binary className="h-6 w-6 text-primary" />,
+    title: 'Paradoxical Inquiry',
+    href: '/paradoxical-inquiry',
   },
   {
     icon: <Sparkles className="h-6 w-6 text-primary" />,
@@ -224,12 +234,107 @@ const observations = [
     { name: "Scalar Interaction (Ratio/Degree/Severity)", icon: <Sigma /> },
 ]
 
+const topics = [
+  "The nature of consciousness.",
+  "The balance between tradition and progress.",
+  "The meaning of a 'good life'.",
+  "The relationship between art and society.",
+  "The future of human evolution.",
+  "The ethics of artificial intelligence.",
+  "The concept of justice in a globalized world.",
+  "The role of solitude in personal growth.",
+  "The impact of technology on memory.",
+  "The definition of 'truth' in the information age.",
+  "The intersection of science and spirituality.",
+  "The psychology of creativity.",
+  "The challenges of interstellar travel.",
+  "The evolution of language.",
+  "The concept of beauty across cultures.",
+];
+
+type ConversationMessage = {
+  role: 'user' | 'bot';
+  content: string;
+};
+
+type ActiveConversation = {
+  topic: string;
+  messages: ConversationMessage[];
+};
+
 export default function DashboardPage() {
+    const [activeConversation, setActiveConversation] = useState<ActiveConversation | null>(null);
+    const [message, setMessage] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const { toast } = useToast();
+    const [spinningTopic, setSpinningTopic] = useState<string | null>(null);
+
+    const handleSpinTopic = async () => {
+        setIsLoading(true);
+        setActiveConversation(null);
+
+        const spinDuration = 2000;
+        const intervalTime = 100;
+        let spinInterval: NodeJS.Timeout;
+
+        spinInterval = setInterval(() => {
+            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+            setSpinningTopic(randomTopic);
+        }, intervalTime);
+
+        setTimeout(async () => {
+            clearInterval(spinInterval);
+            const finalTopic = topics[Math.floor(Math.random() * topics.length)];
+            setSpinningTopic(finalTopic);
+
+            try {
+                const { openingLine } = await spontaneousConversation({ topic: finalTopic });
+                setActiveConversation({
+                    topic: finalTopic,
+                    messages: [{ role: 'bot', content: openingLine }],
+                });
+            } catch (error) {
+                console.error(error);
+                toast({
+                    title: "An error occurred.",
+                    description: "Failed to start a new conversation. Please try again.",
+                    variant: "destructive",
+                });
+            } finally {
+                setIsLoading(false);
+                setSpinningTopic(null);
+            }
+        }, spinDuration);
+    };
+
+    const handleSendMessage = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!message.trim() || !activeConversation) return;
+
+        const newMessages: ConversationMessage[] = [
+        ...activeConversation.messages,
+        { role: 'user', content: message },
+        ];
+
+        // Placeholder for the next step in the flow
+        const placeholderResponse: ConversationMessage = {
+            role: 'bot',
+            content: "That's an interesting direction. How would we measure the relationship between these two ideas? What existing examples can we compare?"
+        };
+
+        setActiveConversation({
+        ...activeConversation,
+        messages: [...newMessages, placeholderResponse],
+        });
+        
+        setMessage('');
+    };
+
   return (
     <div className="flex min-h-screen w-full flex-col">
       <AppHeader title="Dashboard" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
-        <div className="relative isolate overflow-hidden rounded-lg border bg-background">
+        <Card className="relative isolate overflow-hidden">
            <div className="absolute inset-0 -z-10 h-full w-full bg-[radial-gradient(#22404_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
           <div className="p-8 md:p-12">
             <div className="max-w-3xl">
@@ -237,19 +342,95 @@ export default function DashboardPage() {
                 Deconstructing Complexity
               </h1>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Iconic companies can be seen as complex systems built from simple algorithms. This is your invitation to build. See how MS Pilot's tools can be composed to build your own core logic.
+                Iconic companies can be seen as complex systems built from simple algorithms. This is your invitation to build. Spin the wheel to begin our collaboration.
               </p>
-              <div className="mt-10">
-                <Button asChild className="rounded-full h-16 w-48 text-lg font-headline tracking-wider" size="lg">
-                    <Link href="/dimensional-analysis">
-                        Start Building
-                        <Wand2 className="ml-2 h-5 w-5" />
-                    </Link>
-                </Button>
-              </div>
             </div>
           </div>
-        </div>
+            <CardContent className="flex justify-center items-center p-8">
+                <button
+                    onClick={handleSpinTopic}
+                    disabled={isLoading}
+                    className={cn(
+                        "relative h-48 w-48 rounded-full flex items-center justify-center text-center p-4",
+                        "bg-primary text-primary-foreground font-headline text-lg",
+                        "transition-all duration-300 ease-in-out",
+                        "hover:scale-105 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-primary/50",
+                        "disabled:scale-100 disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed"
+                    )}
+                >
+                    {isLoading ? (
+                        <div className="flex flex-col items-center gap-2">
+                            {spinningTopic ? (
+                            <span className="animate-fade-in">{spinningTopic}</span>
+                            ) : (
+                            <Loader2 className="h-8 w-8 animate-spin" />
+                            )}
+                        </div>
+                    ) : (
+                        <span>Spin to Begin</span>
+                    )}
+                </button>
+            </CardContent>
+        </Card>
+
+        {activeConversation && (
+            <Card className="flex flex-col h-[600px] animate-fade-in">
+            <CardHeader>
+                <CardTitle className="font-headline">Topic: {activeConversation.topic}</CardTitle>
+                <CardDescription>Let's explore this idea together to find and solve a problem.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex flex-col h-0">
+                <ScrollArea className="flex-grow pr-4 -mr-4 h-0">
+                <div className="space-y-4">
+                    {activeConversation.messages.map((message, index) => (
+                    <div
+                        key={index}
+                        className={cn(
+                        "flex items-start gap-3",
+                        message.role === "user" ? "justify-end" : ""
+                        )}
+                    >
+                        {message.role === 'bot' && (
+                        <Avatar className="h-8 w-8">
+                            <AvatarFallback><Bot /></AvatarFallback>
+                        </Avatar>
+                        )}
+                        <div
+                        className={cn(
+                            "rounded-lg px-3 py-2 max-w-[85%]",
+                            message.role === 'user'
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted"
+                        )}
+                        >
+                        <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                        </div>
+                        {message.role === 'user' && (
+                        <Avatar className="h-8 w-8">
+                            <AvatarFallback><User /></AvatarFallback>
+                        </Avatar>
+                        )}
+                    </div>
+                    ))}
+                </div>
+                </ScrollArea>
+                <form
+                onSubmit={handleSendMessage}
+                className="mt-4 flex items-center gap-2 border-t pt-4"
+                >
+                <Input
+                    placeholder="Type your response..."
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="flex-grow"
+                />
+                <Button type="submit" size="icon">
+                    <Send className="h-4 w-4" />
+                </Button>
+                </form>
+            </CardContent>
+            </Card>
+        )}
 
         <Card>
             <CardHeader>
@@ -336,3 +517,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
