@@ -12,6 +12,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarFooter,
 } from "@/components/ui/sidebar"
 
 const menuItems = [
@@ -58,7 +59,7 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-       <SidebarContent className="mt-auto">
+       <SidebarFooter>
         <SidebarMenu>
             {bottomMenuItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
@@ -75,7 +76,7 @@ export function AppSidebar() {
                 </SidebarMenuItem>
             ))}
         </SidebarMenu>
-      </SidebarContent>
+      </SidebarFooter>
     </Sidebar>
   )
 }
