@@ -3,7 +3,7 @@
 
 import Link from 'next/link'
 import React, { useState, useRef } from 'react';
-import { BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Ruler, BookText, GitCompare, Loader2, Bot, User, Send } from 'lucide-react'
+import { BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Ruler, BookText, GitCompare, Loader2, Bot, User, Send, Code, Sigma, Truck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -265,6 +265,62 @@ export default function DashboardPage() {
             </CardContent>
             </Card>
         )}
+        
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-2"><Code className="h-6 w-6 text-primary" /> TL;DR: A Synthesized Algorithm</CardTitle>
+                <CardDescription>
+                    This is an example of what we can build. This algorithm designs efficient delivery routes by combining our core modes of reasoning.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <div className="flex items-center gap-4">
+                    <div className="bg-primary/10 text-primary p-3 rounded-full">
+                        <Truck className="h-6 w-6" />
+                    </div>
+                    <div>
+                        <h3 className="text-lg font-semibold text-foreground">Dynamic Route Optimization</h3>
+                        <p className="text-sm text-muted-foreground">For companies like DHL, this algorithm minimizes travel distance and time while ensuring timely deliveries.</p>
+                    </div>
+                </div>
+
+                <div className="space-y-4">
+                    <h4 className="font-semibold flex items-center gap-2"><Sigma className="h-5 w-5"/>Mathematical Summation</h4>
+                    <div className="flex items-start gap-3 pl-4">
+                        <Ruler className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                        <h5 className="font-medium">Scalar Interaction (Clustering)</h5>
+                        <p className="text-muted-foreground text-sm">Group delivery points into geographically dense clusters based on their vector proximity.</p>
+                        <p className="font-mono text-xs text-primary/80 mt-1">Σ(c₁...cₙ) -&gt; Cluster</p>
+                        </div>
+                    </div>
+                    <div className="flex items-start gap-3 pl-4">
+                        <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                        <h5 className="font-medium">Relational Comparison (Pathfinding)</h5>
+                        <p className="text-muted-foreground text-sm">Within each cluster, solve the "Traveling Salesman Problem" by finding the shortest path connecting all points.</p>
+                        <p className="font-mono text-xs text-primary/80 mt-1">minimize Σ ||pᵢ₊₁ - pᵢ||</p>
+                        </div>
+                    </div>
+                    <div className="flex items-start gap-3 pl-4">
+                        <Sparkles className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                        <h5 className="font-medium">Adaptive Anticipation (Forecasting)</h5>
+                        <p className="text-muted-foreground text-sm">Project future traffic patterns and potential delays based on real-time data for predictive re-routing.</p>
+                        <p className="font-mono text-xs text-primary/80 mt-1">ƒ(V_traffic) -&gt; V_future</p>
+                        </div>
+                    </div>
+                    <div className="flex items-start gap-3 pl-4">
+                        <Blend className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                        <h5 className="font-medium">Creative Synthesis (Scheduling)</h5>
+                        <p className="text-muted-foreground text-sm">Synthesize all data—clusters, paths, and predictions—into a single, optimized master schedule.</p>
+                        <p className="font-mono text-xs text-primary/80 mt-1">blend(clusters, paths, ƒ(V)) -&gt; Schedule</p>
+                        </div>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>
@@ -308,5 +364,7 @@ export default function DashboardPage() {
       </main>
     </div>
   )
+
+    
 
     
