@@ -5,7 +5,7 @@ import React from 'react';
 import { AppHeader } from "@/components/app-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Home, Truck, Users, TrendingUp, DollarSign, BrainCircuit, GitCompare, Blend, Sparkles, HelpCircle, Ruler } from 'lucide-react';
+import { Home, Truck, Users, TrendingUp, DollarSign, BrainCircuit, GitCompare, Blend, Sparkles, HelpCircle, Ruler, Sigma } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
@@ -41,6 +41,26 @@ const briefs = [
               description: "After booking, analyze the itinerary to predict and suggest next steps, like dinner reservations or weather forecasts, creating a seamless experience.",
               tools: ["Adaptive Anticipation"]
             }
+        ],
+        summation: [
+            {
+                icon: <BrainCircuit className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Semantic Decomposition",
+                description: "Deconstruct the user's vague desire ('fun weekend') into its core semantic and emotional vectors.",
+                formula: "f('fun weekend') -> { u, v }"
+            },
+            {
+                icon: <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Relational Comparison",
+                description: "Measure the cosine similarity between the user's intent vectors and the vectors of listings/activities to find the closest matches.",
+                formula: "cos(u, v_listing)"
+            },
+            {
+                icon: <Blend className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Creative Synthesis",
+                description: "Blend the vectors of the top-matched listings and user preferences into a novel, cohesive itinerary vector.",
+                formula: "blend(c_listing, c_preference) -> c_itinerary"
+            },
         ]
     },
     {
@@ -73,6 +93,32 @@ const briefs = [
                 title: "Generate Smart Schedules",
                 description: "Synthesize driver availability, route calculations, and delivery windows into an optimized master schedule for the entire fleet.",
                 tools: ["Creative Synthesis"]
+            }
+        ],
+        summation: [
+            {
+                icon: <Ruler className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Scalar Interaction",
+                description: "Use Dimensional Analysis to group delivery points (c₁...cₙ) into geographically dense clusters based on their vector proximity.",
+                formula: "Σ(c₁...cₙ) -> Cluster"
+            },
+            {
+                icon: <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Relational Comparison",
+                description: "Within each cluster, use Comparative Analysis to find the shortest path connecting all points by minimizing the total distance.",
+                formula: "minimize Σ ||pᵢ₊₁ - pᵢ||"
+            },
+            {
+                icon: <Sparkles className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Adaptive Anticipation",
+                description: "Project future traffic patterns and potential delays based on real-time data, allowing for predictive re-routing.",
+                formula: "ƒ(V_traffic) -> V_future"
+            },
+            {
+                icon: <Blend className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Creative Synthesis",
+                description: "Synthesize all data—clusters, paths, and predictions—into a single, optimized master schedule for the entire fleet.",
+                formula: "blend(clusters, paths, ƒ(V)) -> Schedule"
             }
         ]
     },
@@ -107,6 +153,26 @@ const briefs = [
                 description: "Synthesize location scores, inquiry results, and historical store performance data to forecast the potential success of a new location.",
                 tools: ["Creative Synthesis", "Adaptive Anticipation"]
             }
+        ],
+        summation: [
+             {
+                icon: <Ruler className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Concept Definition",
+                description: "Define the 'ideal customer' as a multi-dimensional vector (u) based on purchase history and demographic data.",
+                formula: "Customer -> u in Rⁿ"
+            },
+            {
+                icon: <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Relational Measurement",
+                description: "Define a potential location by the vector of its local demographic (v) and score it by measuring the cosine similarity to the ideal customer.",
+                formula: "cos(u, v_location)"
+            },
+            {
+                icon: <Sparkles className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Intent Projection",
+                description: "Predict the location's future success (V_n+1) by analyzing the trajectory of its demographic and economic trends over time (V₁...Vₙ).",
+                formula: "ƒ(V₁...Vₙ) -> Vₙ₊₁"
+            }
         ]
     },
     {
@@ -140,6 +206,26 @@ const briefs = [
                 description: "Based on the strength of the trajectory match and the velocity of semantic change, predict the future growth and investment potential.",
                 tools: ["Adaptive Anticipation"]
             }
+        ],
+        summation: [
+            {
+                icon: <Ruler className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Concept Definition Over Time",
+                description: "Represent a neighborhood not as a static point, but as a series of vectors (V₁, V₂) over time, capturing its semantic evolution.",
+                formula: "Neighborhood -> {V₁, V₂}"
+            },
+            {
+                icon: <Sparkles className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Intent Projection (Velocity)",
+                description: "Calculate the neighborhood's 'gentrification velocity' (Δv) by subtracting its past vector from its present vector.",
+                formula: "Δv = V₂ - V₁"
+            },
+            {
+                icon: <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Relational Comparison",
+                description: "Compare the velocity vector (Δv) of the target neighborhood against the known velocity vectors of previously gentrified areas to find a match.",
+                formula: "cos(Δv_target, Δv_known)"
+            }
         ]
     },
     {
@@ -172,6 +258,26 @@ const briefs = [
                 title: "Anticipate Risk & Opportunity",
                 description: "Run dot products against future scenarios (P · V_future) to forecast potential gains or losses and identify which assets contribute most to volatility.",
                 tools: ["Adaptive Anticipation"]
+            }
+        ],
+        summation: [
+            {
+                icon: <Ruler className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Concept Definition",
+                description: "Define a portfolio as a vector of quantities (P) and the market as a vector of prices (V).",
+                formula: "Portfolio -> P, Market -> V"
+            },
+            {
+                icon: <GitCompare className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Relational Measurement (Value)",
+                description: "The total value of the portfolio is the dot product of the two vectors, projecting your assets onto the market.",
+                formula: "Value = P ⋅ V"
+            },
+            {
+                icon: <Sparkles className="h-5 w-5 text-primary mt-1 flex-shrink-0" />,
+                title: "Intent Projection (Risk)",
+                description: "Anticipate risk by running the dot product against a potential future price vector to simulate a future outcome.",
+                formula: "Future Value = P ⋅ V_future"
             }
         ]
     }
@@ -212,45 +318,72 @@ export default function CaseStudiesPage() {
                     </TabsList>
                     {briefs.map((brief) => (
                         <TabsContent key={brief.id} value={brief.id} className="mt-6">
-                            <Card className="bg-muted/30">
-                                <CardHeader>
-                                    <div className="flex items-center gap-4">
-                                        <div className="bg-primary/10 text-primary p-3 rounded-full">
-                                            {brief.icon}
-                                        </div>
-                                        <div>
-                                            <CardTitle className="font-headline">{brief.company}: {brief.name}</CardTitle>
-                                            <CardDescription>{brief.problem}</CardDescription>
-                                        </div>
-                                    </div>
-                                </CardHeader>
-                                <CardContent className="space-y-6">
-                                    {brief.steps.map((step) => (
-                                        <div key={step.step} className="flex items-start gap-4">
-                                            <div className="flex flex-col items-center">
-                                                <div className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold text-sm">
-                                                    {step.step}
+                            <div className="grid lg:grid-cols-5 gap-8">
+                                <div className="lg:col-span-3">
+                                    <Card className="bg-muted/30 h-full">
+                                        <CardHeader>
+                                            <div className="flex items-center gap-4">
+                                                <div className="bg-primary/10 text-primary p-3 rounded-full">
+                                                    {brief.icon}
                                                 </div>
-                                                {step.step < brief.steps.length && <div className="w-px h-16 bg-border mt-2"></div>}
-                                            </div>
-                                            <div className="flex-1 space-y-2">
-                                                <h4 className="font-semibold text-foreground">{step.title}</h4>
-                                                <p className="text-sm text-muted-foreground">{step.description}</p>
-                                                <div className="flex flex-wrap gap-2">
-                                                    {step.tools.map((tool) => (
-                                                        <Link href={`/${tool.toLowerCase().replace(/ /g, '-')}`} key={tool}>
-                                                            <Button variant="outline" size="sm" className="flex items-center gap-2">
-                                                                {toolIcons[tool]}
-                                                                {tool}
-                                                            </Button>
-                                                        </Link>
-                                                    ))}
+                                                <div>
+                                                    <CardTitle className="font-headline">{brief.company}: {brief.name}</CardTitle>
+                                                    <CardDescription>{brief.problem}</CardDescription>
                                                 </div>
                                             </div>
-                                        </div>
-                                    ))}
-                                </CardContent>
-                            </Card>
+                                        </CardHeader>
+                                        <CardContent className="space-y-6">
+                                            {brief.steps.map((step) => (
+                                                <div key={step.step} className="flex items-start gap-4">
+                                                    <div className="flex flex-col items-center">
+                                                        <div className="flex items-center justify-center h-8 w-8 rounded-full bg-primary text-primary-foreground font-bold text-sm">
+                                                            {step.step}
+                                                        </div>
+                                                        {step.step < brief.steps.length && <div className="w-px h-16 bg-border mt-2"></div>}
+                                                    </div>
+                                                    <div className="flex-1 space-y-2">
+                                                        <h4 className="font-semibold text-foreground">{step.title}</h4>
+                                                        <p className="text-sm text-muted-foreground">{step.description}</p>
+                                                        <div className="flex flex-wrap gap-2">
+                                                            {step.tools.map((tool) => (
+                                                                <Link href={`/${tool.toLowerCase().replace(/ /g, '-')}`} key={tool}>
+                                                                    <Button variant="outline" size="sm" className="flex items-center gap-2">
+                                                                        {toolIcons[tool]}
+                                                                        {tool}
+                                                                    </Button>
+                                                                </Link>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </CardContent>
+                                    </Card>
+                                </div>
+                                <div className="lg:col-span-2">
+                                     <Card className="h-full">
+                                        <CardHeader>
+                                            <CardTitle className="font-headline flex items-center gap-2">
+                                                <Sigma className="h-5 w-5"/>
+                                                Mathematical Summation
+                                            </CardTitle>
+                                            <CardDescription>The core logic of the solution.</CardDescription>
+                                        </CardHeader>
+                                        <CardContent className="space-y-4">
+                                            {brief.summation.map((sum) => (
+                                                 <div key={sum.title} className="flex items-start gap-3">
+                                                    {sum.icon}
+                                                    <div>
+                                                      <h4 className="font-medium">{sum.title}</h4>
+                                                      <p className="text-muted-foreground text-sm">{sum.description}</p>
+                                                      <p className="font-mono text-xs text-primary/80 mt-1">{sum.formula}</p>
+                                                    </div>
+                                                 </div>
+                                            ))}
+                                        </CardContent>
+                                    </Card>
+                                </div>
+                            </div>
                         </TabsContent>
                     ))}
                 </Tabs>
