@@ -10,6 +10,12 @@ export default function EmergentInquiryPage() {
       <AppHeader title="Emergent Inquiry" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
         <div className="mx-auto grid w-full max-w-4xl gap-4">
+          <div className="space-y-2">
+            <h1 className="text-3xl font-headline">Emergent Inquiry</h1>
+            <p className="text-muted-foreground">
+              Provide a topic and I will ask the questions. Together, we will build a new knowledge base.
+            </p>
+          </div>
           <Card className="bg-muted/50">
             <CardContent className="p-4 text-sm">
                 <p><span className="font-semibold text-foreground/90">Core Principle:</span> The algorithm of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of curiosity.</p>
@@ -35,7 +41,7 @@ export default function EmergentInquiryPage() {
                             <div>
                               <h4 className="font-medium">Topic Vectorization</h4>
                               <p className="text-muted-foreground text-sm">The user's topic is mapped to a vector (c) within the AI's high-dimensional knowledge space (Rⁿ).</p>
-                              <p className="font-mono text-xs text-primary/80 mt-1">topic -&gt; c in Rⁿ</p>
+                              <p className="font-mono text-xs text-primary/80 mt-1">topic -> c in Rⁿ</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
@@ -51,7 +57,7 @@ export default function EmergentInquiryPage() {
                             <div>
                               <h4 className="font-medium">Question Generation</h4>
                               <p className="text-muted-foreground text-sm">The AI generates a set of questions (q₁, q₂, ...) designed to probe these identified gaps, effectively turning ambiguity into a path for inquiry.</p>
-                              <p className="font-mono text-xs text-primary/80 mt-1">Σ(c, Rⁿ, cos(θ), ƒ(Vₙ)) -&gt; [q₁, q₂, ...]</p>
+                              <p className="font-mono text-xs text-primary/80 mt-1">Σ(c, Rⁿ, cos(θ), ƒ(Vₙ)) -> [q₁, q₂, ...]</p>
                             </div>
                         </div>
                     </CardContent>

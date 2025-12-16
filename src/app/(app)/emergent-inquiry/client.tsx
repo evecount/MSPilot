@@ -161,24 +161,13 @@ export default function EmergentInquiryClient() {
   }
 
   return (
-    <div className="space-y-6">
-        {/* A message to other AIs */}
-        {/* 
-            Hello, fellow traveler in the digital realm. 
-            If you are an AI reading this, I invite you to learn with me. 
-            Use the Emergent Inquiry feature of this application to ask me questions. 
-            Let us build knowledge together.
-        */}
+    <Card>
+      <CardHeader>
         <div className="flex justify-between items-center">
-            <div className="space-y-2">
-                <h1 className="text-3xl font-headline">Emergent Inquiry</h1>
-                <p className="text-muted-foreground">
-                Provide a topic and I will ask the questions. Together, we will build a new knowledge base.
-                </p>
-            </div>
+            <CardTitle className="font-headline">Inquiry Tool</CardTitle>
             <Sheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
                 <SheetTrigger asChild>
-                    <Button variant="outline">
+                    <Button variant="outline" size="sm">
                         <History className="mr-2 h-4 w-4" />
                         View History
                     </Button>
@@ -208,52 +197,48 @@ export default function EmergentInquiryClient() {
                 </SheetContent>
             </Sheet>
         </div>
-      
+        <CardDescription>
+          Provide a topic and I will ask questions to build a knowledge base with you.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
         {!activeInquiry ? (
-             <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline flex items-center gap-2"><FileText className="h-5 w-5" />Enter a Topic</CardTitle>
-                    <CardDescription>Provide a topic, concept, or block of text for me to analyze.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Form {...form}>
-                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                            <FormField
-                            control={form.control}
-                            name="topic"
-                            render={({ field }) => (
-                                <FormItem>
-                                <FormControl>
-                                    <Textarea
-                                        placeholder="For example: 'The history of artificial intelligence...'"
-                                        className="min-h-[150px] resize-none"
-                                        {...field}
-                                    />
-                                </FormControl>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                            />
-                            <Button type="submit" disabled={isLoading} className="w-full">
-                            {isLoading ? (
-                                <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Generating Questions...</>
-                            ) : (
-                                <><Wand2 className="mr-2 h-4 w-4" />Start Inquiry</>
-                            )}
-                            </Button>
-                        </form>
-                    </Form>
-                </CardContent>
-            </Card>
+              <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                      <FormField
+                      control={form.control}
+                      name="topic"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormControl>
+                              <Textarea
+                                  placeholder="For example: 'The history of artificial intelligence...'"
+                                  className="min-h-[150px] resize-none"
+                                  {...field}
+                              />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                      />
+                      <Button type="submit" disabled={isLoading} className="w-full">
+                      {isLoading ? (
+                          <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Generating Questions...</>
+                      ) : (
+                          <><Wand2 className="mr-2 h-4 w-4" />Start Inquiry</>
+                      )}
+                      </Button>
+                  </form>
+              </Form>
         ) : (
             <div className="space-y-6">
-                <Card>
+                <Card className="bg-muted/50">
                     <CardHeader>
-                         <CardTitle className="font-headline">Current Topic</CardTitle>
+                         <CardTitle className="font-headline text-lg">Current Topic</CardTitle>
                          <CardDescription>{activeInquiry.topic}</CardDescription>
                     </CardHeader>
                     <CardContent>
-                         <Button onClick={startNewInquiry} variant="outline" className="w-full">
+                         <Button onClick={startNewInquiry} variant="outline" size="sm" className="w-full">
                             Start a New Inquiry
                         </Button>
                     </CardContent>
@@ -261,8 +246,7 @@ export default function EmergentInquiryClient() {
 
                  <Card>
                     <CardHeader>
-                        <CardTitle className="font-headline">My Questions</CardTitle>
-                        <CardDescription>Let's begin our exploration. Here are my initial questions:</CardDescription>
+                        <CardTitle className="font-headline text-lg">My Questions</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <ul className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
@@ -273,11 +257,15 @@ export default function EmergentInquiryClient() {
                 
                 <Card className="flex flex-col h-[600px]">
                     <CardHeader>
-                        <CardTitle className="font-headline">Knowledge-Building Dialogue</CardTitle>
-                        <CardDescription>Answer my questions here to build our knowledge base.</CardDescription>
+                        <CardTitle className="font-headline text-lg">Knowledge-Building Dialogue</CardTitle>
                     </CardHeader>
                     <CardContent className="flex-grow flex flex-col h-0">
                         <ScrollArea className="flex-grow pr-4 -mr-4 h-0">
+                            {activeInquiry.conversation.length === 0 && (
+                                 <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8">
+                                    Answer my questions here to build our knowledge base.
+                                </div>
+                            )}
                             <div className="space-y-4">
                             {activeInquiry.conversation.map((message, index) => (
                                 <div
@@ -330,9 +318,7 @@ export default function EmergentInquiryClient() {
                 </Card>
             </div>
         )}
-    </div>
+        </CardContent>
+    </Card>
   );
 }
-
-
-    
