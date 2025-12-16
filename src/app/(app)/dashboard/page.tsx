@@ -104,8 +104,8 @@ export default function DashboardPage() {
         setIsLoading(true);
         setActiveConversation(null);
 
-        const spinDuration = 2000;
-        const intervalTime = 100;
+        const spinDuration = 3000;
+        const intervalTime = 150;
         let spinInterval: NodeJS.Timeout;
 
         spinInterval = setInterval(() => {
@@ -167,7 +167,7 @@ export default function DashboardPage() {
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
         <Card className="relative isolate overflow-hidden">
            <div className="absolute inset-0 -z-10 h-full w-full bg-[radial-gradient(#22404_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
-          <div className="p-8 md:p-12">
+          <CardContent className="p-8 md:p-12 space-y-8">
             <div className="max-w-3xl">
               <h1 className="text-4xl font-headline tracking-tight sm:text-6xl">
                 Deconstructing Complexity
@@ -176,8 +176,7 @@ export default function DashboardPage() {
                 Iconic companies can be seen as complex systems built from simple algorithms. This is your invitation to build. Spin the wheel to begin our collaboration.
               </p>
             </div>
-          </div>
-            <CardContent className="flex justify-center items-center p-8">
+            <div className="flex justify-center items-center">
                 <button
                     onClick={handleSpinTopic}
                     disabled={isLoading}
@@ -201,7 +200,8 @@ export default function DashboardPage() {
                         <span>Spin to Begin</span>
                     )}
                 </button>
-            </CardContent>
+            </div>
+          </CardContent>
         </Card>
 
         {activeConversation && (
@@ -305,6 +305,5 @@ export default function DashboardPage() {
       </main>
     </div>
   )
-}
 
     
