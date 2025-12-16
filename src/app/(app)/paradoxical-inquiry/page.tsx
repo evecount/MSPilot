@@ -6,11 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function ComparativeAnalysisPage() {
   return (
     <div className="flex min-h-screen w-full flex-col">
-      <AppHeader title="Comparative Analysis" />
+      <AppHeader title="Paradoxical Inquiry" />
       <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 animate-fade-in">
         <div className="mx-auto grid w-full max-w-4xl gap-4">
           <div className="space-y-2">
-            <h1 className="text-3xl font-headline">Comparative Analysis</h1>
+            <h1 className="text-3xl font-headline">Paradoxical Inquiry</h1>
             <p className="text-muted-foreground">
              Measure the semantic "distance" between two concepts to reveal their hidden relationships.
             </p>
