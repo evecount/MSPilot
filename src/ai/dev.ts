@@ -9,3 +9,4 @@ import '@/ai/flows/creative-synthesis.ts';
 import '@/ai/flows/emergent-inquiry.ts';
 import '@/ai/flows/spontaneous-conversation.ts';
 import '@/ai/flows/dimensional-analysis.ts';
+import '@/ai/flows/serendipity-engine.ts';
