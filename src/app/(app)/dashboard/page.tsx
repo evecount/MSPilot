@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link'
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { BrainCircuit, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Ruler, BookText, GitCompare, Loader2, Bot, User, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AppHeader } from '@/components/app-header'
@@ -99,43 +99,45 @@ export default function DashboardPage() {
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
     const [spinningTopic, setSpinningTopic] = useState<string | null>(null);
+    const [isSpinning, setIsSpinning] = useState(false);
+    const spinInterval = useRef<NodeJS.Timeout | null>(null);
 
-    const handleSpinTopic = async () => {
-        setIsLoading(true);
+    const handleSpinStart = () => {
+        setIsSpinning(true);
         setActiveConversation(null);
-
-        const spinDuration = 3000;
-        const intervalTime = 150;
-        let spinInterval: NodeJS.Timeout;
-
-        spinInterval = setInterval(() => {
+        spinInterval.current = setInterval(() => {
             const randomTopic = topics[Math.floor(Math.random() * topics.length)];
             setSpinningTopic(randomTopic);
-        }, intervalTime);
+        }, 100);
+    };
 
-        setTimeout(async () => {
-            clearInterval(spinInterval);
-            const finalTopic = topics[Math.floor(Math.random() * topics.length)];
-            setSpinningTopic(finalTopic);
+    const handleSpinEnd = async () => {
+        setIsSpinning(false);
+        if (spinInterval.current) {
+            clearInterval(spinInterval.current);
+        }
 
-            try {
-                const { openingLine } = await spontaneousConversation({ topic: finalTopic });
-                setActiveConversation({
-                    topic: finalTopic,
-                    messages: [{ role: 'bot', content: openingLine }],
-                });
-            } catch (error) {
-                console.error(error);
-                toast({
-                    title: "An error occurred.",
-                    description: "Failed to start a new conversation. Please try again.",
-                    variant: "destructive",
-                });
-            } finally {
-                setIsLoading(false);
-                setSpinningTopic(null);
-            }
-        }, spinDuration);
+        const finalTopic = spinningTopic || topics[Math.floor(Math.random() * topics.length)];
+        setSpinningTopic(finalTopic); // Lock in the final topic
+        setIsLoading(true);
+
+        try {
+            const { openingLine } = await spontaneousConversation({ topic: finalTopic });
+            setActiveConversation({
+                topic: finalTopic,
+                messages: [{ role: 'bot', content: openingLine }],
+            });
+        } catch (error) {
+            console.error(error);
+            toast({
+                title: "An error occurred.",
+                description: "Failed to start a new conversation. Please try again.",
+                variant: "destructive",
+            });
+        } finally {
+            setIsLoading(false);
+            setSpinningTopic(null); // Clear for the next spin
+        }
     };
 
     const handleSendMessage = (e: React.FormEvent) => {
@@ -178,26 +180,27 @@ export default function DashboardPage() {
             </div>
             <div className="flex justify-center items-center">
                 <button
-                    onClick={handleSpinTopic}
+                    onMouseDown={handleSpinStart}
+                    onMouseUp={handleSpinEnd}
+                    onMouseLeave={isSpinning ? handleSpinEnd : undefined} // Stop if mouse leaves while spinning
+                    onTouchStart={handleSpinStart}
+                    onTouchEnd={handleSpinEnd}
                     disabled={isLoading}
                     className={cn(
-                        "relative h-48 w-48 rounded-full flex items-center justify-center text-center p-4",
+                        "relative h-48 w-48 rounded-full flex items-center justify-center text-center p-4 select-none",
                         "bg-primary text-primary-foreground font-headline text-lg",
                         "transition-all duration-300 ease-in-out",
                         "hover:scale-105 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-primary/50",
+                        "active:scale-100",
                         "disabled:scale-100 disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed"
                     )}
                 >
                     {isLoading ? (
-                        <div className="flex flex-col items-center gap-2">
-                            {spinningTopic ? (
-                            <span className="animate-fade-in">{spinningTopic}</span>
-                            ) : (
-                            <Loader2 className="h-8 w-8 animate-spin" />
-                            )}
-                        </div>
+                        <Loader2 className="h-8 w-8 animate-spin" />
+                    ) : isSpinning || spinningTopic ? (
+                         <span className="animate-fade-in">{spinningTopic}</span>
                     ) : (
-                        <span>Spin to Begin</span>
+                        <span>Hold to Spin</span>
                     )}
                 </button>
             </div>
