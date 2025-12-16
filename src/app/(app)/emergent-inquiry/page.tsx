@@ -2,7 +2,7 @@
 import { AppHeader } from "@/components/app-header";
 import EmergentInquiryClient from "./client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BrainCircuit, GitCompare, HelpCircle, Ruler, Sigma, Layers } from "lucide-react";
+import { BrainCircuit, GitCompare, HelpCircle, Ruler, Sigma, Layers, Repeat } from "lucide-react";
 
 export default function EmergentInquiryPage() {
   return (
@@ -13,7 +13,7 @@ export default function EmergentInquiryPage() {
           <div className="space-y-2">
             <h1 className="text-3xl font-headline">Emergent Inquiry</h1>
             <p className="text-muted-foreground">
-              This is not a simple Q&A. Provide a topic, and I will ask questions. Our dialogue—the history of our exchange—will shape a new, shared knowledge base together.
+              This is not a simple Q&A. Provide a topic, and I will ask questions. Our dialogue—the history of our exchange—will shape a new, shared knowledge base together. Future answers are shaped by previous questions.
             </p>
           </div>
           <Card className="bg-muted/50">
@@ -66,9 +66,17 @@ export default function EmergentInquiryPage() {
                          <div className="flex items-start gap-3">
                             <HelpCircle className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
                             <div>
-                              <h4 className="font-medium">Question Generation</h4>
+                              <h4 className="font-medium">Initial Question Generation</h4>
                               <p className="text-muted-foreground text-sm">The AI generates questions (q) to either probe identified gaps directly or to transfer relevant questions from analogous concepts, turning both ambiguity and similarity into paths for inquiry.</p>
                               <p className="font-mono text-xs text-primary/80 mt-1">Σ(c, Rⁿ, cos(θ)) -> [q₁, q₂, ...]</p>
+                            </div>
+                        </div>
+                         <div className="flex items-start gap-3">
+                            <Repeat className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                            <div>
+                              <h4 className="font-medium">Iterative Refinement</h4>
+                              <p className="text-muted-foreground text-sm">Each answer from the user updates the context (n). The entire process repeats, generating a new, more refined set of questions (q^(n+1)) that builds upon the shared history.</p>
+                              <p className="font-mono text-xs text-primary/80 mt-1">Σ(c+n, Rⁿ, cos(θ)) -> qⁿ⁺¹</p>
                             </div>
                         </div>
                     </CardContent>
