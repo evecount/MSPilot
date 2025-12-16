@@ -44,6 +44,14 @@ const caseStudies = [
 function Markdown({ content }: { content: string }) {
   const lines = content.split('\n');
   const elements = [];
+
+  const formatLine = (line: string) => {
+    return line
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
+      .replace(/`(.*?)`/g, '<code class="font-mono text-primary p-1 rounded-md bg-background text-xs">$1</code>')
+      .replace(/cos\(theta\)/g, 'cos(θ)')
+      .replace(/u \* v/g, 'u ⋅ v');
+  };
   
   for (let i = 0; i < lines.length; i++) {
     let line = lines[i];
@@ -55,21 +63,21 @@ function Markdown({ content }: { content: string }) {
     line = line.replace(/`(.*?)`/g, '<code class="font-mono text-primary p-1 rounded-md bg-background text-xs">$1</code>');
 
     if (line.startsWith('# ')) {
-      elements.push(<h1 key={i} className="text-3xl font-headline mt-8 mb-4">{line.substring(2)}</h1>);
+      elements.push(<h1 key={i} className="text-3xl font-headline mt-8 mb-4" dangerouslySetInnerHTML={{ __html: formatLine(line.substring(2)) }} />);
     } else if (line.startsWith('## ')) {
-      elements.push(<h2 key={i} className="text-2xl font-headline mt-6 mb-3">{line.substring(3)}</h2>);
+      elements.push(<h2 key={i} className="text-2xl font-headline mt-6 mb-3" dangerouslySetInnerHTML={{ __html: formatLine(line.substring(3)) }} />);
     } else if (line.startsWith('### ')) {
-      elements.push(<h3 key={i} className="text-xl font-headline mt-6 mb-3">{line.substring(4)}</h3>);
+      elements.push(<h3 key={i} className="text-xl font-headline mt-6 mb-3" dangerouslySetInnerHTML={{ __html: formatLine(line.substring(4)) }} />);
     } else if (line.startsWith('#### ')) {
-      elements.push(<h4 key={i} className="text-lg font-headline mt-4 mb-2">{line.substring(5)}</h4>);
+      elements.push(<h4 key={i} className="text-lg font-headline mt-4 mb-2" dangerouslySetInnerHTML={{ __html: formatLine(line.substring(5)) }} />);
     } else if (line.startsWith('> ')) {
-      elements.push(<blockquote key={i} className="border-l-4 border-primary pl-4 italic my-4 text-muted-foreground" dangerouslySetInnerHTML={{ __html: line.substring(2) }} />);
+      elements.push(<blockquote key={i} className="border-l-4 border-primary pl-4 italic my-4 text-muted-foreground" dangerouslySetInnerHTML={{ __html: formatLine(line.substring(2)) }} />);
     } else if (line.startsWith('---')) {
       elements.push(<hr key={i} className="my-8" />);
     } else if (line.startsWith('* ')) {
         const listItems = [];
         while (i < lines.length && lines[i].trim().startsWith('* ')) {
-            const itemLine = lines[i].substring(2).replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>').replace(/`(.*?)`/g, '<code class="font-mono text-primary p-1 rounded-md bg-background text-xs">$1</code>');
+            const itemLine = formatLine(lines[i].substring(2));
             listItems.push(<li key={`li-${i}`} dangerouslySetInnerHTML={{ __html: itemLine }}></li>);
             i++;
         }
@@ -78,24 +86,26 @@ function Markdown({ content }: { content: string }) {
     } else if (line.match(/^\d+\.\s/)) {
         const listItems = [];
         while (i < lines.length && lines[i].match(/^\d+\.\s/)) {
-            const itemLine = lines[i].substring(lines[i].indexOf('.') + 2).replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>').replace(/`(.*?)`/g, '<code class="font-mono text-primary p-1 rounded-md bg-background text-xs">$1</code>');
+            const itemLine = formatLine(lines[i].substring(lines[i].indexOf('.') + 2));
             listItems.push(<li key={`li-${i}`} dangerouslySetInnerHTML={{ __html: itemLine }}></li>);
             i++;
         }
         i--;
         elements.push(<ol key={`ol-${i}`} className="list-decimal pl-5 space-y-2 my-4 text-muted-foreground">{listItems}</ol>);
     } else if (line.startsWith('$$')) {
-        elements.push(<div key={i} className="font-mono text-center text-lg my-4 p-4 bg-muted rounded-md text-primary">{line.substring(2, line.length - 2)}</div>)
+        const mathLine = line.substring(2, line.length - 2)
+            .replace(/cos\(theta\)/g, 'cos(θ)')
+            .replace(/(\W)\*(\W)/g, '$1⋅$2')
+            .replace(/(\w)\s\.\s(\w)/g, '$1 ⋅ $2')
+        elements.push(<div key={i} className="font-mono text-center text-lg my-4 p-4 bg-muted rounded-md text-primary break-all" dangerouslySetInnerHTML={{__html: mathLine}}></div>)
     } else if (line.trim().startsWith('|')) {
         const tableRows = [];
-        // The second line is a separator, like |---|---|
         if (i + 1 < lines.length && lines[i+1].includes('---')) {
             const headers = lines[i].split('|').slice(1, -1).map(h => h.trim());
             const rows = [];
-            // Start from line after separator
             let rowIndex = i + 2;
             while(rowIndex < lines.length && lines[rowIndex].trim().startsWith('|')) {
-                rows.push(lines[rowIndex].split('|').slice(1, -1).map(r => r.trim()));
+                rows.push(lines[rowIndex].split('|').slice(1, -1).map(r => formatLine(r.trim())));
                 rowIndex++;
             }
 
@@ -125,7 +135,7 @@ function Markdown({ content }: { content: string }) {
         }
     } else {
       if (line.trim() !== '') {
-        elements.push(<p key={i} className="my-4 text-muted-foreground leading-7" dangerouslySetInnerHTML={{ __html: line }} />);
+        elements.push(<p key={i} className="my-4 text-muted-foreground leading-7" dangerouslySetInnerHTML={{ __html: formatLine(line) }} />);
       }
     }
   }
@@ -193,7 +203,9 @@ export default async function WhitepaperPage() {
 
           <Card>
             <CardContent className="p-6 md:p-8">
-                <Markdown content={content} />
+                <div className="prose prose-stone dark:prose-invert max-w-none">
+                    <Markdown content={content} />
+                </div>
             </CardContent>
           </Card>
         </div>
@@ -201,3 +213,5 @@ export default async function WhitepaperPage() {
     </div>
   );
 }
+
+    
