@@ -17,7 +17,7 @@ import {
 const menuItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/contextual-understanding", label: "Contextual Understanding", icon: BrainCircuit },
-  { href: "/paradoxical-inquiry", label: "Paradoxical Inquiry", icon: Binary },
+  { href: "/comparative-analysis", label: "Comparative Analysis", icon: Binary },
   { href: "/adaptive-anticipation", label: "Adaptive Anticipation", icon: Sparkles },
   { href: "/creative-synthesis", label: "Creative Synthesis", icon: Blend },
   { href: "/emergent-inquiry", label: "Emergent Inquiry", icon: HelpCircle },

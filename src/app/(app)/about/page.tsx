@@ -11,7 +11,7 @@ const concepts = [
   },
   {
     icon: <Binary className="h-8 w-8 text-primary" />,
-    title: 'Paradoxical Inquiry',
+    title: 'Comparative Analysis',
     description: 'Progress often comes from confronting contradictions. This feature directly engages with opposition, taking a conflicting desire and exploring it to find a higher, more integrated perspective where the conflict dissolves.',
   },
   {

@@ -1,69 +1,63 @@
 'use server';
 
 /**
- * @fileOverview A flow that uses generative AI to identify and explore inherent paradoxes within user requests.
+ * @fileOverview A flow that uses generative AI to analyze the semantic relationship between two concepts using cosine similarity.
  *
- * - paradoxicalInquiry - A function that handles the paradox identification and exploration process.
- * - ParadoxicalInquiryInput - The input type for the paradoxicalInquiry function.
- * - ParadoxicalInquiryOutput - The return type for the paradoxicalInquiry function.
+ * - comparativeAnalysis - A function that handles the conceptual comparison.
+ * - ComparativeAnalysisInput - The input type for the comparativeAnalysis function.
+ * - ComparativeAnalysisOutput - The return type for the comparativeAnalysis function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const ParadoxicalInquiryInputSchema = z.object({
-  request: z
-    .string()
-    .describe('The user request to analyze for inherent paradoxes.'),
+const ComparativeAnalysisInputSchema = z.object({
+  conceptA: z.string().describe('The first concept to analyze.'),
+  conceptB: z.string().describe('The second concept to analyze.'),
 });
-export type ParadoxicalInquiryInput = z.infer<typeof ParadoxicalInquiryInputSchema>;
+export type ComparativeAnalysisInput = z.infer<typeof ComparativeAnalysisInputSchema>;
 
-const ParadoxicalInquiryOutputSchema = z.object({
-  paradoxIdentification: z.string().describe('The identified paradox within the user request.'),
-  paradoxExploration: z.string().describe('An exploration of the identified paradox, broadening perspectives.'),
+const ComparativeAnalysisOutputSchema = z.object({
+  cosineSimilarity: z.number().min(-1).max(1).describe('The cosine similarity score between -1 and 1.'),
+  interpretation: z.string().describe('The geometric interpretation of the similarity score (e.g., same direction, orthogonal, opposite directions).'),
+  coherenceOutcome: z.string().describe('An analysis of the relationship, such as "Maximum Redundancy," "Zero Redundancy," or "Maximum Dissipation."'),
+  explanation: z.string().describe('A detailed explanation of how the two concepts relate based on the analysis.'),
 });
-export type ParadoxicalInquiryOutput = z.infer<typeof ParadoxicalInquiryOutputSchema>;
+export type ComparativeAnalysisOutput = z.infer<typeof ComparativeAnalysisOutputSchema>;
 
-export async function paradoxicalInquiry(input: ParadoxicalInquiryInput): Promise<ParadoxicalInquiryOutput> {
-  return paradoxicalInquiryFlow(input);
+export async function comparativeAnalysis(input: ComparativeAnalysisInput): Promise<ComparativeAnalysisOutput> {
+  return comparativeAnalysisFlow(input);
 }
 
 const prompt = ai.definePrompt({
-  name: 'paradoxicalInquiryPrompt',
-  input: {schema: ParadoxicalInquiryInputSchema},
-  output: {schema: ParadoxicalInquiryOutputSchema},
-  prompt: `You are an AI assistant designed to identify and explore paradoxes within user requests.
+  name: 'comparativeAnalysisPrompt',
+  input: {schema: ComparativeAnalysisInputSchema},
+  output: {schema: ComparativeAnalysisOutputSchema},
+  prompt: `You are an AI expert in vector space analysis and semantics. Your task is to analyze two concepts, determine their relationship in a high-dimensional vector space, and explain it using the principles of Cosine Similarity.
 
-  User Request: {{{request}}}
+You will simulate calculating the Cosine Similarity between the vector representations of Concept A and Concept B.
+- If they are nearly identical in meaning (e.g., "move a package" and "transport a box"), the score should be close to 1.
+- If they are unrelated (e.g., "boiling water" and "the theory of relativity"), the score should be close to 0.
+- If they are opposite in meaning (e.g., "creation" and "destruction"), the score should be close to -1.
 
-  Identify the primary paradox within the user's request.  Then, explore the paradox, broadening perspectives and offering new insights.
-  `,config: {
-    safetySettings: [
-      {
-        category: 'HARM_CATEGORY_HATE_SPEECH',
-        threshold: 'BLOCK_ONLY_HIGH',
-      },
-      {
-        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_HARASSMENT',
-        threshold: 'BLOCK_MEDIUM_AND_ABOVE',
-      },
-      {
-        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-        threshold: 'BLOCK_LOW_AND_ABOVE',
-      },
-    ],
-  },
+Based on the calculated score, provide the geometric interpretation and a "Coherence Outcome" based on these rules:
+- Score > 0.8: "Maximum Redundancy". The concepts are effectively the same.
+- Score between -0.2 and 0.2: "Zero Redundancy". The concepts are fundamentally independent or orthogonal.
+- Score < -0.8: "Maximum Dissipation". The concepts are fundamentally contradictory.
+- Other scores: Provide an intermediate interpretation.
+
+Finally, provide a clear explanation for the user.
+
+Concept A: {{{conceptA}}}
+Concept B: {{{conceptB}}}
+`,
 });
 
-const paradoxicalInquiryFlow = ai.defineFlow(
+const comparativeAnalysisFlow = ai.defineFlow(
   {
-    name: 'paradoxicalInquiryFlow',
-    inputSchema: ParadoxicalInquiryInputSchema,
-    outputSchema: ParadoxicalInquiryOutputSchema,
+    name: 'comparativeAnalysisFlow',
+    inputSchema: ComparativeAnalysisInputSchema,
+    outputSchema: ComparativeAnalysisOutputSchema,
   },
   async input => {
     const {output} = await prompt(input);

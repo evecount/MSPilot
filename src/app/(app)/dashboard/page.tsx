@@ -20,11 +20,11 @@ const features = [
   },
   {
     icon: <Binary className="h-6 w-6 text-primary" />,
-    title: 'Paradoxical Inquiry',
+    title: 'Comparative Analysis',
     description: 'The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.',
     architecture: 'Dialectical Synthesis: The AI models opposing ideas as vectors (u, v) and measures the conceptual tension using cosine similarity. It then generates a synthesis vector that resolves the initial conflict.',
     func: 'cos(u, v)',
-    href: '/paradoxical-inquiry',
+    href: '/comparative-analysis',
   },
   {
     icon: <Sparkles className="h-6 w-6 text-primary" />,
