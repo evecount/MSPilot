@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
 import { AppSidebar } from '@/components/app-sidebar';
+import { saveAlgorithm } from './actions';
+import type { AlgorithmicSolution } from '@/lib/types';
 
 export default function SerendipityEnginePage() {
     const [result, setResult] = useState<SerendipityEngineOutput | null>(null);
@@ -44,9 +46,19 @@ export default function SerendipityEnginePage() {
 
         try {
             const input = { history: JSON.stringify(history, null, 2) };
-            const output = await serendipityEngine(input);
-            setResult(output);
-            alert("Algorithm Synthesized! A new insight has emerged from your journey.");
+            const synthesizedAlgorithm = await serendipityEngine(input);
+            
+            const newSolution: AlgorithmicSolution = {
+                id: new Date().toISOString(),
+                timestamp: new Date().toLocaleString(),
+                synthesizedAlgorithm,
+                sourceHistory: history,
+            };
+
+            await saveAlgorithm(newSolution);
+            
+            setResult(synthesizedAlgorithm);
+            alert("Algorithm Synthesized & Saved! A new NP-hard solution has been recorded.");
         } catch (error) {
             console.error(error);
             alert('Synthesis Failed. Could not generate an algorithm from the current history. Try exploring other tools a bit more!');
@@ -65,18 +77,18 @@ export default function SerendipityEnginePage() {
         <p>
             This is the culmination of your journey: a compiler that analyzes your entire interaction history across all tools to synthesize a new, emergent algorithm.
         </p>
-        <div style={{ border: '2px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
+        <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
             <p><strong>Core Principle:</strong> The algorithm of intention: The most profound discoveries are often made when we are not looking for anything in particular. This is the institutionalized "Aha!" moment.</p>
-            <p><strong>Cognitive Architecture:</strong> Constrained Randomness: The system identifies a geometrically distant but minimally related concept, maximizing leverage from minimal contact. <code>argmax(d(c_ref, c_prop)) | cos(θ) > ε</code></p>
+            <p><strong>Cognitive Architecture:</strong> Constrained Randomness: The system identifies a geometrically distant but minimally related concept, maximizing leverage from minimal contact. <code>argmax(d(c_ref, c_prop)) such that cos(theta) > epsilon</code></p>
         </div>
 
-        <div style={{ border: '2px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
+        <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
             <h2>Algorithm Compiler</h2>
             <p>
                 Your interactions across the various tools are collected here. Run the compiler to discover the unique algorithm you've been building.
             </p>
             <button onClick={handleCompile} disabled={isLoading || !hasHistory} style={{width: '100%', margin: '1rem 0'}}>
-                {isLoading ? "Compiling Your Journey..." : "Synthesize Algorithm"}
+                {isLoading ? "Compiling Your Journey..." : "Synthesize & Save Algorithm"}
             </button>
             {!hasHistory && !isLoading && (
                     <p>No interaction history found. Explore the other tools to begin.</p>
@@ -84,7 +96,7 @@ export default function SerendipityEnginePage() {
         </div>
           
           {result && (
-            <div style={{ border: '2px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
+            <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
                 <h2>{result.algorithmName}</h2>
                 <p>{result.description}</p>
                 <hr />
@@ -102,10 +114,10 @@ export default function SerendipityEnginePage() {
           )}
 
            {history && (
-            <div style={{ border: '2px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
+            <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
                 <h3>Interaction History (JSON)</h3>
                 <p>The raw data being fed into the compiler.</p>
-                <pre style={{backgroundColor: '#eee', padding: '1rem', maxHeight: '300px', overflow: 'auto'}}>
+                <pre style={{backgroundColor: '#111', color: '#f0f0f0', padding: '1rem', maxHeight: '300px', overflow: 'auto'}}>
                     {JSON.stringify(history, null, 2)}
                 </pre>
             </div>
