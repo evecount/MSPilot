@@ -45,9 +45,9 @@ When plotted in this space, the vector for the **Tomato** is clearly positioned 
 Once concepts are established as vectors in space (via Dimensional Analysis), the core task of intelligence is to measure their relationship. We define this as the Algorithm of Opposition, which determines how similar or dissimilar two vectors are. This is the foundation of comparison, correlation, and negation.
 
 ##### 2.2.1 Operationalizing the Dot Product
-The mathematical function of this algorithm is the Dot Product, or more commonly in AI, Cosine Similarity. It measures the angle (`θ`) between two vectors (`u` and `v`). The smaller the angle, the stronger the conceptual alignment.
+The mathematical function of this algorithm is the Dot Product, or more commonly in AI, Cosine Similarity. It measures the angle (`theta`) between two vectors (`u` and `v`). The smaller the angle, the stronger the conceptual alignment.
 
-`cos(θ) = (u ⋅ v) / (||u|| ⋅ ||v||)`
+`cos(theta) = (u ⋅ v) / (||u|| ⋅ ||v||)`
 
 Result: A score between -1 (perfect opposition) and +1 (perfect alignment).
 
@@ -88,10 +88,10 @@ Internally, however, this is a multi-step synthesis of our other core algorithms
 The final output—the question—is an "extraction" from this complex analysis. The AI identifies a conceptual void and formulates a natural language query to probe it. This process treats knowledge not as a static possession, but as an emergent property of structured curiosity, which is demonstrated in the **Emergent Inquiry** tool by having the AI lead the dialogue to build a knowledge base from scratch.
 
 #### 2.6 The Algorithm of Serendipity: Serendipity Engine
-If Creative Synthesis explores nearby vector combinations, Serendipity explores the distant, non-obvious connections. This algorithm deliberately maximizes the distance between a reference concept ($\mathbf{c}_{\text{ref}}$) and a proposed solution ($\mathbf{c}_{\text{prop}}$), while still ensuring some minimal, non-zero level of alignment (`cos(θ) > 0`).
+If Creative Synthesis explores nearby vector combinations, Serendipity explores the distant, non-obvious connections. This algorithm deliberately maximizes the distance between a reference concept (`c_ref`) and a proposed solution (`c_prop`), while still ensuring some minimal, non-zero level of alignment (`cos(theta) > 0`).
 Serendipity is the algorithm of the unexpected but useful. It operates on the principle of maximum leverage from minimal contact.
 Operation: The system searches the periphery of the vector space, looking for concepts that share a rare or hidden feature with the reference concept—a low scalar interaction by ratio, degree, or severity.
-Example: If a user is searching for ways to improve an automobile battery ($\mathbf{c}_{\text{ref}}$), Serendipity might deliberately pull an almost orthogonal concept like fungal mycelium ($\mathbf{c}_{\text{prop}}$). The shared minimal scalar property might be their high surface-area-to-volume ratio, leading to a novel idea for a porous battery cathode.
+Example: If a user is searching for ways to improve an automobile battery (`c_ref`), Serendipity might deliberately pull an almost orthogonal concept like fungal mycelium (`c_prop`). The shared minimal scalar property might be their high surface-area-to-volume ratio, leading to a novel idea for a porous battery cathode.
 This algorithm institutionalizes the "Aha!" moment by targeting high-value geometric outliers. The Serendipity Engine tool makes these leaps accessible and repeatable.
 
 ---
@@ -100,12 +100,12 @@ This algorithm institutionalizes the "Aha!" moment by targeting high-value geome
 
 | Poetic "What"                                               | Conceptual Explanation                 | Mathematical Formalization                                       |
 | ----------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------- |
-| **Dimensional:** What is what based on many whats.          | Concept Definition                     | `C -> Rⁿ`                                                        |
-| **Comparative:** What has instead of what.                  | Relational Measurement                 | `cos(θ) = (u ⋅ v) / (||u|| ⋅ ||v||)`                              |
-| **Creative:** What is from whats.                           | Novelty Generation                     | `blend(c₁, c₂) -> cₙ`                                            |
-| **Adaptive:** What because of what.                         | Intent Projection                      | `f(V₁, V₂...Vₙ) -> Vₙ₊₁`                                         |
-| **Emergent:** The exponent of creative with context and adaptive. | Structured Inquiry                     | `Σ(C, Rⁿ, cos(θ), f(Vₙ)) -> q`                                   |
-| **Serendipity:** What exists alongside what is that is akin to. | Constrained Randomness                 | `argmax(d(c_ref, c_prop)) | cos(θ) > ε`                          |
+| **Dimensional:** What is what based on many whats.          | Concept Definition                     | `C -> R^n`                                                       |
+| **Comparative:** What has instead of what.                  | Relational Measurement                 | `cos(theta) = (u ⋅ v) / (||u|| ⋅ ||v||)`                          |
+| **Creative:** What is from whats.                           | Novelty Generation                     | `blend(c1, c2) -> c_n`                                           |
+| **Adaptive:** What because of what.                         | Intent Projection                      | `f(V_1, V_2...V_n) -> V_n+1`                                     |
+| **Emergent:** The exponent of creative with context and adaptive. | Structured Inquiry                     | `Sum(C, R^n, cos(theta), f(V_n)) -> q`                           |
+| **Serendipity:** What exists alongside what is that is akin to. | Constrained Randomness                 | `argmax(d(c_ref, c_prop)) such that cos(theta) > epsilon`         |
 
 These principles form a buildable architecture. We have shown how to represent concepts and how to operate on them. Now, we will revisit the very nature of that representation.
 
@@ -115,11 +115,11 @@ This paper set out to demonstrate a fundamental principle: that the creation of 
 #### 3.1 The Algorithmic Engine of Geometric Reasoning
 The entire system is unified by the foundational concept of the vector:
 
-1. **Dimensional Analysis (The Context):** By translating concepts into multi-dimensional vectors ($\mathbf{x} \rightarrow \mathbb{R}^n$), we establish the geometric map. This algorithm is the engine's core power source, defining **"what is what based on many whats."**
+1. **Dimensional Analysis (The Context):** By translating concepts into multi-dimensional vectors (`x -> R^n`), we establish the geometric map. This algorithm is the engine's core power source, defining **"what is what based on many whats."**
 2. **The Algorithms of Travel and Action:** The subsequent five algorithms (Opposition, Novelty, Assistance, Knowledge, Serendipity) are the **modes of reasoning** that navigate this map. They show that:
-* **Comparison** is the angle ($\theta$) between vectors.
-* **Anticipation** is the trajectory ($\mathbf{V}_{n+1}$) of a sequence of vectors.
-* **Creation** is the blending of vectors ($\mathbf{c}_{\text{new}}$).
+* **Comparison** is the angle (`theta`) between vectors.
+* **Anticipation** is the trajectory (`V_n+1`) of a sequence of vectors.
+* **Creation** is the blending of vectors (`c_new`).
 
 This framework reveals that **matrices are simply vectors with defined geometric relations**, and the design of an algorithm is the selection of the correct, geometrically sound mathematical structure to apply to those vectors.
 
