@@ -148,7 +148,7 @@ export default function DashboardPage() {
         <div style={{ border: '2px solid #000', padding: '1rem' }}>
           <h3>Begin Here</h3>
           <p>
-            The spinner is the primary interface for our collaborative process. When you spin the wheel, you provide a seed concept. I will generate an opening question, and our subsequent conversation will be used to build a real-time knowledge graph. You are not just a user; you are a mentor teaching the AI. Let's begin.
+            The spinner is the primary interface for our collaborative process. When you spin the wheel, you provide a seed concept. I will generate an opening question, and our subsequent conversation will be used to build a real-time knowledge graph. build your own algorithm.
           </p>
           <div style={{ padding: '2rem 0', textAlign: 'center' }}>
               <button
