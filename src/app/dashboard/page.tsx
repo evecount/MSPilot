@@ -10,6 +10,7 @@ import { AppSidebar } from '@/components/app-sidebar';
 import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SummationStep } from '@/lib/types';
 import { classifyAlgorithmStep } from '@/ai/flows/classify-algorithm-step';
+import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
 
 
 const features = [
@@ -143,7 +144,7 @@ export default function DashboardPage() {
                     description: algorithmDescription,
                     summation: classifiedSteps,
                 },
-                sourceHistory: { manualCreation: true },
+                sourceHistory: { manualCreation: true, steps: manualSteps },
             };
 
             const result = await saveAlgorithm(newSolution);
@@ -246,6 +247,47 @@ export default function DashboardPage() {
             setIsSendingMessage(false);
         }
     };
+
+    const handleSynthesizeFromConversation = async () => {
+        if (!activeConversation || activeConversation.messages.length < 2) {
+            alert("Please have a conversation first before synthesizing.");
+            return;
+        }
+
+        setIsSendingMessage(true);
+        try {
+            const history = {
+                topic: activeConversation.topic,
+                messages: activeConversation.messages,
+            };
+
+            const synthesizedAlgorithm = await serendipityEngine({ history: JSON.stringify(history) });
+
+             const newSolution: AlgorithmicSolution = {
+                id: new Date().toISOString(),
+                problemId: synthesizedAlgorithm.problemId,
+                title: synthesizedAlgorithm.title,
+                timestamp: new Date().toLocaleString(),
+                synthesizedAlgorithm,
+                sourceHistory: history,
+            };
+
+            const result = await saveAlgorithm(newSolution);
+            if (result.success) {
+                alert(`Algorithm "${synthesizedAlgorithm.title}" synthesized and saved!`);
+                // Optionally clear conversation
+                setActiveConversation(null);
+            } else {
+                 throw new Error(result.message || 'Failed to save algorithm.');
+            }
+
+        } catch (error) {
+            console.error('Failed to synthesize from conversation:', error);
+            alert(`Synthesis Failed: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
+        } finally {
+            setIsSendingMessage(false);
+        }
+    };
     
     const getSpinnerButtonContent = () => {
         if (isStartingConversation) {
@@ -266,7 +308,7 @@ export default function DashboardPage() {
         <div className="brutalist-grid brutalist-grid-2-col">
           <div>
             <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-              <h3>Begin Here: Co-Creation with AI</h3>
+              <h3>Co-Creation with AI</h3>
               <p>
                 This is not a simple chatbot. Every conversation is a collaboration where you teach the AI how to think about a new problem. Your dialogue builds a new algorithm.
               </p>
@@ -301,7 +343,16 @@ export default function DashboardPage() {
 
             {activeConversation && (
               <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
-                  <h3 style={{ borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem' }}>Topic: {activeConversation.topic}</h3>
+                  <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem'}}>
+                    <h3>Topic: {activeConversation.topic}</h3>
+                    <button 
+                        onClick={handleSynthesizeFromConversation}
+                        disabled={isSendingMessage}
+                        style={{backgroundColor: '#f0f0f0', color: '#000'}}
+                    >
+                        Synthesize Algorithm
+                    </button>
+                  </div>
                   <p>Let's explore this idea together to find and solve a problem.</p>
                   <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #f0f0f0', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#111' }}>
                       {activeConversation.messages.map((msg, index) => (
