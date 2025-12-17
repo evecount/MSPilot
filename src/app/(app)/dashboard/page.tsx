@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link'
@@ -79,67 +80,61 @@ export default function DashboardPage() {
     const [activeConversation, setActiveConversation] = useState<ActiveConversation | null>(null);
     const [message, setMessage] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [spinningContent, setSpinningContent] = useState<string | null>(null);
+    const [spinningContent, setSpinningContent] = useState<string>('Click to Start');
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
-    const spinTimeout = useRef<NodeJS.Timeout | null>(null);
-    
-    const startConversation = useCallback(async () => {
+
+    const stopSpinningAndStartConversation = useCallback(async () => {
+        setIsSpinning(false);
+        if (spinInterval.current) {
+            clearInterval(spinInterval.current);
+            spinInterval.current = null;
+        }
+
+        const finalTopic = spinningContent;
         setIsLoading(true);
-        setIsSpinning(true);
         setActiveConversation(null); // Clear previous conversation
-        
-        // Start the visual spinning immediately with the pre-loaded topics
-        spinInterval.current = setInterval(() => {
-            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
-            setSpinningContent(randomTopic);
-        }, 150);
 
         try {
-            // In parallel, pick the final topic and call the AI
-            const finalTopic = topics[Math.floor(Math.random() * topics.length)];
-            const aiPromise = spontaneousConversation({ topic: finalTopic });
-
-            // Set a timeout for the spin animation duration
-            const timeoutPromise = new Promise(resolve => {
-                spinTimeout.current = setTimeout(resolve, 2000);
-            });
-
-            // Wait for both the animation to finish and the AI to respond
-            const [aiResult] = await Promise.all([aiPromise, timeoutPromise]);
-            const output = aiResult as SpontaneousConversationOutput;
-
-            // Stop the spinning
-            if (spinInterval.current) clearInterval(spinInterval.current);
-            setIsSpinning(false);
-            setSpinningContent(finalTopic); // Show the final topic briefly
-
-            // Set the conversation
+            const output: SpontaneousConversationOutput = await spontaneousConversation({ topic: finalTopic });
             setActiveConversation({
                 topic: finalTopic,
                 messages: [{ role: 'bot', content: output.openingLine }],
             });
-
         } catch (error) {
             console.error(error);
             alert("An error occurred. Failed to start a new conversation. Please try again.");
-            if (spinInterval.current) clearInterval(spinInterval.current);
-            setIsSpinning(false);
         } finally {
             setIsLoading(false);
         }
-    }, []);
+    }, [spinningContent]);
+
+    const startSpinning = () => {
+        setIsSpinning(true);
+        setActiveConversation(null); // Clear active conversation when starting a new spin
+        
+        spinInterval.current = setInterval(() => {
+            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+            setSpinningContent(randomTopic);
+        }, 150);
+    };
 
     const handleSpinClick = () => {
-        if (isLoading || isSpinning) return;
-        startConversation();
-    }
+        if (isLoading) return; // Don't do anything if AI is loading
 
+        if (isSpinning) {
+            stopSpinningAndStartConversation();
+        } else {
+            startSpinning();
+        }
+    };
+    
     // Cleanup on unmount
     useEffect(() => {
       return () => {
-        if (spinInterval.current) clearInterval(spinInterval.current);
-        if (spinTimeout.current) clearTimeout(spinTimeout.current);
+        if (spinInterval.current) {
+          clearInterval(spinInterval.current);
+        }
       }
     }, []);
 
@@ -165,6 +160,16 @@ export default function DashboardPage() {
         
         setMessage('');
     };
+    
+    const getSpinnerButtonContent = () => {
+        if (isLoading) {
+            return <Loader2 className="animate-spin" />;
+        }
+        if (isSpinning) {
+            return spinningContent;
+        }
+        return "Click to Start";
+    };
 
   return (
     <div className="app-container">
@@ -185,7 +190,7 @@ export default function DashboardPage() {
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
                       onClick={handleSpinClick}
-                      disabled={isLoading || isSpinning}
+                      disabled={isLoading}
                       style={{
                           height: '150px',
                           width: '150px',
@@ -198,14 +203,12 @@ export default function DashboardPage() {
                           alignItems: 'center',
                           justifyContent: 'center',
                           textAlign: 'center',
-                          padding: '1em'
+                          padding: '1em',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis'
                       }}
                   >
-                      {isSpinning || isLoading ? (
-                          spinningContent
-                      ) : (
-                          <span>Click to Start</span>
-                      )}
+                     {getSpinnerButtonContent()}
                   </button>
               </div>
             </div>
@@ -216,16 +219,14 @@ export default function DashboardPage() {
                   <p>Let's explore this idea together to find and solve a problem.</p>
                   <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #f0f0f0', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#111' }}>
                       {activeConversation.messages.map((message, index) => (
-                          <div key={index} style={{ marginBottom: '1rem' }}>
+                          <div key={index} style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
-                                  display: 'inline-block',
                                   padding: '0.5rem 1rem',
                                   border: '2px solid #444',
                                   borderRadius: '5px',
                                   backgroundColor: message.role === 'user' ? '#222' : '#333',
                                   float: message.role === 'user' ? 'right' : 'left',
                                   maxWidth: '80%',
-                                  clear: 'both'
                               }}>
                                   <p style={{ margin: 0 }}><strong>{message.role}:</strong> {message.content}</p>
                               </div>
