@@ -11,6 +11,7 @@ import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SummationStep } from '@/lib/types';
 import { classifyAlgorithmStep } from '@/ai/flows/classify-algorithm-step';
 import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
+import allSolutions from '@/lib/algorithmic-solutions.json';
 
 
 const features = [
@@ -56,7 +57,7 @@ const features = [
   }
 ];
 
-const topics = [
+const staticTopics = [
   "What is the underlying connection between all of mathematics? (Langlands Program)",
   "How does turbulence in air and water really work? (Navier-Stokes Equation)",
   "Is there a mathematical 'Theory of Everything'? (Yang-Mills and Mass Gap)",
@@ -88,12 +89,18 @@ export default function DashboardPage() {
     const [message, setMessage] = useState('');
     const [isStartingConversation, setIsStartingConversation] = useState(false);
     const [isSendingMessage, setIsSendingMessage] = useState(false);
-    const [spinningContent, setSpinningContent] = useState<string>('Click to Start');
+    const [spinningContent, setSpinningContent] = useState('Click to Start');
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
 
     const [showExample, setShowExample] = useState(false);
     const [manualSteps, setManualSteps] = useState<ManualStep[]>([]);
+
+    // Combine static and dynamic topics for the spinner
+    const spinnerTopics = [
+        ...staticTopics,
+        ...allSolutions.map(s => `Problem #${s.problemId}: ${s.title}`)
+    ];
     
     const addManualStep = () => {
         setManualSteps([...manualSteps, { title: '', description: '', formula: ''}]);
@@ -195,7 +202,7 @@ export default function DashboardPage() {
         setActiveConversation(null); // Clear active conversation when starting a new spin
         
         spinInterval.current = setInterval(() => {
-            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+            const randomTopic = spinnerTopics[Math.floor(Math.random() * spinnerTopics.length)];
             setSpinningContent(randomTopic);
         }, 150);
     };
@@ -369,7 +376,7 @@ export default function DashboardPage() {
                               </div>
                           </div>
                       ))}
-                      {isSendingMessage && (
+                      {isSendingMessage && !activeConversation.messages.some(m=>m.role==='user') &&(
                            <div style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
