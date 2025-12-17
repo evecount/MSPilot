@@ -23,9 +23,9 @@ export default function RootPage() {
           <button style={{ 
             minWidth: '200px', 
             minHeight: '60px', 
-            fontSize: '1.2em', 
-            backgroundColor: '#000', 
-            color: '#f0f0f0',
+            fontSize: '1.2em',
+            backgroundColor: '#f0f0f0', 
+            color: '#000',
             border: '2px solid #f0f0f0',
           }}>
             Read White Paper
@@ -35,9 +35,9 @@ export default function RootPage() {
           <button style={{ 
             minWidth: '200px', 
             minHeight: '60px', 
-            fontSize: '1.2em',
-            backgroundColor: '#f0f0f0', 
-            color: '#000',
+            fontSize: '1.2em', 
+            backgroundColor: '#000', 
+            color: '#f0f0f0',
             border: '2px solid #f0f0f0',
           }}>
             Make Algorithm
