@@ -50,7 +50,7 @@ export function AppSidebar() {
     <aside>
       <div>
         <h2>MS Pilot</h2>
-        <p>Algorithm Design Engine</p>
+        <p><strong>Algorithm Design Engine</strong></p>
       </div>
       <nav>
         <ul>
@@ -68,7 +68,7 @@ export function AppSidebar() {
             </li>
         </ul>
         <hr />
-        <p>Tools</p>
+        <p><strong>Tools</strong></p>
         <ul>
           {tools.map((item) => (
             <li key={item.href} style={{ fontWeight: pathname === item.href ? 'bold' : 'normal', listStyle: 'none', marginBottom: '0.5rem' }}>
