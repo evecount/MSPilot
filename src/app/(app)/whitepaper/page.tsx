@@ -90,11 +90,28 @@ function Markdown({ content }: { content: string }) {
         const mathLine = line.substring(2, line.length - 2);
         elements.push(<div key={i} style={{fontFamily: 'monospace', textAlign: 'center', margin: '1rem 0', padding: '1rem', backgroundColor: '#eee'}}><code>{mathLine}</code></div>)
     } else if (line.trim().startsWith('|')) {
-        const headers = lines[i].split('|').slice(1, -1).map(h => h.trim());
+        const splitRow = (row: string) => {
+            const cells = [];
+            let currentCell = '';
+            let inCode = false;
+            for (let char of row) {
+                if (char === '`') inCode = !inCode;
+                if (char === '|' && !inCode) {
+                    cells.push(currentCell.trim());
+                    currentCell = '';
+                } else {
+                    currentCell += char;
+                }
+            }
+            cells.push(currentCell.trim());
+            return cells.slice(1, -1);
+        }
+        
+        const headers = splitRow(lines[i]);
         const rows = [];
         let rowIndex = i + 2;
         while(rowIndex < lines.length && lines[rowIndex].trim().startsWith('|')) {
-            rows.push(lines[rowIndex].split('|').slice(1, -1).map(r => r.trim()));
+            rows.push(splitRow(lines[rowIndex]));
             rowIndex++;
         }
 
