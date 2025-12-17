@@ -14,7 +14,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { CORE_ALGORITHMS } from '@/lib/core-algorithms.ts';
+import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
 const ClassifyAlgorithmStepInputSchema = z.object({
   title: z.string().describe("The title of the algorithm step defined by the user."),
