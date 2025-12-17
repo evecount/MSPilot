@@ -48,14 +48,15 @@ const prompt = ai.definePrompt({
 
 You will receive a conversation history containing an initial 'topic' (which is a question) and a user's 'answer' to it.
 
-Your goal is to generate a simple, 2-step "Mathematical Summation" that algorithmically links the question and the answer.
+Your goal is to generate a 'Mathematical Summation' that algorithmically links the question and the answer.
 
-1.  **Analyze Inputs:** The 'topic' is Concept A. The user's response in the 'messages' is Concept B.
+Core Algorithms:
+${CORE_ALGORITHMS.map(a => `- ${a.title} (${a.icon}): ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
+
+1.  **Analyze Inputs:** The 'topic' is Concept A (the question). The user's response in the 'messages' is Concept B (the answer).
 2.  **Assign a Problem ID:** Assign a unique, random, integer Problem ID between 1 and 1000.
 3.  **Define a Title & Description:** Create a title and a one-sentence description that synthesizes Concept A and Concept B into a new, single idea.
-4.  **Create the 2-Step Summation:**
-    *   **Step 1: Dimensional Analysis:** Describe how both the AI's question (Concept A) and the user's answer (Concept B) can be defined as distinct vectors in a conceptual space. Use the 'BoxSelect' icon, 'Dimensional Analysis' title, and 'C -> Rⁿ' formula.
-    *   **Step 2: Creative Synthesis:** Describe how these two vectors are blended to create a new, emergent concept. Use the 'Blend' icon, 'Creative Synthesis' title, and 'blend(c₁, c₂) -> cₙ' formula.
+4.  **Create a Dynamic Summation:** Analyze the relationship between the question and the answer. Is the answer a creative blend? A logical deduction? A comparative judgment? Based on your analysis, construct a step-by-step summation using the most appropriate Core Algorithms from the list above to explain the intellectual leap from question to answer. The summation can be 2 to 5 steps long.
 
 The output must be a clear demonstration of a method of thought, not a final solution.
 
