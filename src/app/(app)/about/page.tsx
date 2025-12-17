@@ -1,3 +1,4 @@
+import { AppSidebar } from "@/components/app-sidebar";
 
 const concepts = [
   {
@@ -32,7 +33,9 @@ const concepts = [
 
 export default function AboutPage() {
   return (
-    <div>
+    <div className="app-container">
+      <AppSidebar />
+      <main>
         <h1>About MS Pilot</h1>
         <div>
             <h2>What is MS Pilot?</h2>
@@ -52,6 +55,7 @@ export default function AboutPage() {
                 </div>
             ))}
         </div>
+      </main>
     </div>
   );
 }

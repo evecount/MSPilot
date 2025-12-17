@@ -4,6 +4,7 @@ import Link from 'next/link'
 import React, { useState, useRef } from 'react';
 import { Loader2 } from 'lucide-react'
 import { spontaneousConversation } from '@/ai/flows/spontaneous-conversation';
+import { AppSidebar } from '@/components/app-sidebar';
 
 const features = [
   {
@@ -141,128 +142,131 @@ export default function DashboardPage() {
     };
 
   return (
-    <div>
-      <h1>MS Pilot: Deconstructing Complexity</h1>
-      
-      <div className="brutalist-grid brutalist-grid-2-col">
-        <div style={{ border: '2px solid #000', padding: '1rem' }}>
-          <h3>Begin Here</h3>
-          <p>
-            The spinner is the primary interface for our collaborative process. When you spin the wheel, you provide a seed concept. I will generate an opening question, and our subsequent conversation will be used to build a real-time knowledge graph. build your own algorithm.
-          </p>
-          <div style={{ padding: '2rem 0', textAlign: 'center' }}>
-              <button
-                  onMouseDown={handleSpinStart}
-                  onMouseUp={handleSpinEnd}
-                  onMouseLeave={isSpinning ? handleSpinEnd : undefined}
-                  onTouchStart={handleSpinStart}
-                  onTouchEnd={handleSpinEnd}
-                  disabled={isLoading}
-                  style={{
-                      height: '150px',
-                      width: '150px',
-                      borderRadius: '50%',
-                      border: '2px outset #000',
-                      backgroundColor: '#000',
-                      color: '#f0f0f0',
-                      cursor: 'pointer'
-                  }}
-              >
-                  {isLoading ? (
-                      "Loading..."
-                  ) : isSpinning || spinningTopic ? (
-                      <span>{spinningTopic}</span>
-                  ) : (
-                      <span>Hold to Spin</span>
-                  )}
-              </button>
+    <div className="app-container">
+      <AppSidebar />
+      <main>
+        <h1>MS Pilot: Deconstructing Complexity</h1>
+        
+        <div className="brutalist-grid brutalist-grid-2-col">
+          <div style={{ border: '2px solid #000', padding: '1rem' }}>
+            <h3>Begin Here</h3>
+            <p>
+              The spinner is the primary interface for our collaborative process. When you spin the wheel, you provide a seed concept. I will generate an opening question, and our subsequent conversation will be used to build a real-time knowledge graph. build your own algorithm.
+            </p>
+            <div style={{ padding: '2rem 0', textAlign: 'center' }}>
+                <button
+                    onMouseDown={handleSpinStart}
+                    onMouseUp={handleSpinEnd}
+                    onMouseLeave={isSpinning ? handleSpinEnd : undefined}
+                    onTouchStart={handleSpinStart}
+                    onTouchEnd={handleSpinEnd}
+                    disabled={isLoading}
+                    style={{
+                        height: '150px',
+                        width: '150px',
+                        borderRadius: '50%',
+                        border: '2px outset #000',
+                        backgroundColor: '#000',
+                        color: '#f0f0f0',
+                        cursor: 'pointer'
+                    }}
+                >
+                    {isLoading ? (
+                        "Loading..."
+                    ) : isSpinning || spinningTopic ? (
+                        <span>{spinningTopic}</span>
+                    ) : (
+                        <span>Hold to Spin</span>
+                    )}
+                </button>
+            </div>
+          </div>
+
+          <div style={{ border: '2px solid #000', padding: '1rem' }}>
+              <h3>Example: A Synthesized Algorithm</h3>
+              <p>This is an example of what we can build. This algorithm designs efficient delivery routes by combining our core modes of reasoning.</p>
+              <h4>Dynamic Route Optimization</h4>
+              <p>For companies like DHL, this algorithm minimizes travel distance and time while ensuring timely deliveries.</p>
+              
+              <h5>Mathematical Summation</h5>
+              <ul>
+                  <li>
+                      <h6>Scalar Interaction (Clustering)</h6>
+                      <p>Group delivery points into geographically dense clusters based on their vector proximity.</p>
+                      <code>Σ(c₁...cₙ) -> Cluster</code>
+                  </li>
+                  <li>
+                      <h6>Relational Comparison (Pathfinding)</h6>
+                      <p>Within each cluster, solve the "Traveling Salesman Problem" by finding the shortest path connecting all points.</p>
+                      <code>minimize Σ ||pᵢ₊₁ - pᵢ||</code>
+                  </li>
+                  <li>
+                      <h6>Adaptive Anticipation (Forecasting)</h6>
+                      <p>Project future traffic patterns and potential delays based on real-time data for predictive re-routing.</p>
+                      <code>ƒ(V_traffic) -> V_future</code>
+                  </li>
+                  <li>
+                      <h6>Creative Synthesis (Scheduling)</h6>
+                      <p>Synthesize all data—clusters, paths, and predictions—into a single, optimized master schedule.</p>
+                      <code>blend(clusters, paths, ƒ(V)) -> Schedule</code>
+                  </li>
+              </ul>
           </div>
         </div>
 
-        <div style={{ border: '2px solid #000', padding: '1rem' }}>
-            <h3>Example: A Synthesized Algorithm</h3>
-            <p>This is an example of what we can build. This algorithm designs efficient delivery routes by combining our core modes of reasoning.</p>
-            <h4>Dynamic Route Optimization</h4>
-            <p>For companies like DHL, this algorithm minimizes travel distance and time while ensuring timely deliveries.</p>
-            
-            <h5>Mathematical Summation</h5>
-            <ul>
-                <li>
-                    <h6>Scalar Interaction (Clustering)</h6>
-                    <p>Group delivery points into geographically dense clusters based on their vector proximity.</p>
-                    <code>Σ(c₁...cₙ) -> Cluster</code>
-                </li>
-                <li>
-                    <h6>Relational Comparison (Pathfinding)</h6>
-                    <p>Within each cluster, solve the "Traveling Salesman Problem" by finding the shortest path connecting all points.</p>
-                    <code>minimize Σ ||pᵢ₊₁ - pᵢ||</code>
-                </li>
-                <li>
-                    <h6>Adaptive Anticipation (Forecasting)</h6>
-                    <p>Project future traffic patterns and potential delays based on real-time data for predictive re-routing.</p>
-                    <code>ƒ(V_traffic) -> V_future</code>
-                </li>
-                <li>
-                    <h6>Creative Synthesis (Scheduling)</h6>
-                    <p>Synthesize all data—clusters, paths, and predictions—into a single, optimized master schedule.</p>
-                    <code>blend(clusters, paths, ƒ(V)) -> Schedule</code>
-                </li>
-            </ul>
+        {activeConversation && (
+              <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
+                  <h3>Topic: {activeConversation.topic}</h3>
+                  <p>Let's explore this idea together to find and solve a problem.</p>
+                  <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #000', padding: '0.5rem', marginBottom: '1rem' }}>
+                      {activeConversation.messages.map((message, index) => (
+                          <div key={index} style={{ textAlign: message.role === 'user' ? 'right' : 'left', marginBottom: '0.5rem' }}>
+                              <div style={{
+                                  display: 'inline-block',
+                                  padding: '0.5rem',
+                                  border: '2px solid #ddd',
+                                  borderRadius: '5px',
+                                  backgroundColor: message.role === 'user' ? '#dcf8c6' : '#fff'
+                              }}>
+                                  <p><strong>{message.role}:</strong> {message.content}</p>
+                              </div>
+                          </div>
+                      ))}
+                  </div>
+                  <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
+                      <input
+                          type="text"
+                          placeholder="Type your response..."
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                          style={{ flex: 1 }}
+                      />
+                      <button type="submit">Send</button>
+                  </form>
+              </div>
+        )}
+          
+        <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
+          <h3>How to Use MS Pilot</h3>
+          <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
+          <div className="brutalist-grid brutalist-grid-3-col">
+            {features.map((feature) => (
+              <div key={feature.title} style={{ border: '2px solid #000', padding: '1rem' }}>
+                <h4><Link href={feature.href}>{feature.title}</Link></h4>
+                <p>{feature.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-
-      {activeConversation && (
-            <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
-                <h3>Topic: {activeConversation.topic}</h3>
-                <p>Let's explore this idea together to find and solve a problem.</p>
-                <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #000', padding: '0.5rem', marginBottom: '1rem' }}>
-                    {activeConversation.messages.map((message, index) => (
-                        <div key={index} style={{ textAlign: message.role === 'user' ? 'right' : 'left', marginBottom: '0.5rem' }}>
-                            <div style={{
-                                display: 'inline-block',
-                                padding: '0.5rem',
-                                border: '2px solid #ddd',
-                                borderRadius: '5px',
-                                backgroundColor: message.role === 'user' ? '#dcf8c6' : '#fff'
-                            }}>
-                                <p><strong>{message.role}:</strong> {message.content}</p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-                <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
-                    <input
-                        type="text"
-                        placeholder="Type your response..."
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        style={{ flex: 1 }}
-                    />
-                    <button type="submit">Send</button>
-                </form>
-            </div>
-      )}
         
-      <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
-        <h3>How to Use MS Pilot</h3>
-        <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
-        <div className="brutalist-grid brutalist-grid-3-col">
-          {features.map((feature) => (
-            <div key={feature.title} style={{ border: '2px solid #000', padding: '1rem' }}>
-              <h4><Link href={feature.href}>{feature.title}</Link></h4>
-              <p>{feature.description}</p>
-            </div>
-          ))}
+        <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
+            <h3>Read the White Paper</h3>
+            <p>Explore the core philosophy behind MS Pilot and the creation of algorithms through vector concepts.</p>
+            <Link href="/whitepaper">
+                <button>Read Now</button>
+            </Link>
         </div>
-      </div>
-      
-      <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
-          <h3>Read the White Paper</h3>
-          <p>Explore the core philosophy behind MS Pilot and the creation of algorithms through vector concepts.</p>
-          <Link href="/whitepaper">
-              <button>Read Now</button>
-          </Link>
-      </div>
+      </main>
     </div>
   )
 }

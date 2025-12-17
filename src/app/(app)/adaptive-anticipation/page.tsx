@@ -1,6 +1,7 @@
 'use client';
 import AdaptiveAnticipationClient from "./client";
 import { useState, useCallback } from "react";
+import { AppSidebar } from "@/components/app-sidebar";
 
 type Message = {
   role: "user" | "bot";
@@ -52,54 +53,57 @@ export default function AdaptiveAnticipationPage() {
   }, []);
 
   return (
-    <div>
-      <h1>Adaptive Anticipation</h1>
-      <p>
-        Engage in a conversation and let the AI foresee your requirements based on your interaction history.
-      </p>
-      <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
-          <p><strong>Core Principle:</strong> The algorithm of assistance: The most effective help is not just responsive, but predictive. It answers the question you haven’t yet asked.</p>
-          <p><strong>Cognitive Architecture:</strong> We can predict future intent by analyzing the trajectory of vectors over time. <code>ƒ(Vn) -&gt; Vn+1</code></p>
-      </div>
-      
-      <div className="brutalist-grid brutalist-grid-2-col">
-        <div>
-            <div style={{ border: '2px solid #000', padding: '1rem', marginBottom: '1rem' }}>
-                <h3>Quick Start</h3>
-                <p>Don't know where to start? Try one of these scenarios.</p>
-                 {clientMessages.length > 0 && (
-                    <button onClick={startOver}>
-                        Start Over
-                    </button>
-                )}
-                <div>
-                  {quickStartScenarios.map((scenario) => (
-                      <button key={scenario.title} onClick={() => startScenario(scenario.messages)}>
-                        {scenario.title}
+    <div className="app-container">
+      <AppSidebar />
+      <main>
+        <h1>Adaptive Anticipation</h1>
+        <p>
+          Engage in a conversation and let the AI foresee your requirements based on your interaction history.
+        </p>
+        <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
+            <p><strong>Core Principle:</strong> The algorithm of assistance: The most effective help is not just responsive, but predictive. It answers the question you haven’t yet asked.</p>
+            <p><strong>Cognitive Architecture:</strong> We can predict future intent by analyzing the trajectory of vectors over time. <code>ƒ(Vn) -&gt; Vn+1</code></p>
+        </div>
+        
+        <div className="brutalist-grid brutalist-grid-2-col">
+          <div>
+              <div style={{ border: '2px solid #000', padding: '1rem', marginBottom: '1rem' }}>
+                  <h3>Quick Start</h3>
+                  <p>Don't know where to start? Try one of these scenarios.</p>
+                   {clientMessages.length > 0 && (
+                      <button onClick={startOver}>
+                          Start Over
                       </button>
-                  ))}
-                </div>
-            </div>
+                  )}
+                  <div>
+                    {quickStartScenarios.map((scenario) => (
+                        <button key={scenario.title} onClick={() => startScenario(scenario.messages)}>
+                          {scenario.title}
+                        </button>
+                    ))}
+                  </div>
+              </div>
 
-            <AdaptiveAnticipationClient key={key} onQuickStart={handleQuickStart} />
+              <AdaptiveAnticipationClient key={key} onQuickStart={handleQuickStart} />
+          </div>
+          <div>
+               <div style={{ border: '2px solid #000', padding: '1rem' }}>
+                  <h3>Mathematical Summation</h3>
+                  <p>The core logic of intent projection.</p>
+                  <div>
+                    <h4>Interaction Vectorization</h4>
+                    <p>Each user interaction (message, action) is converted into a vector (V₁, V₂, V₃...), creating a time-series sequence representing their journey through the semantic space.</p>
+                    <code>Interactions -> [V₁, V₂, V₃...]</code>
+                  </div>
+                  <div>
+                    <h4>Intent Projection (Regression)</h4>
+                    <p>The tool applies a regression function (f) to the sequence of vectors to predict the most probable next vector (Vₙ₊₁), effectively anticipating the user's next logical need or question.</p>
+                    <code>ƒ(V₁, V₂...Vₙ) -&gt; Vₙ₊₁</code>
+                  </div>
+              </div>
+          </div>
         </div>
-        <div>
-             <div style={{ border: '2px solid #000', padding: '1rem' }}>
-                <h3>Mathematical Summation</h3>
-                <p>The core logic of intent projection.</p>
-                <div>
-                  <h4>Interaction Vectorization</h4>
-                  <p>Each user interaction (message, action) is converted into a vector (V₁, V₂, V₃...), creating a time-series sequence representing their journey through the semantic space.</p>
-                  <code>Interactions -> [V₁, V₂, V₃...]</code>
-                </div>
-                <div>
-                  <h4>Intent Projection (Regression)</h4>
-                  <p>The tool applies a regression function (f) to the sequence of vectors to predict the most probable next vector (Vₙ₊₁), effectively anticipating the user's next logical need or question.</p>
-                  <code>ƒ(V₁, V₂...Vₙ) -&gt; Vₙ₊₁</code>
-                </div>
-            </div>
-        </div>
-      </div>
+      </main>
     </div>
   );
 }

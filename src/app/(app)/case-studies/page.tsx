@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { AppSidebar } from '@/components/app-sidebar';
 
 const briefs = [
     {
@@ -115,64 +116,67 @@ export default function CaseStudiesPage() {
     const activeBrief = briefs.find(b => b.id === activeTab);
 
   return (
-    <div>
-      <h1>Case Studies</h1>
-      <p>
-        Explore how the core algorithms of MS Pilot can be combined to deconstruct and solve complex, real-world business problems.
-      </p>
+    <div className="app-container">
+      <AppSidebar />
+      <main>
+        <h1>Case Studies</h1>
+        <p>
+          Explore how the core algorithms of MS Pilot can be combined to deconstruct and solve complex, real-world business problems.
+        </p>
 
-      <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
-        <div>
-            {briefs.map((brief) => (
-                <button 
-                    key={brief.id} 
-                    onClick={() => setActiveTab(brief.id)}
-                    style={{ fontWeight: activeTab === brief.id ? 'bold' : 'normal', marginRight: '1rem' }}
-                >
-                    {brief.name}
-                </button>
-            ))}
-        </div>
-        {activeBrief && (
-            <div style={{ marginTop: '1rem' }}>
-                <div className="brutalist-grid brutalist-grid-2-col">
-                    <div>
-                        <div style={{ border: '2px solid #000', padding: '1rem' }}>
-                            <h3>{activeBrief.company}: {activeBrief.name}</h3>
-                            <p>{activeBrief.problem}</p>
-                            <hr />
-                            {activeBrief.steps.map((step) => (
-                                <div key={step.step} style={{ marginBottom: '1.5rem' }}>
-                                    <h4>Step {step.step}: {step.title}</h4>
-                                    <p>{step.description}</p>
-                                    <div>
-                                        {step.tools.map((tool) => (
-                                            <Link href={`/${tool.toLowerCase().replace(/ /g, '-')}`} key={tool}>
-                                                <button style={{ marginRight: '0.5rem' }}>{tool}</button>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                    <div>
-                         <div style={{ border: '2px solid #000', padding: '1rem' }}>
-                            <h3>Mathematical Summation</h3>
-                            <p>The core logic of the solution.</p>
-                            {activeBrief.summation.map((sum) => (
-                                 <div key={sum.title} style={{ marginTop: '1rem' }}>
-                                    <h4>{sum.title}</h4>
-                                    <p>{sum.description}</p>
-                                    <code>{sum.formula}</code>
-                                 </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        )}
-       </div>
+        <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
+          <div>
+              {briefs.map((brief) => (
+                  <button 
+                      key={brief.id} 
+                      onClick={() => setActiveTab(brief.id)}
+                      style={{ fontWeight: activeTab === brief.id ? 'bold' : 'normal', marginRight: '1rem' }}
+                  >
+                      {brief.name}
+                  </button>
+              ))}
+          </div>
+          {activeBrief && (
+              <div style={{ marginTop: '1rem' }}>
+                  <div className="brutalist-grid brutalist-grid-2-col">
+                      <div>
+                          <div style={{ border: '2px solid #000', padding: '1rem' }}>
+                              <h3>{activeBrief.company}: {activeBrief.name}</h3>
+                              <p>{activeBrief.problem}</p>
+                              <hr />
+                              {activeBrief.steps.map((step) => (
+                                  <div key={step.step} style={{ marginBottom: '1.5rem' }}>
+                                      <h4>Step {step.step}: {step.title}</h4>
+                                      <p>{step.description}</p>
+                                      <div>
+                                          {step.tools.map((tool) => (
+                                              <Link href={`/${tool.toLowerCase().replace(/ /g, '-')}`} key={tool}>
+                                                  <button style={{ marginRight: '0.5rem' }}>{tool}</button>
+                                              </Link>
+                                          ))}
+                                      </div>
+                                  </div>
+                              ))}
+                          </div>
+                      </div>
+                      <div>
+                           <div style={{ border: '2px solid #000', padding: '1rem' }}>
+                              <h3>Mathematical Summation</h3>
+                              <p>The core logic of the solution.</p>
+                              {activeBrief.summation.map((sum) => (
+                                   <div key={sum.title} style={{ marginTop: '1rem' }}>
+                                      <h4>{sum.title}</h4>
+                                      <p>{sum.description}</p>
+                                      <code>{sum.formula}</code>
+                                   </div>
+                              ))}
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          )}
+         </div>
+      </main>
     </div>
   );
 }

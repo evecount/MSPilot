@@ -1,5 +1,6 @@
 import { promises as fs } from 'fs';
 import path from 'path';
+import { AppSidebar } from '@/components/app-sidebar';
 
 const caseStudies = [
     {
@@ -124,27 +125,30 @@ export default async function WhitepaperPage() {
     const content = await getWhitepaperContent();
 
   return (
-    <div>
-      <h1>MS Pilot: Exploring Algorithm Creation Through Vector Concepts</h1>
-      <p>
-        An exploration into the fundamental patterns of thought that power our world.
-      </p>
-
-       <div style={{border: '2px solid #ccc', padding: '1rem', margin: '1rem 0'}}>
-        <h3>Cognitive Architecture in Practice</h3>
+    <div className="app-container">
+      <AppSidebar />
+      <main>
+        <h1>MS Pilot: Exploring Algorithm Creation Through Vector Concepts</h1>
         <p>
-          Each case study is an application of a core mathematical principle.
+          An exploration into the fundamental patterns of thought that power our world.
         </p>
-        {caseStudies.map((brief) => (
-            <div key={brief.id} style={{display: 'inline-block', border: '2px solid #ddd', padding: '0.5rem', marginRight: '1rem'}}>
-                <strong>{brief.name}:</strong> <code>{brief.math}</code>
-            </div>
-        ))}
-       </div>
 
-      <div style={{border: '2px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
-          <Markdown content={content} />
-      </div>
+         <div style={{border: '2px solid #ccc', padding: '1rem', margin: '1rem 0'}}>
+          <h3>Cognitive Architecture in Practice</h3>
+          <p>
+            Each case study is an application of a core mathematical principle.
+          </p>
+          {caseStudies.map((brief) => (
+              <div key={brief.id} style={{display: 'inline-block', border: '2px solid #ddd', padding: '0.5rem', marginRight: '1rem'}}>
+                  <strong>{brief.name}:</strong> <code>{brief.math}</code>
+              </div>
+          ))}
+         </div>
+
+        <div style={{border: '2px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
+            <Markdown content={content} />
+        </div>
+      </main>
     </div>
   );
 }

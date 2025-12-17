@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
+import { AppSidebar } from '@/components/app-sidebar';
 
 export default function SerendipityEnginePage() {
     const [result, setResult] = useState<SerendipityEngineOutput | null>(null);
@@ -57,7 +58,9 @@ export default function SerendipityEnginePage() {
     const hasHistory = history && Object.keys(history).length > 0;
 
   return (
-    <div>
+    <div className="app-container">
+      <AppSidebar />
+      <main>
         <h1>Serendipity Engine</h1>
         <p>
             This is the culmination of your journey: a compiler that analyzes your entire interaction history across all tools to synthesize a new, emergent algorithm.
@@ -107,7 +110,7 @@ export default function SerendipityEnginePage() {
                 </pre>
             </div>
            )}
-
+      </main>
     </div>
   );
 }
