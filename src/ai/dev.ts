@@ -10,3 +10,5 @@ import '@/ai/flows/emergent-inquiry.ts';
 import '@/ai/flows/spontaneous-conversation.ts';
 import '@/ai/flows/dimensional-analysis.ts';
 import '@/ai/flows/serendipity-engine.ts';
+import '@/ai/flows/classify-algorithm-step.ts';
+import '@/ai/flows/continue-conversation.ts';
