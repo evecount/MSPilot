@@ -83,7 +83,6 @@ export default function DashboardPage() {
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
     
     const [synthesizedSolution, setSynthesizedSolution] = useState<AlgorithmicSolution | null>(null);
-
     const [humanLedTitle, setHumanLedTitle] = useState('');
     const [humanLedDescription, setHumanLedDescription] = useState('');
     const [proposedSummation, setProposedSummation] = useState<ProposeSummationOutput | null>(null);
@@ -471,5 +470,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
