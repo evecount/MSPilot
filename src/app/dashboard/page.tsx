@@ -112,7 +112,7 @@ export default function DashboardPage() {
     const handleProposeSummation = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!humanLedTitle || !humanLedDescription) {
-            alert('Please fill out the title and description first.');
+            alert('Please fill out the problem name and description first.');
             return;
         }
         setIsProposing(true);
@@ -427,7 +427,7 @@ export default function DashboardPage() {
               
               <form onSubmit={handleProposeSummation}>
                 <div style={{marginBottom: '1rem'}}>
-                    <label>Algorithm Title</label>
+                    <label>Problem Name</label>
                     <input 
                         type="text" 
                         name="algorithmTitle" 
@@ -438,10 +438,10 @@ export default function DashboardPage() {
                     />
                 </div>
                  <div style={{marginBottom: '1rem'}}>
-                    <label>Description</label>
+                    <label>What problem are you trying to solve?</label>
                     <textarea 
                         name="algorithmDescription" 
-                        placeholder="A one-sentence summary of what this algorithm does. e.g., 'Analyzes historical spin data to predict the next outcome.'" 
+                        placeholder="e.g., 'Analyze historical spin data to predict the next likely outcome based on pattern cycles.'" 
                         style={{width: '100%'}} 
                         value={humanLedDescription}
                         onChange={(e) => setHumanLedDescription(e.target.value)}
@@ -449,7 +449,7 @@ export default function DashboardPage() {
                 </div>
                 <button type="submit" disabled={isProposing || isSendingMessage} style={{width: '100%'}}>
                     {isProposing ? 'Proposing Steps...' : 'Propose Summation'}
-                button>
+                </button>
               </form>
 
               {proposedSummation && (
