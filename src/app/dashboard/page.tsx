@@ -101,8 +101,7 @@ export default function DashboardPage() {
     }, [activeConversation?.messages, isSendingMessage]);
 
     const spinnerTopics = [
-        ...staticTopics,
-        ...allSolutions.map(s => `Problem #${s.problemId}: ${s.title}`)
+        ...staticTopics
     ];
 
     const stopSpinningAndStartConversation = useCallback(async () => {
@@ -295,9 +294,9 @@ export default function DashboardPage() {
         <div className="brutalist-grid brutalist-grid-2-col">
           <div>
             <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-              <h3>Co-Creation with AI</h3>
+              <h3>Co-Creation: Synthesize from Ambiguity</h3>
               <p>
-                The spinner contains well-understood problems from our case studies. Your goal is to provide a single, intuitive answer to the AI's question. This teaches the AI how to apply a known solution to a different context, like seeing how a "tomato" and a "book" can be the same "logistics" problem.
+                This is an inductive process. Start with a vague problem. Provide a single, intuitive response. The AI will synthesize an entirely new algorithm from these two disparate, unknown points. This is about creative discovery.
               </p>
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
@@ -374,7 +373,7 @@ export default function DashboardPage() {
                           disabled={isSendingMessage}
                       />
                       <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage}>
-                        {isSendingMessage ? <Loader2 className="animate-spin" /> : 'Send'}
+                        {isSendingMessage ? <Loader2 className="animate-spin" /> : 'Send & Synthesize'}
                       </button>
                   </form>
               </div>
@@ -382,8 +381,8 @@ export default function DashboardPage() {
           </div>
 
           <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-              <h3>Led Creation</h3>
-              <p>Architect an algorithm from scratch. Describe the problem, and let the AI propose the mathematical steps to solve it.</p>
+              <h3>Led Creation: Propose from Definition</h3>
+              <p>This is a deductive process. Clearly define your problem. The AI will analyze it and propose a step-by-step mathematical summation to solve it. This is about structured deconstruction.</p>
               
               <form onSubmit={handleProposeSummation}>
                 <div style={{marginBottom: '1rem'}}>
@@ -432,7 +431,7 @@ export default function DashboardPage() {
           
         {synthesizedSolution && (
             <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0', backgroundColor: '#d4edda' }}>
-                <h2>Algorithm Synthesized!</h2>
+                <h2>Algorithm Created Successfully!</h2>
                 <h3>Problem #{synthesizedSolution.problemId}: {synthesizedSolution.title}</h3>
                 <p>{synthesizedSolution.synthesizedAlgorithm.description}</p>
                 <hr />
