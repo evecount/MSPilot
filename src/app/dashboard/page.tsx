@@ -57,23 +57,11 @@ const features = [
 ];
 
 const staticTopics = [
-  "How to design a better coffee cup.",
-  "The algorithm of a perfect morning routine.",
-  "The secret to a viral video.",
-  "How to learn a new skill in a week.",
-  "The connection between music and memory.",
-  "How to make a city more walkable.",
-  "The nature of consciousness.",
-  "The balance between tradition and progress.",
-  "The meaning of a 'good life'.",
-  "The relationship between art and society.",
-  "The ethics of artificial intelligence.",
-  "What is the underlying connection between all of mathematics? (Langlands Program)",
-  "How does turbulence in air and water really work? (Navier-Stokes Equation)",
-  "Is there a mathematical 'Theory of Everything'? (Yang-Mills and Mass Gap)",
-  "What's the fastest way to solve any 'find the answer' problem? (P vs NP)",
-  "How do prime numbers hide their patterns? (Riemann Hypothesis)",
-  "Can every shape be simplified into a sphere? (Poincaré Conjecture)",
+    "Travel (Airbnb): How can we create a personalized booking experience that matches a user's vague desires with specific, relevant listings and activities?",
+    "Logistics (DHL): How can we design the most efficient delivery routes to minimize travel distance and time while ensuring timely delivery for all customers?",
+    "Retail: How can we predict which products a customer is likely to buy next based on their past purchase history and browsing behavior?",
+    "Real Estate: How can we identify undervalued neighborhoods that are poised for gentrification and growth by analyzing city data?",
+    "Finance: How can we determine the true value of a company by assessing its intangible assets like brand strength and market perception?"
 ];
 
 type ConversationMessage = {
@@ -304,10 +292,7 @@ export default function DashboardPage() {
             <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
               <h3>Co-Creation with AI</h3>
               <p>
-                This is not a simple chatbot. Every conversation is a collaboration where you teach the AI how to think about a new problem. Your dialogue builds a new algorithm.
-              </p>
-              <p>
-                Spin the wheel to provide the seed concept. Let's build your own algorithm.
+                The spinner contains well-understood problems from our case studies. Your goal is to provide a single, intuitive answer to the AI's question. This teaches the AI how to apply a known solution to a different context, like seeing how a "tomato" and a "book" can be the same "logistics" problem.
               </p>
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
@@ -483,5 +468,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
