@@ -366,7 +366,7 @@ export default function DashboardPage() {
                     <h3>Topic: {activeConversation.topic}</h3>
                     <button 
                         onClick={handleSynthesizeFromConversation}
-                        disabled={isSendingMessage || activeConversation.isComplete}
+                        disabled={isSendingMessage || !activeConversation.isComplete}
                         style={{backgroundColor: '#f0f0f0', color: '#000'}}
                     >
                         {isSendingMessage && activeConversation.isComplete ? 'Synthesizing...' : 'Synthesize Algorithm'}
@@ -388,7 +388,7 @@ export default function DashboardPage() {
                               </div>
                           </div>
                       ))}
-                      {isSendingMessage && (
+                      {isSendingMessage && !activeConversation.messages.some(m => m.role === 'user' && m.content === message) && (
                            <div style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
@@ -449,7 +449,7 @@ export default function DashboardPage() {
                 </div>
                 <button type="submit" disabled={isProposing || isSendingMessage} style={{width: '100%'}}>
                     {isProposing ? 'Proposing Steps...' : 'Propose Summation'}
-                </button>
+                button>
               </form>
 
               {proposedSummation && (
