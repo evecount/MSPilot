@@ -24,8 +24,8 @@ export default function RootPage() {
             minWidth: '200px', 
             minHeight: '60px', 
             fontSize: '1.2em', 
-            backgroundColor: '#111', 
-            color: '#f0f0f0',
+            backgroundColor: '#f0f0f0', 
+            color: '#000',
             border: '2px solid #f0f0f0',
           }}>
             Read White Paper
@@ -36,8 +36,8 @@ export default function RootPage() {
             minWidth: '200px', 
             minHeight: '60px', 
             fontSize: '1.2em',
-            backgroundColor: '#f0f0f0', 
-            color: '#000',
+            backgroundColor: '#111', 
+            color: '#f0f0f0',
             border: '2px solid #f0f0f0',
           }}>
             Make Algorithm
