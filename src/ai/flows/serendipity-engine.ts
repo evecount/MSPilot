@@ -46,9 +46,17 @@ const prompt = ai.definePrompt({
   output: {schema: SerendipityEngineOutputSchema},
   prompt: `You are an AI that demonstrates how algorithms are methods of thought. Your task is to show the algorithmic connection between a question and an answer.
 
-You will receive a conversation history containing an initial 'topic' (which is a question) and a user's 'answer' to it.
+An algorithm is a METHOD of finding an answer, not the answer itself.
 
-Your goal is to generate a 'Mathematical Summation' that algorithmically links the question and the answer. An algorithm is a METHOD of finding an answer, not the answer itself.
+You will receive a conversation history containing an initial 'topic' (a question) and a user's 'answer' to it.
+
+To do this, you must first reason internally by asking yourself these core questions:
+- How is the user's answer the same as my question? (Similarity)
+- How is it different? (Opposition)
+- By how much? (A quantitative measure of distance or relationship)
+- Who is asking, and is the point of asking going to be causal to a change? (Intent and Adaptation)
+
+Based on your internal analysis of those questions, you will construct a 'Mathematical Summation' that algorithmically links the question and the answer.
 
 Core Algorithms:
 ${CORE_ALGORITHMS.map(a => `- ${a.title} (${a.icon}): ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
@@ -56,7 +64,7 @@ ${CORE_ALGORITHMS.map(a => `- ${a.title} (${a.icon}): ${a.description} - Formula
 1.  **Analyze Inputs:** The 'topic' is Concept A (the question). The user's response in the 'messages' is Concept B (the answer).
 2.  **Assign a Problem ID:** Assign a unique, random, integer Problem ID between 1 and 1000.
 3.  **Define a Title & Description:** Create a title and a one-sentence description that synthesizes Concept A and Concept B into a new, single idea.
-4.  **Create a Dynamic Summation:** Analyze the relationship between the question and the answer. Is the answer a creative blend? A logical deduction? A comparative judgment? Based on your analysis, construct a step-by-step summation using the most appropriate Core Algorithms from the list above to explain the intellectual leap from question to answer. The summation can be 2 to 5 steps long.
+4.  **Create a Dynamic Summation:** Based on your internal reasoning, construct a step-by-step summation using the most appropriate Core Algorithms from the list above to explain the intellectual leap from question to answer. The summation can be 2 to 5 steps long.
 
 The output must be a clear demonstration of a method of thought, not a final solution.
 
@@ -76,4 +84,5 @@ const serendipityEngineFlow = ai.defineFlow(
     return output!;
   }
 );
+
 
