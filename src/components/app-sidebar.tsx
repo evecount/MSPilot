@@ -1,9 +1,11 @@
+
 "use client"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 const menuItems = [
+  { href: "/", label: "Home" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/whitepaper", label: "White Paper" },

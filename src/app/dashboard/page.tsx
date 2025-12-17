@@ -197,11 +197,9 @@ export default function DashboardPage() {
             ...activeConversation,
             messages: [...activeConversation.messages, userMessage],
         };
-
-        // This state update is crucial for the UI to show the user's message immediately.
+        
         setActiveConversation(updatedConversation);
         
-        // This updates the main history list in state and local storage.
         const updatedHistory = conversationHistory.map(conv => conv.id === updatedConversation.id ? updatedConversation : conv);
         saveHistory(updatedHistory);
         
@@ -210,8 +208,6 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
 
         try {
-            // CRITICAL FIX: Use the 'userMessage.content' directly, which is guaranteed to be correct.
-            // Do not rely on the 'activeConversation' state variable here as it may not have updated yet.
             const result = await proposeSummation({
               title: updatedConversation.topic,
               description: userMessage.content,
@@ -230,7 +226,6 @@ export default function DashboardPage() {
                 title: synthesizedAlgorithm.title,
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm,
-                // CRITICAL FIX: Pass the fully updated conversation history to be saved.
                 sourceHistory: {
                     topic: updatedConversation.topic,
                     messages: updatedConversation.messages,
@@ -240,7 +235,7 @@ export default function DashboardPage() {
             const saveResult = await saveAlgorithm(newSolution);
             if (saveResult.success && saveResult.solution) {
                 setSynthesizedSolution(saveResult.solution);
-                setActiveConversation(null); // Clear conversation on success to show the result
+                setActiveConversation(null); 
             } else {
                  throw new Error(saveResult.message || 'Failed to save algorithm.');
             }
@@ -249,7 +244,6 @@ export default function DashboardPage() {
             console.error('Failed to synthesize from conversation:', error);
             const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
             alert(`Synthesis Failed: ${errorMessage}\n\nYour conversation progress has been saved. You can try again from the history view.`);
-            // Don't clear the conversation on error, so user can retry
             setActiveConversation(prev => prev ? {...prev } : null);
         } finally {
             setIsSendingMessage(false);
@@ -458,5 +452,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
