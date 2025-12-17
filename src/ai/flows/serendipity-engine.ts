@@ -48,7 +48,7 @@ const prompt = ai.definePrompt({
 
 You will receive a conversation history containing an initial 'topic' (which is a question) and a user's 'answer' to it.
 
-Your goal is to generate a 'Mathematical Summation' that algorithmically links the question and the answer.
+Your goal is to generate a 'Mathematical Summation' that algorithmically links the question and the answer. An algorithm is a METHOD of finding an answer, not the answer itself.
 
 Core Algorithms:
 ${CORE_ALGORITHMS.map(a => `- ${a.title} (${a.icon}): ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
