@@ -57,14 +57,14 @@ export default function AdaptiveAnticipationPage() {
       <p>
         Engage in a conversation and let the AI foresee your requirements based on your interaction history.
       </p>
-      <div style={{ border: '1px solid #000', padding: '1rem', margin: '1rem 0' }}>
+      <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
           <p><strong>Core Principle:</strong> The algorithm of assistance: The most effective help is not just responsive, but predictive. It answers the question you haven’t yet asked.</p>
           <p><strong>Cognitive Architecture:</strong> We can predict future intent by analyzing the trajectory of vectors over time. <code>ƒ(Vn) -&gt; Vn+1</code></p>
       </div>
       
       <div className="brutalist-grid brutalist-grid-2-col">
         <div>
-            <div style={{ border: '1px solid #000', padding: '1rem', marginBottom: '1rem' }}>
+            <div style={{ border: '2px solid #000', padding: '1rem', marginBottom: '1rem' }}>
                 <h3>Quick Start</h3>
                 <p>Don't know where to start? Try one of these scenarios.</p>
                  {clientMessages.length > 0 && (
@@ -84,7 +84,7 @@ export default function AdaptiveAnticipationPage() {
             <AdaptiveAnticipationClient key={key} onQuickStart={handleQuickStart} />
         </div>
         <div>
-             <div style={{ border: '1px solid #000', padding: '1rem' }}>
+             <div style={{ border: '2px solid #000', padding: '1rem' }}>
                 <h3>Mathematical Summation</h3>
                 <p>The core logic of intent projection.</p>
                 <div>

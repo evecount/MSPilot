@@ -72,7 +72,7 @@ export default function ComparativeAnalysisClient() {
         </form>
       
         {result && (
-          <div style={{marginTop: '2rem', borderTop: '1px solid #ccc', paddingTop: '1rem'}}>
+          <div style={{marginTop: '2rem', borderTop: '2px solid #ccc', paddingTop: '1rem'}}>
             <h3>Analysis Result</h3>
             
             <div>
@@ -81,11 +81,11 @@ export default function ComparativeAnalysisClient() {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', margin: '1rem 0' }}>
-              <div style={{border: '1px solid #ccc', padding: '0.5rem'}}>
+              <div style={{border: '2px solid #ccc', padding: '0.5rem'}}>
                 <h4>Geometric Interpretation</h4>
                 <p>{result.interpretation}</p>
               </div>
-              <div style={{border: '1px solid #ccc', padding: '0.5rem'}}>
+              <div style={{border: '2px solid #ccc', padding: '0.5rem'}}>
                 <h4>Coherence Outcome</h4>
                 <p>{result.coherenceOutcome}</p>
               </div>

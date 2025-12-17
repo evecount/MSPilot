@@ -175,16 +175,16 @@ export default function DashboardPage() {
       </div>
 
       {activeConversation && (
-            <div style={{ border: '1px solid #000', padding: '1rem', marginTop: '1rem' }}>
+            <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
                 <h3>Topic: {activeConversation.topic}</h3>
                 <p>Let's explore this idea together to find and solve a problem.</p>
-                <div style={{ height: '400px', overflowY: 'auto', border: '1px solid #000', padding: '0.5rem', marginBottom: '1rem' }}>
+                <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #000', padding: '0.5rem', marginBottom: '1rem' }}>
                     {activeConversation.messages.map((message, index) => (
                         <div key={index} style={{ textAlign: message.role === 'user' ? 'right' : 'left', marginBottom: '0.5rem' }}>
                             <div style={{
                                 display: 'inline-block',
                                 padding: '0.5rem',
-                                border: '1px solid #ddd',
+                                border: '2px solid #ddd',
                                 borderRadius: '5px',
                                 backgroundColor: message.role === 'user' ? '#dcf8c6' : '#fff'
                             }}>
@@ -206,7 +206,7 @@ export default function DashboardPage() {
             </div>
       )}
         
-      <div style={{ border: '1px solid #000', padding: '1rem', marginTop: '1rem' }}>
+      <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
           <h3>TL;DR: A Synthesized Algorithm</h3>
           <p>This is an example of what we can build. This algorithm designs efficient delivery routes by combining our core modes of reasoning.</p>
           <h4>Dynamic Route Optimization</h4>
@@ -237,12 +237,12 @@ export default function DashboardPage() {
           </ul>
       </div>
 
-      <div style={{ border: '1px solid #000', padding: '1rem', marginTop: '1rem' }}>
+      <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
         <h3>How to Use MS Pilot</h3>
         <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
         <div className="brutalist-grid brutalist-grid-3-col">
           {features.map((feature) => (
-            <div key={feature.title} style={{ border: '1px solid #000', padding: '1rem' }}>
+            <div key={feature.title} style={{ border: '2px solid #000', padding: '1rem' }}>
               <h4><Link href={feature.href}>{feature.title}</Link></h4>
               <p>{feature.description}</p>
             </div>
@@ -250,7 +250,7 @@ export default function DashboardPage() {
         </div>
       </div>
       
-      <div style={{ border: '1px solid #000', padding: '1rem', marginTop: '1rem' }}>
+      <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
           <h3>Read the White Paper</h3>
           <p>Explore the core philosophy behind MS Pilot and the creation of algorithms through vector concepts.</p>
           <Link href="/whitepaper">

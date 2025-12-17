@@ -39,7 +39,7 @@ export default function ParadoxicalInquiryClient() {
   }
 
   return (
-    <div style={{border: '1px solid #ccc', padding: '1rem', height: '100%'}}>
+    <div style={{border: '2px solid #ccc', padding: '1rem', height: '100%'}}>
         <h3>Deconstruction Tool</h3>
         <p>Enter a concept to find the paradox within.</p>
         <form onSubmit={form.handleSubmit(onSubmit)} style={{marginTop: '1rem'}}>
@@ -55,17 +55,17 @@ export default function ParadoxicalInquiryClient() {
         </form>
   
         {result && (
-            <div style={{marginTop: '2rem', borderTop: '1px solid #ccc', paddingTop: '1rem'}}>
+            <div style={{marginTop: '2rem', borderTop: '2px solid #ccc', paddingTop: '1rem'}}>
                 <div>
                     <h4>Paradox Found</h4>
                     <p>The core tension within "{form.getValues('concept')}" can be seen as a relationship between these two opposing poles:</p>
                 </div>
                 <div style={{marginTop: '1rem'}}>
-                    <div style={{border: '1px solid #eee', padding: '0.5rem', marginBottom: '0.5rem'}}>
+                    <div style={{border: '2px solid #eee', padding: '0.5rem', marginBottom: '0.5rem'}}>
                         <h5>Pole A</h5>
                         <p>{result.conceptA}</p>
                     </div>
-                    <div style={{border: '1px solid #eee', padding: '0.5rem'}}>
+                    <div style={{border: '2px solid #eee', padding: '0.5rem'}}>
                          <h5>Pole B</h5>
                         <p>{result.conceptB}</p>
                     </div>

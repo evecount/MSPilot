@@ -46,7 +46,7 @@ export default function AboutPage() {
 
         <div>
             {concepts.map((concept) => (
-                <div key={concept.title} style={{ border: '1px solid #ccc', padding: '1rem', marginBottom: '1rem' }}>
+                <div key={concept.title} style={{ border: '2px solid #ccc', padding: '1rem', marginBottom: '1rem' }}>
                     <h3>{concept.title}</h3>
                     <p>{concept.description}</p>
                 </div>

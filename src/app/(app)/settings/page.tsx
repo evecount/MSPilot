@@ -5,7 +5,7 @@ export default function SettingsPage() {
   return (
     <div>
       <h1>Settings</h1>
-      <div style={{ border: '1px solid #ccc', padding: '1rem', marginTop: '1rem' }}>
+      <div style={{ border: '2px solid #ccc', padding: '1rem', marginTop: '1rem' }}>
         <h2>Appearance</h2>
         <p>
           The visual theme is intentionally basic to focus on functionality. There are no appearance settings to configure.

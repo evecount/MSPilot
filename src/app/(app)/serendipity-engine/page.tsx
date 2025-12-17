@@ -62,12 +62,12 @@ export default function SerendipityEnginePage() {
         <p>
             This is the culmination of your journey: a compiler that analyzes your entire interaction history across all tools to synthesize a new, emergent algorithm.
         </p>
-        <div style={{ border: '1px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
+        <div style={{ border: '2px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
             <p><strong>Core Principle:</strong> The algorithm of intention: The most profound discoveries are often made when we are not looking for anything in particular. This is the institutionalized "Aha!" moment.</p>
             <p><strong>Cognitive Architecture:</strong> Constrained Randomness: The system identifies a geometrically distant but minimally related concept, maximizing leverage from minimal contact. <code>argmax(d(c_ref, c_prop)) | cos(θ) > ε</code></p>
         </div>
 
-        <div style={{ border: '1px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
+        <div style={{ border: '2px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
             <h2>Algorithm Compiler</h2>
             <p>
                 Your interactions across the various tools are collected here. Run the compiler to discover the unique algorithm you've been building.
@@ -81,7 +81,7 @@ export default function SerendipityEnginePage() {
         </div>
           
           {result && (
-            <div style={{ border: '1px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
+            <div style={{ border: '2px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
                 <h2>{result.algorithmName}</h2>
                 <p>{result.description}</p>
                 <hr />
@@ -99,7 +99,7 @@ export default function SerendipityEnginePage() {
           )}
 
            {history && (
-            <div style={{ border: '1px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
+            <div style={{ border: '2px solid #ccc', padding: '1rem', margin: '1rem 0' }}>
                 <h3>Interaction History (JSON)</h3>
                 <p>The raw data being fed into the compiler.</p>
                 <pre style={{backgroundColor: '#eee', padding: '1rem', maxHeight: '300px', overflow: 'auto'}}>

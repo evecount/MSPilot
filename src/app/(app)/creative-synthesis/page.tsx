@@ -7,13 +7,13 @@ export default function CreativeSynthesisPage() {
       <p>
         Combine distinct concepts to generate novel ideas, artwork, or stories. Witness the emergence of creativity.
       </p>
-      <div style={{ border: '1px solid #000', padding: '1rem', margin: '1rem 0' }}>
+      <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
           <p><strong>Core Principle:</strong> The algorithm of novelty: True creation is not making something from nothing, but seeing the hidden connection between existing things.</p>
           <p><strong>Cognitive Architecture:</strong> New ideas are formed by blending the vectors of existing concepts. <code>blend(c1, c2)</code></p>
       </div>
       <div className="brutalist-grid brutalist-grid-2-col">
         <CreativeSynthesisClient />
-        <div style={{ border: '1px solid #000', padding: '1rem' }}>
+        <div style={{ border: '2px solid #000', padding: '1rem' }}>
             <h3>Mathematical Summation</h3>
             <p>The core logic of novelty generation.</p>
             <div>

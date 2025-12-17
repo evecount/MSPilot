@@ -7,7 +7,7 @@ export default function ParadoxicalInquiryPage() {
       <p>
        Deconstruct a concept to find the opposing ideas held within it, revealing the tension that gives it meaning.
       </p>
-       <div style={{ border: '1px solid #000', padding: '1rem', margin: '1rem 0' }}>
+       <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
           <p><strong>Core Principle:</strong> The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.</p>
           <p><strong>Cognitive Architecture:</strong> A concept can be modeled as a vector containing parallel but opposing internal forces, representing a paradox. <code>α ||Vᵢ||</code></p>
       </div>
@@ -15,7 +15,7 @@ export default function ParadoxicalInquiryPage() {
       <div className="brutalist-grid brutalist-grid-2-col">
         <ParadoxicalInquiryClient />
 
-        <div style={{ border: '1px solid #000', padding: '1rem' }}>
+        <div style={{ border: '2px solid #000', padding: '1rem' }}>
             <h3>Mathematical Summation</h3>
             <p>The core logic of deconstruction.</p>
             <div>

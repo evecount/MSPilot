@@ -7,14 +7,14 @@ export default function DimensionalAnalysisPage() {
       <p>
         How is making a burger faster the same as improving car manufacturing efficiency? Both are assembly line optimizations. This tool reveals the hidden algorithmic unity between two seemingly unrelated problems.
       </p>
-      <div style={{ border: '1px solid #000', padding: '1rem', margin: '1rem 0' }}>
+      <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
           <p><strong>Core Principle:</strong> The algorithm of space: Any concept can be mapped to a point in a high-dimensional space. The distance and direction between these points define their relationship.</p>
           <p><strong>Cognitive Architecture:</strong> The "entanglement" between two concepts is the magnitude of the difference between their vectors. <code>|| v - u ||</code></p>
       </div>
-        <div style={{ border: '1px solid #000', padding: '1rem', marginBottom: '1rem' }}>
+        <div style={{ border: '2px solid #000', padding: '1rem', marginBottom: '1rem' }}>
             <DimensionalAnalysisClient />
         </div>
-        <div style={{ border: '1px solid #000', padding: '1rem' }}>
+        <div style={{ border: '2px solid #000', padding: '1rem' }}>
             <h3>Mathematical Summation</h3>
             <p>The core logic of measuring structural similarity.</p>
             <div>

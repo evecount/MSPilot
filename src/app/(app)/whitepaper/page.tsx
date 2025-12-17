@@ -81,7 +81,7 @@ function Markdown({ content }: { content: string }) {
                 <thead>
                     <tr>
                         {headers.map((header, index) => (
-                            <th key={index} style={{border: '1px solid #ccc', padding: '0.5rem', textAlign: 'left'}}>{header}</th>
+                            <th key={index} style={{border: '2px solid #ccc', padding: '0.5rem', textAlign: 'left'}}>{header}</th>
                         ))}
                     </tr>
                 </thead>
@@ -89,7 +89,7 @@ function Markdown({ content }: { content: string }) {
                     {rows.map((row, rIndex) => (
                         <tr key={rIndex}>
                             {row.map((cell, cellIndex) => (
-                                <td key={cellIndex} style={{border: '1px solid #ccc', padding: '0.5rem'}}>{cell}</td>
+                                <td key={cellIndex} style={{border: '2px solid #ccc', padding: '0.5rem'}}>{cell}</td>
                             ))}
                         </tr>
                     ))}
@@ -130,19 +130,19 @@ export default async function WhitepaperPage() {
         An exploration into the fundamental patterns of thought that power our world.
       </p>
 
-       <div style={{border: '1px solid #ccc', padding: '1rem', margin: '1rem 0'}}>
+       <div style={{border: '2px solid #ccc', padding: '1rem', margin: '1rem 0'}}>
         <h3>Cognitive Architecture in Practice</h3>
         <p>
           Each case study is an application of a core mathematical principle.
         </p>
         {caseStudies.map((brief) => (
-            <div key={brief.id} style={{display: 'inline-block', border: '1px solid #ddd', padding: '0.5rem', marginRight: '1rem'}}>
+            <div key={brief.id} style={{display: 'inline-block', border: '2px solid #ddd', padding: '0.5rem', marginRight: '1rem'}}>
                 <strong>{brief.name}:</strong> <code>{brief.math}</code>
             </div>
         ))}
        </div>
 
-      <div style={{border: '1px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
+      <div style={{border: '2px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
           <Markdown content={content} />
       </div>
     </div>

@@ -7,14 +7,14 @@ export default function EmergentInquiryPage() {
       <p>
         This is not a simple Q&A. Provide a topic, and I will ask questions. Our dialogue—the history of our exchange—will shape a new, shared knowledge base together. Future answers are shaped by previous questions.
       </p>
-      <div style={{ border: '1px solid #000', padding: '1rem', margin: '1rem 0' }}>
+      <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
           <p><strong>Core Principle:</strong> The algorithm of knowledge: The wisest answer is often a better question. Knowledge is not a possession, but an emergent property of a shared, evolving dialogue.</p>
           <p><strong>Cognitive Architecture:</strong> Asking the right questions helps define the boundaries and relationships within a vector space. <code>topic -> [q1, q2...]</code></p>
       </div>
       
       <div className="brutalist-grid brutalist-grid-2-col">
         <div>
-             <div style={{ border: '1px solid #000', padding: '1rem' }}>
+             <div style={{ border: '2px solid #000', padding: '1rem' }}>
                 <h3>Inquiry Tool</h3>
                 <p>
                     Provide a topic to begin our dialogue. Your answers shape my next questions.
@@ -23,7 +23,7 @@ export default function EmergentInquiryPage() {
             </div>
         </div>
         <div>
-             <div style={{ border: '1px solid #000', padding: '1rem' }}>
+             <div style={{ border: '2px solid #000', padding: '1rem' }}>
                 <h3>Mathematical Summation</h3>
                 <p>The core logic of structured inquiry.</p>
                 <div>
@@ -47,7 +47,7 @@ export default function EmergentInquiryPage() {
                   <code>Σ(c+n, Rⁿ, cos(θ)) -> qⁿ⁺¹</code>
                 </div>
             </div>
-             <div style={{ border: '1px solid #000', padding: '1rem', marginTop: '1rem' }}>
+             <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
                 <h3>Deeper Abstraction</h3>
                 <p>Relational Fingerprinting.</p>
                   <div>

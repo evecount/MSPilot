@@ -73,7 +73,7 @@ export default function DimensionalAnalysisClient() {
         </form>
       
         {result && (
-          <div style={{marginTop: '2rem', borderTop: '1px solid #000', paddingTop: '1rem'}}>
+          <div style={{marginTop: '2rem', borderTop: '2px solid #000', paddingTop: '1rem'}}>
             <h3>Analysis Result</h3>
             <p>The underlying algorithmic connection between the two problems.</p>
             

@@ -129,7 +129,7 @@ export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickSt
 
   return (
     <div>
-        <div style={{border: '1px solid #ccc', padding: '1rem'}}>
+        <div style={{border: '2px solid #ccc', padding: '1rem'}}>
           <h3>Conversation</h3>
           <p>Your dialogue shapes the AI's understanding.</p>
            {messages.length > 0 && (
@@ -137,7 +137,7 @@ export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickSt
                   Clear
               </button>
           )}
-          <div style={{border: '1px solid #ccc', padding: '0.5rem', height: '400px', overflowY: 'auto'}}>
+          <div style={{border: '2px solid #ccc', padding: '0.5rem', height: '400px', overflowY: 'auto'}}>
             {messages.length === 0 && (
                <div>Start the conversation by typing a message below, or use a Quick Start scenario.</div>
             )}
@@ -150,7 +150,7 @@ export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickSt
                   style={{
                     display: 'inline-block',
                     padding: '0.5rem',
-                    border: '1px solid #ddd',
+                    border: '2px solid #ddd',
                     borderRadius: '5px',
                     backgroundColor: message.role === 'user' ? '#dcf8c6' : '#fff'
                   }}
@@ -174,7 +174,7 @@ export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickSt
         </button>
 
         {result && (
-          <div style={{border: '1px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
+          <div style={{border: '2px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
             <h3>Anticipation Result</h3>
             <div>
               <h4>Suggestions</h4>
@@ -188,12 +188,12 @@ export default function AdaptiveAnticipationClient({ onQuickStart }: { onQuickSt
         )}
 
         {history.length > 0 && (
-          <div style={{border: '1px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
+          <div style={{border: '2px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
             <h3>History</h3>
             <button onClick={clearHistory}>Clear History</button>
             <div>
               {history.map((item) => (
-                <details key={item.id} style={{borderBottom: '1px solid #eee', padding: '0.5rem 0'}}>
+                <details key={item.id} style={{borderBottom: '2px solid #eee', padding: '0.5rem 0'}}>
                   <summary>Anticipation from {item.timestamp}</summary>
                   <div style={{paddingLeft: '1rem'}}>
                       <h4>Interaction History</h4>

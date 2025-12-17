@@ -7,13 +7,13 @@ export default function ComparativeAnalysisPage() {
       <p>
        Measure the semantic "distance" between two concepts to reveal their hidden relationships.
       </p>
-       <div style={{ border: '1px solid #000', padding: '1rem', margin: '1rem 0' }}>
+       <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
           <p><strong>Core Principle:</strong> The algorithm of opposition: Two opposing ideas are not a conflict to be won, but a tension to be held and transcended.</p>
           <p><strong>Cognitive Architecture:</strong> The relationship between two concepts can be understood as the angle between their vectors, measured with cosine similarity. <code>cos(u, v)</code></p>
       </div>
       <div className="brutalist-grid brutalist-grid-2-col">
         <ComparativeAnalysisClient />
-        <div style={{ border: '1px solid #000', padding: '1rem' }}>
+        <div style={{ border: '2px solid #000', padding: '1rem' }}>
             <h3>Mathematical Summation</h3>
             <p>The core logic of relational measurement.</p>
             <div>

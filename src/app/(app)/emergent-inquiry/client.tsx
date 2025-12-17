@@ -141,14 +141,14 @@ export default function EmergentInquiryClient() {
             </h3>
             <button onClick={() => setIsHistoryOpen(!isHistoryOpen)}>View History</button>
             {isHistoryOpen && (
-                <div style={{position: 'fixed', top: 0, right: 0, width: '300px', height: '100%', background: 'white', borderLeft: '1px solid #ccc', padding: '1rem', overflowY: 'auto'}}>
+                <div style={{position: 'fixed', top: 0, right: 0, width: '300px', height: '100%', background: 'white', borderLeft: '2px solid #ccc', padding: '1rem', overflowY: 'auto'}}>
                     <h3>Inquiry History</h3>
                     <button onClick={() => setIsHistoryOpen(false)}>Close</button>
                      {history.length > 0 ? (
                         <div>
                             <button onClick={clearHistory}>Clear History</button>
                             {history.map((item) => (
-                            <div key={item.id} style={{border: '1px solid #ddd', padding: '0.5rem', margin: '0.5rem 0', cursor: 'pointer'}} onClick={() => loadFromHistory(item)}>
+                            <div key={item.id} style={{border: '2px solid #ddd', padding: '0.5rem', margin: '0.5rem 0', cursor: 'pointer'}} onClick={() => loadFromHistory(item)}>
                                 <p><strong>{item.topic}</strong></p>
                                 <p>{item.timestamp}</p>
                             </div>
@@ -174,7 +174,7 @@ export default function EmergentInquiryClient() {
               </form>
         ) : (
             <div>
-                <div style={{border: '1px solid #ccc', padding: '1rem', marginBottom: '1rem'}}>
+                <div style={{border: '2px solid #ccc', padding: '1rem', marginBottom: '1rem'}}>
                      <h4>Current Topic</h4>
                      <p>{activeInquiry.topic}</p>
                      <button onClick={startNewInquiry}>
@@ -182,16 +182,16 @@ export default function EmergentInquiryClient() {
                     </button>
                 </div>
 
-                 <div style={{border: '1px solid #ccc', padding: '1rem', marginBottom: '1rem'}}>
+                 <div style={{border: '2px solid #ccc', padding: '1rem', marginBottom: '1rem'}}>
                     <h4>My Questions</h4>
                     <ol>
                         {activeInquiry.questions.map((q, i) => <li key={i}>{q}</li>)}
                     </ol>
                 </div>
                 
-                <div style={{border: '1px solid #ccc', padding: '1rem', height: '600px', display: 'flex', flexDirection: 'column'}}>
+                <div style={{border: '2px solid #ccc', padding: '1rem', height: '600px', display: 'flex', flexDirection: 'column'}}>
                     <h4>Knowledge-Building Dialogue</h4>
-                    <div style={{flexGrow: 1, overflowY: 'auto', border: '1px solid #eee', padding: '0.5rem', marginBottom: '1rem'}}>
+                    <div style={{flexGrow: 1, overflowY: 'auto', border: '2px solid #eee', padding: '0.5rem', marginBottom: '1rem'}}>
                         {activeInquiry.conversation.length === 0 && (
                              <div>Answer my questions here to build our knowledge base.</div>
                         )}
@@ -200,7 +200,7 @@ export default function EmergentInquiryClient() {
                                 key={index}
                                 style={{textAlign: message.role === "user" ? "right" : "left", marginBottom: '0.5rem'}}
                             >
-                                <div style={{display: 'inline-block', border: '1px solid #ddd', padding: '0.5rem', borderRadius: '5px', backgroundColor: message.role === 'user' ? '#dcf8c6' : '#fff'}}>
+                                <div style={{display: 'inline-block', border: '2px solid #ddd', padding: '0.5rem', borderRadius: '5px', backgroundColor: message.role === 'user' ? '#dcf8c6' : '#fff'}}>
                                     <p><strong>{message.role}:</strong> {message.content}</p>
                                 </div>
                             </div>
