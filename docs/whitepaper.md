@@ -45,7 +45,7 @@ When plotted in this space, the vector for the **Tomato** is clearly positioned 
 Once concepts are established as vectors in space (via Dimensional Analysis), the core task of intelligence is to measure their relationship. We define this as the Algorithm of Opposition, which determines how similar or dissimilar two vectors are. This is the foundation of comparison, correlation, and negation.
 
 ##### 2.2.1 Operationalizing the Dot Product
-The mathematical function of this algorithm is the Dot Product, or more commonly in AI, Cosine Similarity. It measures the angle ($\theta$) between two vectors ($\mathbf{u}$ and $\mathbf{v}$). The smaller the angle, the stronger the conceptual alignment.
+The mathematical function of this algorithm is the Dot Product, or more commonly in AI, Cosine Similarity. It measures the angle (`θ`) between two vectors (`u` and `v`). The smaller the angle, the stronger the conceptual alignment.
 
 `cos(θ) = (u ⋅ v) / (||u|| ⋅ ||v||)`
 
@@ -55,14 +55,12 @@ Result: A score between -1 (perfect opposition) and +1 (perfect alignment).
 We can showcase the power of Comparative Analysis in high-stakes decision-making by matching an investor's goals to an asset's profile.
 
 **Vector Definition:**
-**Investor Risk Vector ($\mathbf{u}$):** A vector quantifying the client's tolerance for volatility, time horizon, and liquidity needs.
-**Asset Performance Vector ($\mathbf{v}$):** A vector quantifying the stock or bond's historical return, market beta, and volatility profile.
+**Investor Risk Vector (`u`):** A vector quantifying the client's tolerance for volatility, time horizon, and liquidity needs.
+**Asset Performance Vector (`v`):** A vector quantifying the stock or bond's historical return, market beta, and volatility profile.
 
-**Geometric Reasoning:** The algorithm calculates the Cosine Similarity between $\mathbf{u}$ and $\mathbf{v}$.
-**High Similarity ($\approx +1$):** Indicates the asset's risk/return profile is in geometric alignment with the investor's tolerance. This is a match.
-**High Opposition ($\approx 0$ or negative):** Indicates misalignment. For example, a low-risk tolerance vector ($\mathbf{u}$) paired with a highly volatile asset vector ($\mathbf{v}$) results in a geometrically opposed relationship.
-
-The Comparative Analysis tool in MS Pilot operates by consistently minimizing the conceptual angle ($\theta$), ensuring that all recommendations are a symptom of Geometric Alignment.
+**Geometric Reasoning:** The algorithm calculates the Cosine Similarity between `u` and `v`.
+**High Similarity (`~+1`):** Indicates the asset's risk/return profile is in geometric alignment with the investor's tolerance. This is a match.
+**High Opposition (`~0` or negative):** Indicates misalignment. For example, a low-risk tolerance vector (`u`) paired with a highly volatile asset vector (`v`) results in a geometrically opposed relationship.
 
 #### 2.3 The Algorithm of Assistance: Adaptive Anticipation
 
@@ -90,7 +88,7 @@ Internally, however, this is a multi-step synthesis of our other core algorithms
 The final output—the question—is an "extraction" from this complex analysis. The AI identifies a conceptual void and formulates a natural language query to probe it. This process treats knowledge not as a static possession, but as an emergent property of structured curiosity, which is demonstrated in the **Emergent Inquiry** tool by having the AI lead the dialogue to build a knowledge base from scratch.
 
 #### 2.6 The Algorithm of Serendipity: Serendipity Engine
-If Creative Synthesis explores nearby vector combinations, Serendipity explores the distant, non-obvious connections. This algorithm deliberately maximizes the distance between a reference concept ($\mathbf{c}_{\text{ref}}$) and a proposed solution ($\mathbf{c}_{\text{prop}}$), while still ensuring some minimal, non-zero level of alignment ($\cos(\theta) > 0$).
+If Creative Synthesis explores nearby vector combinations, Serendipity explores the distant, non-obvious connections. This algorithm deliberately maximizes the distance between a reference concept ($\mathbf{c}_{\text{ref}}$) and a proposed solution ($\mathbf{c}_{\text{prop}}$), while still ensuring some minimal, non-zero level of alignment (`cos(θ) > 0`).
 Serendipity is the algorithm of the unexpected but useful. It operates on the principle of maximum leverage from minimal contact.
 Operation: The system searches the periphery of the vector space, looking for concepts that share a rare or hidden feature with the reference concept—a low scalar interaction by ratio, degree, or severity.
 Example: If a user is searching for ways to improve an automobile battery ($\mathbf{c}_{\text{ref}}$), Serendipity might deliberately pull an almost orthogonal concept like fungal mycelium ($\mathbf{c}_{\text{prop}}$). The shared minimal scalar property might be their high surface-area-to-volume ratio, leading to a novel idea for a porous battery cathode.
