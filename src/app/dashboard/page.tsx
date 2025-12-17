@@ -320,7 +320,7 @@ export default function DashboardPage() {
                 This is not a simple chatbot. Every conversation is a collaboration where you teach the AI how to think about a new problem. Your dialogue builds a new algorithm.
               </p>
               <p>
-                Spin the wheel to begin. Let's build your algorithm together.
+                Spin the wheel to provide the seed concept. Let's build your own algorithm.
               </p>
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
@@ -409,7 +409,7 @@ export default function DashboardPage() {
           </div>
 
           <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-              <h3>Design Manually: Human-Led Creation</h3>
+              <h3>Led Creation</h3>
               <p>Architect an algorithm from scratch by defining its purpose and composing its core mathematical steps.</p>
               
               <form onSubmit={handleSaveAlgorithm}>
@@ -500,3 +500,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
