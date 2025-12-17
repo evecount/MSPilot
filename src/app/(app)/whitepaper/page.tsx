@@ -32,27 +32,38 @@ const caseStudies = [
 
 function Markdown({ content }: { content: string }) {
   const lines = content.split('\n');
+  
+  const processLine = (line: string) => {
+    const parts = line.split(/(\*\*.*?\*\*)/g);
+    return parts.map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={index}>{part.slice(2, -2)}</strong>;
+      }
+      return part;
+    });
+  };
+
   const elements = [];
   
   for (let i = 0; i < lines.length; i++) {
     let line = lines[i];
 
     if (line.startsWith('# ')) {
-      elements.push(<h1 key={i}>{line.substring(2)}</h1>);
+      elements.push(<h1 key={i}>{processLine(line.substring(2))}</h1>);
     } else if (line.startsWith('## ')) {
-      elements.push(<h2 key={i}>{line.substring(3)}</h2>);
+      elements.push(<h2 key={i}>{processLine(line.substring(3))}</h2>);
     } else if (line.startsWith('### ')) {
-      elements.push(<h3 key={i}>{line.substring(4)}</h3>);
+      elements.push(<h3 key={i}>{processLine(line.substring(4))}</h3>);
     } else if (line.startsWith('#### ')) {
-      elements.push(<h4 key={i}>{line.substring(5)}</h4>);
+      elements.push(<h4 key={i}>{processLine(line.substring(5))}</h4>);
     } else if (line.startsWith('> ')) {
-      elements.push(<blockquote key={i} style={{borderLeft: '4px solid #ccc', paddingLeft: '1rem', fontStyle: 'italic'}}>{line.substring(2)}</blockquote>);
+      elements.push(<blockquote key={i} style={{borderLeft: '4px solid #ccc', paddingLeft: '1rem', fontStyle: 'italic'}}>{processLine(line.substring(2))}</blockquote>);
     } else if (line.startsWith('---')) {
       elements.push(<hr key={i} />);
     } else if (line.startsWith('* ')) {
         const listItems = [];
         while (i < lines.length && lines[i].trim().startsWith('* ')) {
-            listItems.push(<li key={`li-${i}`}>{lines[i].substring(2)}</li>);
+            listItems.push(<li key={`li-${i}`}>{processLine(lines[i].substring(2))}</li>);
             i++;
         }
         i--;
@@ -60,7 +71,7 @@ function Markdown({ content }: { content: string }) {
     } else if (line.match(/^\d+\.\s/)) {
         const listItems = [];
         while (i < lines.length && lines[i].match(/^\d+\.\s/)) {
-            listItems.push(<li key={`li-${i}`}>{lines[i].substring(lines[i].indexOf('.') + 2)}</li>);
+            listItems.push(<li key={`li-${i}`}>{processLine(lines[i].substring(lines[i].indexOf('.') + 2))}</li>);
             i++;
         }
         i--;
@@ -90,7 +101,7 @@ function Markdown({ content }: { content: string }) {
                     {rows.map((row, rIndex) => (
                         <tr key={rIndex}>
                             {row.map((cell, cellIndex) => (
-                                <td key={cellIndex} style={{border: '2px solid #ccc', padding: '0.5rem'}}>{cell}</td>
+                                <td key={cellIndex} style={{border: '2px solid #ccc', padding: '0.5rem'}}>{processLine(cell)}</td>
                             ))}
                         </tr>
                     ))}
@@ -100,7 +111,7 @@ function Markdown({ content }: { content: string }) {
         i = rowIndex - 1;
     } else {
       if (line.trim() !== '') {
-        elements.push(<p key={i}>{line}</p>);
+        elements.push(<p key={i}>{processLine(line)}</p>);
       }
     }
   }
