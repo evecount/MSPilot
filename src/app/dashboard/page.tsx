@@ -171,7 +171,7 @@ export default function DashboardPage() {
     };
 
     const handleSpinClick = () => {
-        if (isStartingConversation || isSendingMessage) return;
+        if (isStartingConversation || isSendingMessage || isProposing) return;
 
         if (isSpinning) {
             stopSpinningAndStartConversation(spinningContent);
@@ -207,7 +207,6 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
 
         try {
-            // Use the reliable proposeSummation flow, mapping the conversation to its inputs
             const result = await proposeSummation({
               title: activeConversation.topic,
               description: userMessage.content,
@@ -227,7 +226,7 @@ export default function DashboardPage() {
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm,
                 sourceHistory: {
-                    topic: activeConversation.topic,
+                    topic: updatedConversation.topic,
                     messages: updatedConversation.messages,
                 },
             };
@@ -453,3 +452,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    

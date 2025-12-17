@@ -1,5 +1,55 @@
 [
   {
+    "id": "2025-12-17T21:08:01.828Z",
+    "problemId": 347,
+    "title": "Defining the Empowering Core of Leadership",
+    "timestamp": "18/12/2025, 05:08:01",
+    "synthesizedAlgorithm": {
+      "problemId": 347,
+      "title": "Defining the Empowering Core of Leadership",
+      "description": "This algorithm distills the abstract concept of true leadership into its actionable, empowering, and collaborative components.",
+      "summation": [
+        {
+          "icon": "BoxSelect",
+          "title": "Concept Definition",
+          "description": "Initial identification and conceptualization of 'true leadership' as a multifaceted domain based on the broad inquiry.",
+          "formula": "Leadership -> Rⁿ"
+        },
+        {
+          "icon": "MessageSquareText",
+          "title": "Semantic Deconstruction",
+          "description": "Parsing the user's response to extract key attributes like 'empowering others', 'fostering a collaborative environment', and 'leading by example'.",
+          "formula": "f(Answer) -> { Empowerment, Collaboration, Example }"
+        },
+        {
+          "icon": "GitCompare",
+          "title": "Relational Measurement",
+          "description": "Assessing the conceptual alignment between the abstract query of 'essence' and the practical, actionable attributes provided in the answer.",
+          "formula": "cos(Essence_Query, {Empowerment, Collaboration, Example})"
+        },
+        {
+          "icon": "Blend",
+          "title": "Creative Synthesis",
+          "description": "Blending the abstract notion of 'essence' with the specific actionable traits to form a comprehensive and actionable definition of true leadership.",
+          "formula": "blend(Leadership_Concept, {Empowerment, Collaboration, Example}) -> Synthesized_Leadership"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "Is there a universal pattern connecting number theory and geometry? (Hodge Conjecture)",
+      "messages": [
+        {
+          "role": "bot",
+          "content": "If geometry describes the world of shapes and spaces, and number theory explores the fundamental properties of integers, what profound, universal truth could possibly unite them, as the Hodge Conjecture dares to suggest?"
+        },
+        {
+          "role": "user",
+          "content": "when all the pieces broekn sum up to the same. "
+        }
+      ]
+    }
+  },
+  {
     "id": "2025-12-17T21:05:22.383Z",
     "problemId": 123,
     "title": "Accelerated Language Acquisition Algorithm",
