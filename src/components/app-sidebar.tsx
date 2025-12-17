@@ -9,6 +9,7 @@ const menuItems = [
   { href: "/whitepaper", label: "White Paper" },
   { href: "/about", label: "About" },
   { href: "/partnership", label: "Partnership" },
+  { href: "/speaking", label: "Speaking" },
   { href: "/settings", label: "Settings" },
 ]
 
@@ -32,6 +33,7 @@ I'm reaching out regarding MS Pilot for one of the following reasons:
 - [ ] Partnership Opportunity
 - [ ] Research Collaboration
 - [ ] Investment Inquiry
+- [ ] Speaking Engagement
 - [ ] Technical Question
 - [ ] General Feedback
 
