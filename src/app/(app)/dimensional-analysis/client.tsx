@@ -47,13 +47,12 @@ export default function DimensionalAnalysisClient() {
         <form onSubmit={form.handleSubmit(onSubmit)}>
             <h3>Entanglement Measurement</h3>
             <p>Enter two seemingly different problems to reveal their shared algorithmic core.</p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', margin: '1rem 0' }}>
+            <div className="brutalist-grid brutalist-grid-2-col" style={{margin: '1rem 0' }}>
                 <div>
                     <label htmlFor="problemA">Problem A</label>
                     <textarea
                         id="problemA"
                         placeholder="e.g., 'Making a burger faster'"
-                        style={{minHeight: '100px', width: '100%'}}
                         {...form.register("problemA")}
                     />
                     {form.formState.errors.problemA && <p style={{color: 'red'}}>{form.formState.errors.problemA.message}</p>}
@@ -63,7 +62,6 @@ export default function DimensionalAnalysisClient() {
                     <textarea
                         id="problemB"
                         placeholder="e.g., 'Improving car manufacturing efficiency'"
-                        style={{minHeight: '100px', width: '100%'}}
                         {...form.register("problemB")}
                     />
                     {form.formState.errors.problemB && <p style={{color: 'red'}}>{form.formState.errors.problemB.message}</p>}
@@ -75,7 +73,7 @@ export default function DimensionalAnalysisClient() {
         </form>
       
         {result && (
-          <div style={{marginTop: '2rem', borderTop: '1px solid #ccc', paddingTop: '1rem'}}>
+          <div style={{marginTop: '2rem', borderTop: '1px solid #000', paddingTop: '1rem'}}>
             <h3>Analysis Result</h3>
             <p>The underlying algorithmic connection between the two problems.</p>
             
@@ -88,7 +86,7 @@ export default function DimensionalAnalysisClient() {
                 </div>
             </div>
 
-            <div>
+            <div style={{marginTop: '1rem'}}>
                 <h4>Explanation of Entanglement</h4>
                 <p>{result.analysis}</p>
             </div>

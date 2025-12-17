@@ -121,7 +121,7 @@ export default function CaseStudiesPage() {
         Explore how the core algorithms of MS Pilot can be combined to deconstruct and solve complex, real-world business problems.
       </p>
 
-      <div style={{ border: '1px solid #ccc', padding: '1rem', marginTop: '1rem' }}>
+      <div style={{ border: '1px solid #000', padding: '1rem', marginTop: '1rem' }}>
         <div>
             {briefs.map((brief) => (
                 <button 
@@ -135,9 +135,9 @@ export default function CaseStudiesPage() {
         </div>
         {activeBrief && (
             <div style={{ marginTop: '1rem' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '2rem' }}>
+                <div className="brutalist-grid brutalist-grid-2-col">
                     <div>
-                        <div style={{ border: '1px solid #ccc', padding: '1rem' }}>
+                        <div style={{ border: '1px solid #000', padding: '1rem' }}>
                             <h3>{activeBrief.company}: {activeBrief.name}</h3>
                             <p>{activeBrief.problem}</p>
                             <hr />
@@ -157,7 +157,7 @@ export default function CaseStudiesPage() {
                         </div>
                     </div>
                     <div>
-                         <div style={{ border: '1px solid #ccc', padding: '1rem' }}>
+                         <div style={{ border: '1px solid #000', padding: '1rem' }}>
                             <h3>Mathematical Summation</h3>
                             <p>The core logic of the solution.</p>
                             {activeBrief.summation.map((sum) => (

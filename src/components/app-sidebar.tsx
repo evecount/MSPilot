@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BrainCircuit, LayoutDashboard, Orbit, Settings, Sparkles, Binary, Blend, HelpCircle, RefreshCw, Info, Ruler, BookText, GitCompare } from "lucide-react"
 
 const menuItems = [
   { href: "/dashboard", label: "Dashboard" },
@@ -13,28 +12,28 @@ const menuItems = [
 ]
 
 const tools = [
+    { href: "/dimensional-analysis", label: "Dimensional Analysis" },
     { href: "/contextual-understanding", label: "Contextual Understanding" },
     { href: "/comparative-analysis", label: "Comparative Analysis" },
     { href: "/paradoxical-inquiry", label: "Paradoxical Inquiry" },
-    { href: "/adaptive-anticipation", label: "Adaptive Anticipation" },
     { href: "/creative-synthesis", label: "Creative Synthesis" },
+    { href: "/adaptive-anticipation", label: "Adaptive Anticipation" },
     { href: "/emergent-inquiry", label: "Emergent Inquiry" },
     { href: "/serendipity-engine", label: "Serendipity Engine" },
-    { href: "/dimensional-analysis", label: "Dimensional Analysis" },
 ]
 
 export function AppSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside style={{ width: '200px', borderRight: '1px solid #ccc', padding: '1rem', height: '100vh' }}>
+    <aside>
       <div>
         <h2>MS Pilot</h2>
       </div>
       <nav>
         <ul>
           {menuItems.map((item) => (
-            <li key={item.href} style={{ fontWeight: pathname === item.href ? 'bold' : 'normal' }}>
+            <li key={item.href} style={{ fontWeight: pathname === item.href ? 'bold' : 'normal', listStyle: 'none', marginBottom: '0.5rem' }}>
               <Link href={item.href}>
                 {item.label}
               </Link>
@@ -45,7 +44,7 @@ export function AppSidebar() {
         <p>Tools</p>
         <ul>
           {tools.map((item) => (
-            <li key={item.href} style={{ fontWeight: pathname === item.href ? 'bold' : 'normal' }}>
+            <li key={item.href} style={{ fontWeight: pathname === item.href ? 'bold' : 'normal', listStyle: 'none', marginBottom: '0.5rem' }}>
               <Link href={item.href}>
                 {item.label}
               </Link>

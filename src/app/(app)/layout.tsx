@@ -3,9 +3,9 @@ import { AppSidebar } from "@/components/app-sidebar"
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
-    <div style={{ display: 'flex' }}>
+    <div className="app-container">
       <AppSidebar />
-      <main style={{ flex: 1, padding: '1rem' }}>
+      <main>
         {children}
       </main>
     </div>
