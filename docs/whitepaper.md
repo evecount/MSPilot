@@ -46,7 +46,9 @@ Once concepts are established as vectors in space (via Dimensional Analysis), th
 
 ##### 2.2.1 Operationalizing the Dot Product
 The mathematical function of this algorithm is the Dot Product, or more commonly in AI, Cosine Similarity. It measures the angle ($\theta$) between two vectors ($\mathbf{u}$ and $\mathbf{v}$). The smaller the angle, the stronger the conceptual alignment.
-$$cos(\theta) = \frac{\mathbf{u} \cdot \mathbf{v}}{||\mathbf{u}|| \cdot ||\mathbf{v}||}$$
+
+`cos(θ) = (u ⋅ v) / (||u|| ⋅ ||v||)`
+
 Result: A score between -1 (perfect opposition) and +1 (perfect alignment).
 
 ##### Case Study: Investment Portfolio Alignment (Problem 5)
