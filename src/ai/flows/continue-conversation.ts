@@ -43,7 +43,7 @@ const prompt = ai.definePrompt({
 
 The initial topic is: {{{topic}}}
 
-Analyze the conversation history.
+Analyze the conversation history. Do NOT repeat questions you have already asked.
 - If the conversation is still broad, ask an insightful, probing question to guide the dialogue forward and help the user clarify their thinking. Set 'isComplete' to false.
 - If the conversation has successfully narrowed down to a clear problem and a potential solution path (usually after 3-5 exchanges), your task is to conclude the dialogue. Set 'isComplete' to true, provide a brief summary of the problem, and give a final response like "This is a great foundation. I think we have enough to define an algorithm now."
 
