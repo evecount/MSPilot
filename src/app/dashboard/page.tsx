@@ -12,50 +12,7 @@ import { serendipityEngine } from '@/ai/flows/serendipity-engine';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
 
 
-const features = [
-  {
-    title: 'Contextual Understanding',
-    href: '/contextual-understanding',
-    description: 'Decompose language to understand its emotional and intellectual nuances.'
-  },
-  {
-    title: 'Comparative Analysis',
-    href: '/comparative-analysis',
-    description: 'Measure the semantic "distance" between two concepts to reveal hidden relationships.'
-  },
-   {
-    title: 'Paradoxical Inquiry',
-    href: '/paradoxical-inquiry',
-    description: 'Deconstruct a concept to find the opposing ideas held within it.'
-  },
-  {
-    title: 'Adaptive Anticipation',
-    href: '/adaptive-anticipation',
-    description: 'Foresee user requirements based on interaction history.'
-  },
-  {
-    title: 'Creative Synthesis',
-    href: '/creative-synthesis',
-    description: 'Combine distinct concepts to generate novel ideas, artwork, or stories.'
-  },
-  {
-    title: 'Emergent Inquiry',
-    href: '/emergent-inquiry',
-    description: 'Provide a topic and let the AI ask questions to build a knowledge base together.'
-  },
-  {
-    title: 'Serendipity Engine',
-    href: '/serendipity-engine',
-    description: 'The institutionalized "Aha!" moment. A completed algorithm born from collaboration.'
-  },
-  {
-    title: 'Dimensional Analysis',
-    href: '/dimensional-analysis',
-    description: 'Map concepts to a high-dimensional space where distance and direction define meaning.'
-  }
-];
-
-const staticTopics = [
+const caseStudyTopics = [
     "Travel (Airbnb): How can we create a personalized booking experience that matches a user's vague desires with specific, relevant listings and activities?",
     "Logistics (DHL): How can we design the most efficient delivery routes to minimize travel distance and time while ensuring timely delivery for all customers?",
     "Retail: How can we predict which products a customer is likely to buy next based on their past purchase history and browsing behavior?",
@@ -69,6 +26,7 @@ type ConversationMessage = {
 };
 
 type ActiveConversation = {
+  id: string; // Add an ID to track conversations
   topic: string;
   messages: ConversationMessage[];
 };
@@ -87,8 +45,30 @@ export default function DashboardPage() {
     const [humanLedDescription, setHumanLedDescription] = useState('');
     const [isProposing, setIsProposing] = useState(false);
 
+    const [conversationHistory, setConversationHistory] = useState<ActiveConversation[]>([]);
+    const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
+    // Load history from local storage on initial render
+    useEffect(() => {
+        try {
+            const storedHistory = localStorage.getItem('msPilotConversationHistory');
+            if (storedHistory) {
+                setConversationHistory(JSON.parse(storedHistory));
+            }
+        } catch (error) {
+            console.error("Failed to parse conversation history:", error);
+            localStorage.removeItem('msPilotConversationHistory');
+        }
+    }, []);
+
+    // Function to save history to local storage
+    const saveHistory = (history: ActiveConversation[]) => {
+        setConversationHistory(history);
+        localStorage.setItem('msPilotConversationHistory', JSON.stringify(history));
+    };
+    
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
@@ -98,112 +78,8 @@ export default function DashboardPage() {
     }, [activeConversation?.messages, isSendingMessage]);
 
     const spinnerTopics = [
-        ...staticTopics
+        ...caseStudyTopics
     ];
-
-    const stopSpinningAndStartConversation = useCallback(async () => {
-        setIsSpinning(false);
-        if (spinInterval.current) {
-            clearInterval(spinInterval.current);
-            spinInterval.current = null;
-        }
-
-        const finalTopic = spinningContent;
-        setIsStartingConversation(true);
-        setActiveConversation(null); 
-        setSynthesizedSolution(null);
-
-        try {
-            const output: SpontaneousConversationOutput = await spontaneousConversation({ topic: finalTopic });
-            setActiveConversation({
-                topic: finalTopic,
-                messages: [{ role: 'bot', content: output.openingLine }],
-            });
-        } catch (error) {
-            console.error(error);
-            alert("An error occurred. Failed to start a new conversation. Please try again.");
-        } finally {
-            setIsStartingConversation(false);
-        }
-    }, [spinningContent]);
-
-    const startSpinning = () => {
-        setIsSpinning(true);
-        setActiveConversation(null);
-        setSynthesizedSolution(null);
-        
-        spinInterval.current = setInterval(() => {
-            const randomTopic = spinnerTopics[Math.floor(Math.random() * spinnerTopics.length)];
-            setSpinningContent(randomTopic);
-        }, 150);
-    };
-
-    const handleSpinClick = () => {
-        if (isStartingConversation || isSendingMessage) return;
-
-        if (isSpinning) {
-            stopSpinningAndStartConversation();
-        } else {
-            startSpinning();
-        }
-    };
-    
-    useEffect(() => {
-      return () => {
-        if (spinInterval.current) {
-          clearInterval(spinInterval.current);
-        }
-      }
-    }, []);
-
-    const handleSendMessage = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!message.trim() || !activeConversation || isSendingMessage) return;
-
-        const userMessage: ConversationMessage = { role: 'user', content: message };
-        const updatedConversation = {
-            ...activeConversation,
-            messages: [...activeConversation.messages, userMessage],
-        };
-
-        setActiveConversation(updatedConversation);
-        setMessage('');
-        setIsSendingMessage(true);
-        setSynthesizedSolution(null);
-
-        try {
-            const history = {
-                topic: updatedConversation.topic,
-                messages: updatedConversation.messages,
-            };
-
-            const synthesizedAlgorithm = await serendipityEngine({ history: JSON.stringify(history) });
-
-             const newSolution: AlgorithmicSolution = {
-                id: new Date().toISOString(),
-                problemId: synthesizedAlgorithm.problemId,
-                title: synthesizedAlgorithm.title,
-                timestamp: new Date().toLocaleString(),
-                synthesizedAlgorithm,
-                sourceHistory: history,
-            };
-
-            const result = await saveAlgorithm(newSolution);
-            if (result.success && result.solution) {
-                setSynthesizedSolution(result.solution);
-                setActiveConversation(null);
-            } else {
-                 throw new Error(result.message || 'Failed to save algorithm.');
-            }
-
-        } catch (error) {
-            console.error('Failed to synthesize from conversation:', error);
-            alert(`Synthesis Failed: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
-            setActiveConversation(prev => prev ? {...prev } : null);
-        } finally {
-            setIsSendingMessage(false);
-        }
-    };
     
     const handleProposeSummation = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -217,7 +93,6 @@ export default function DashboardPage() {
         try {
             const result = await proposeSummation({ title: humanLedTitle, description: humanLedDescription });
             
-            // Construct the full AlgorithmicSolution object here
             const synthesizedAlgorithm: SynthesizedAlgorithm = {
                 problemId: result.problemId,
                 title: result.title,
@@ -252,6 +127,127 @@ export default function DashboardPage() {
             setIsProposing(false);
         }
     };
+
+
+    const stopSpinningAndStartConversation = useCallback(async (finalTopic: string) => {
+        setIsSpinning(false);
+        if (spinInterval.current) {
+            clearInterval(spinInterval.current);
+            spinInterval.current = null;
+        }
+
+        setIsStartingConversation(true);
+        setActiveConversation(null); 
+        setSynthesizedSolution(null);
+
+        try {
+            const output: SpontaneousConversationOutput = await spontaneousConversation({ topic: finalTopic });
+            const newConversation: ActiveConversation = {
+                id: new Date().toISOString(),
+                topic: finalTopic,
+                messages: [{ role: 'bot', content: output.openingLine }],
+            };
+            setActiveConversation(newConversation);
+            // Save the start of the new conversation to history
+            saveHistory([newConversation, ...conversationHistory]);
+
+        } catch (error) {
+            console.error(error);
+            alert("An error occurred. Failed to start a new conversation. Please try again.");
+        } finally {
+            setIsStartingConversation(false);
+        }
+    }, [conversationHistory]);
+
+    const startSpinning = () => {
+        setIsSpinning(true);
+        setActiveConversation(null);
+        setSynthesizedSolution(null);
+        
+        spinInterval.current = setInterval(() => {
+            const randomTopic = spinnerTopics[Math.floor(Math.random() * spinnerTopics.length)];
+            setSpinningContent(randomTopic);
+        }, 150);
+    };
+
+    const handleSpinClick = () => {
+        if (isStartingConversation || isSendingMessage) return;
+
+        if (isSpinning) {
+            stopSpinningAndStartConversation(spinningContent);
+        } else {
+            startSpinning();
+        }
+    };
+    
+    useEffect(() => {
+      return () => {
+        if (spinInterval.current) {
+          clearInterval(spinInterval.current);
+        }
+      }
+    }, []);
+
+    const handleSendMessage = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!message.trim() || !activeConversation || isSendingMessage) return;
+
+        const userMessage: ConversationMessage = { role: 'user', content: message };
+        const updatedConversation: ActiveConversation = {
+            ...activeConversation,
+            messages: [...activeConversation.messages, userMessage],
+        };
+
+        setActiveConversation(updatedConversation);
+        // Update history with the user's message
+        const updatedHistory = conversationHistory.map(conv => conv.id === updatedConversation.id ? updatedConversation : conv);
+        saveHistory(updatedHistory);
+        
+        setMessage('');
+        setIsSendingMessage(true);
+        setSynthesizedSolution(null);
+
+        try {
+            const historyForEngine = {
+                topic: updatedConversation.topic,
+                messages: updatedConversation.messages,
+            };
+
+            const synthesizedAlgorithm = await serendipityEngine({ history: JSON.stringify(historyForEngine) });
+
+             const newSolution: AlgorithmicSolution = {
+                id: new Date().toISOString(),
+                problemId: synthesizedAlgorithm.problemId,
+                title: synthesizedAlgorithm.title,
+                timestamp: new Date().toLocaleString(),
+                synthesizedAlgorithm,
+                sourceHistory: historyForEngine,
+            };
+
+            const result = await saveAlgorithm(newSolution);
+            if (result.success && result.solution) {
+                setSynthesizedSolution(result.solution);
+                // Remove the successfully synthesized conversation from history to avoid clutter
+                // Or we can keep it. Let's keep it for now.
+                setActiveConversation(null);
+            } else {
+                 throw new Error(result.message || 'Failed to save algorithm.');
+            }
+
+        } catch (error) {
+            console.error('Failed to synthesize from conversation:', error);
+            alert(`Synthesis Failed: ${error instanceof Error ? error.message : "An unknown error occurred."}\n\nYour conversation has been saved to history. You can try synthesizing again later.`);
+            setActiveConversation(prev => prev ? {...prev } : null);
+        } finally {
+            setIsSendingMessage(false);
+        }
+    };
+
+    const loadConversationFromHistory = (conversation: ActiveConversation) => {
+        setActiveConversation(conversation);
+        setSynthesizedSolution(null);
+        setIsHistoryOpen(false);
+    };
     
     const getSpinnerButtonContent = () => {
         if (isStartingConversation) {
@@ -276,6 +272,7 @@ export default function DashboardPage() {
               <p>
                 This is an inductive process. Start with a vague problem. Provide a single, intuitive response. The AI will synthesize an entirely new algorithm from these two disparate, unknown points. This is about creative discovery.
               </p>
+                <p>These five case studies are well-known problems. The goal is to see how the solution to one (e.g., logistics) can be algorithmically mapped to another (e.g., travel).</p>
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
                       onClick={handleSpinClick}
@@ -299,8 +296,28 @@ export default function DashboardPage() {
                   >
                      {getSpinnerButtonContent()}
                   </button>
+                  <div>
+                    <button onClick={() => setIsHistoryOpen(true)} disabled={conversationHistory.length === 0}>
+                        View History ({conversationHistory.length})
+                    </button>
+                   </div>
               </div>
             </div>
+
+            {isHistoryOpen && (
+                <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem', background: '#fff' }}>
+                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                        <h3>Conversation History</h3>
+                        <button onClick={() => setIsHistoryOpen(false)}>Close</button>
+                    </div>
+                     {conversationHistory.map(conv => (
+                        <div key={conv.id} style={{border: '1px solid #ccc', padding: '0.5rem', margin: '0.5rem 0', cursor: 'pointer'}} onClick={() => loadConversationFromHistory(conv)}>
+                            <p style={{fontWeight: 'bold', margin: 0}}>{conv.topic}</p>
+                            <p style={{fontSize: '0.8em', margin: 0}}>Last updated: {new Date(conv.id).toLocaleString()}</p>
+                        </div>
+                     ))}
+                </div>
+            )}
 
             {activeConversation && !synthesizedSolution && (
               <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
@@ -414,12 +431,6 @@ export default function DashboardPage() {
           <h3>How to Use MS Pilot</h3>
           <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
           <div className="brutalist-grid brutalist-grid-3-col">
-            {features.map((feature) => (
-              <div key={feature.title} style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-                <h4><Link href={feature.href}>{feature.title}</Link></h4>
-                <p>{feature.description}</p>
-              </div>
-            ))}
           </div>
         </div>
         
@@ -434,3 +445,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
