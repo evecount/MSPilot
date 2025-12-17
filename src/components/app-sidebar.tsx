@@ -10,7 +10,6 @@ const menuItems = [
   { href: "/about", label: "About" },
   { href: "/partnership", label: "Partnership" },
   { href: "/speaking", label: "Speaking" },
-  { href: "/settings", label: "Settings" },
 ]
 
 const tools = [
