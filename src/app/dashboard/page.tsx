@@ -235,7 +235,7 @@ export default function DashboardPage() {
             const saveResult = await saveAlgorithm(newSolution);
             if (saveResult.success && saveResult.solution) {
                 setSynthesizedSolution(saveResult.solution);
-                setActiveConversation(null); // Clear conversation on success
+                setActiveConversation(null); // Clear conversation on success to show the result
             } else {
                  throw new Error(saveResult.message || 'Failed to save algorithm.');
             }
@@ -244,6 +244,7 @@ export default function DashboardPage() {
             console.error('Failed to synthesize from conversation:', error);
             const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
             alert(`Synthesis Failed: ${errorMessage}\n\nYour conversation progress has been saved. You can try again from the history view.`);
+            // Don't clear the conversation on error, so user can retry
             setActiveConversation(prev => prev ? {...prev } : null);
         } finally {
             setIsSendingMessage(false);
@@ -283,7 +284,7 @@ export default function DashboardPage() {
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
                       onClick={handleSpinClick}
-                      disabled={isStartingConversation || isSendingMessage}
+                      disabled={isStartingConversation || isSendingMessage || isProposing}
                       style={{
                           height: '150px',
                           width: '150px',
@@ -452,5 +453,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
