@@ -171,7 +171,7 @@ export default function DashboardPage() {
                  throw new Error(result.message || 'Failed to save algorithm.');
             }
 
-        } catch (error) => {
+        } catch (error) {
             console.error('Failed to save algorithm:', error);
             alert(`Error: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
         } finally {
@@ -337,7 +337,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {activeConversation && !synthesizedSolution && (
+            {activeConversation && (
               <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
@@ -358,34 +358,20 @@ export default function DashboardPage() {
                               </div>
                           </div>
                       ))}
-                      {isSendingMessage && (
-                           <div style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
-                              <div style={{
-                                  padding: '0.5rem 1rem',
-                                  border: '2px solid #444',
-                                  borderRadius: '5px',
-                                  backgroundColor: '#333',
-                                  float: 'left',
-                                  maxWidth: '80%',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                              }}>
-                                  <Loader2 className="animate-spin" style={{marginRight: '0.5rem'}} /> Synthesizing...
-                              </div>
-                          </div>
-                      )}
                       <div ref={messagesEndRef} />
                   </div>
                   <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
                       <input
                           type="text"
-                          placeholder={activeConversation.isComplete ? "Synthesizing your response..." : "Type your response..."}
+                          placeholder={isSendingMessage ? "Synthesizing your response..." : "Type your response..."}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           style={{ flex: 1, backgroundColor: '#222', color: '#f0f0f0', border: '2px solid #f0f0f0' }}
                           disabled={isSendingMessage || activeConversation.isComplete}
                       />
-                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage || activeConversation.isComplete}>Send</button>
+                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage || activeConversation.isComplete}>
+                        {isSendingMessage ? <Loader2 className="animate-spin" /> : 'Send'}
+                      </button>
                   </form>
               </div>
             )}
@@ -422,7 +408,7 @@ export default function DashboardPage() {
                 </button>
               </form>
 
-              {proposedSummation && !synthesizedSolution && (
+              {proposedSummation && (
                   <div style={{marginTop: '1rem'}}>
                       <h4>Proposed Mathematical Summation</h4>
                         {proposedSummation.summation.map((step, index) => (
@@ -483,3 +469,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
