@@ -101,7 +101,8 @@ export default function DashboardPage() {
             };
             const newSolution: AlgorithmicSolution = {
                 id: new Date().toISOString(),
-                ...synthesizedAlgorithm,
+                problemId: result.problemId,
+                title: result.title,
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm,
                 sourceHistory: { 
@@ -213,9 +214,16 @@ export default function DashboardPage() {
                 messages: updatedConversation.messages,
             };
 
-            const synthesizedAlgorithm = await serendipityEngine({ history: JSON.stringify(historyForEngine) });
+            const result = await serendipityEngine({ history: JSON.stringify(historyForEngine) });
 
-             const newSolution: AlgorithmicSolution = {
+             const synthesizedAlgorithm: SynthesizedAlgorithm = {
+                problemId: result.problemId,
+                title: result.title,
+                description: result.description,
+                summation: result.summation,
+            };
+            
+            const newSolution: AlgorithmicSolution = {
                 id: new Date().toISOString(),
                 problemId: synthesizedAlgorithm.problemId,
                 title: synthesizedAlgorithm.title,
@@ -224,14 +232,13 @@ export default function DashboardPage() {
                 sourceHistory: historyForEngine,
             };
 
-            const result = await saveAlgorithm(newSolution);
-            if (result.success && result.solution) {
-                setSynthesizedSolution(result.solution);
-                // Remove the successfully synthesized conversation from history to avoid clutter
-                // Or we can keep it. Let's keep it for now.
+            const saveResult = await saveAlgorithm(newSolution);
+            if (saveResult.success && saveResult.solution) {
+                setSynthesizedSolution(saveResult.solution);
+                // Remove the successfully synthesized conversation from active view
                 setActiveConversation(null);
             } else {
-                 throw new Error(result.message || 'Failed to save algorithm.');
+                 throw new Error(saveResult.message || 'Failed to save algorithm.');
             }
 
         } catch (error) {
@@ -319,7 +326,7 @@ export default function DashboardPage() {
                 </div>
             )}
 
-            {activeConversation && !synthesizedSolution && (
+            {activeConversation && (
               <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
