@@ -76,6 +76,7 @@ const staticTopics = [
 type ActiveConversation = {
   topic: string;
   messages: ConversationMessage[];
+  isComplete: boolean;
 };
 
 export default function DashboardPage() {
@@ -91,6 +92,16 @@ export default function DashboardPage() {
     const [humanLedDescription, setHumanLedDescription] = useState('');
     const [proposedSummation, setProposedSummation] = useState<ProposeSummationOutput | null>(null);
     const [isProposing, setIsProposing] = useState(false);
+    
+    const messagesEndRef = useRef<HTMLDivElement>(null);
+
+    const scrollToBottom = () => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    useEffect(() => {
+        scrollToBottom()
+    }, [activeConversation?.messages]);
 
     // Combine static and dynamic topics for the spinner
     const spinnerTopics = [
@@ -179,6 +190,7 @@ export default function DashboardPage() {
             setActiveConversation({
                 topic: finalTopic,
                 messages: [{ role: 'bot', content: output.openingLine }],
+                isComplete: false,
             });
         } catch (error) {
             console.error(error);
@@ -216,37 +228,7 @@ export default function DashboardPage() {
       }
     }, []);
 
-
-    const handleSendMessage = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!message.trim() || !activeConversation || isSendingMessage) return;
-
-        const userMessage: ConversationMessage = { role: 'user', content: message };
-        const newHistory = [...activeConversation.messages, userMessage];
-
-        setActiveConversation(prev => prev ? { ...prev, messages: newHistory } : null);
-        setMessage('');
-        setIsSendingMessage(true);
-
-        try {
-            const output: ContinueConversationOutput = await continueConversation({
-                topic: activeConversation.topic,
-                history: newHistory,
-            });
-
-            const botMessage: ConversationMessage = { role: 'bot', content: output.response };
-            setActiveConversation(prev => prev ? { ...prev, messages: [...newHistory, botMessage] } : null);
-
-        } catch (error) {
-            console.error("Error continuing conversation:", error);
-            const errorMessage: ConversationMessage = { role: 'bot', content: "I'm sorry, I encountered an error. Could you try rephrasing that?" };
-             setActiveConversation(prev => prev ? { ...prev, messages: [...newHistory, errorMessage] } : null);
-        } finally {
-            setIsSendingMessage(false);
-        }
-    };
-
-    const handleSynthesizeFromConversation = async () => {
+    const handleSynthesizeFromConversation = useCallback(async () => {
         if (!activeConversation || activeConversation.messages.length < 2) {
             alert("Please have a conversation first before synthesizing.");
             return;
@@ -282,6 +264,45 @@ export default function DashboardPage() {
         } catch (error) {
             console.error('Failed to synthesize from conversation:', error);
             alert(`Synthesis Failed: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
+        } finally {
+            setIsSendingMessage(false);
+        }
+    }, [activeConversation]);
+
+
+    const handleSendMessage = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!message.trim() || !activeConversation || isSendingMessage || activeConversation.isComplete) return;
+
+        const userMessage: ConversationMessage = { role: 'user', content: message };
+        const newHistory = [...activeConversation.messages, userMessage];
+
+        setActiveConversation(prev => prev ? { ...prev, messages: newHistory } : null);
+        setMessage('');
+        setIsSendingMessage(true);
+
+        try {
+            const output: ContinueConversationOutput = await continueConversation({
+                topic: activeConversation.topic,
+                history: newHistory,
+            });
+
+            const botMessage: ConversationMessage = { role: 'bot', content: output.response };
+            const finalHistory = [...newHistory, botMessage];
+
+            setActiveConversation(prev => prev ? { ...prev, messages: finalHistory, isComplete: output.isComplete } : null);
+
+            if (output.isComplete) {
+                // Automatically trigger synthesis after a short delay
+                setTimeout(() => {
+                    handleSynthesizeFromConversation();
+                }, 2000);
+            }
+
+        } catch (error) {
+            console.error("Error continuing conversation:", error);
+            const errorMessage: ConversationMessage = { role: 'bot', content: "I'm sorry, I encountered an error. Could you try rephrasing that?" };
+             setActiveConversation(prev => prev ? { ...prev, messages: [...newHistory, errorMessage] } : null);
         } finally {
             setIsSendingMessage(false);
         }
@@ -345,10 +366,10 @@ export default function DashboardPage() {
                     <h3>Topic: {activeConversation.topic}</h3>
                     <button 
                         onClick={handleSynthesizeFromConversation}
-                        disabled={isSendingMessage}
+                        disabled={isSendingMessage || activeConversation.isComplete}
                         style={{backgroundColor: '#f0f0f0', color: '#000'}}
                     >
-                        Synthesize Algorithm
+                        {isSendingMessage && activeConversation.isComplete ? 'Synthesizing...' : 'Synthesize Algorithm'}
                     </button>
                   </div>
                   <p>Let's explore this idea together to find and solve a problem.</p>
@@ -367,7 +388,7 @@ export default function DashboardPage() {
                               </div>
                           </div>
                       ))}
-                      {isSendingMessage && !activeConversation.messages.some(m=>m.role==='user') &&(
+                      {isSendingMessage && (
                            <div style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
@@ -383,17 +404,18 @@ export default function DashboardPage() {
                               </div>
                           </div>
                       )}
+                      <div ref={messagesEndRef} />
                   </div>
                   <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
                       <input
                           type="text"
-                          placeholder="Type your response..."
+                          placeholder={activeConversation.isComplete ? "Conversation complete. Synthesizing..." : "Type your response..."}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           style={{ flex: 1, backgroundColor: '#222', color: '#f0f0f0', border: '2px solid #f0f0f0' }}
-                          disabled={isSendingMessage}
+                          disabled={isSendingMessage || activeConversation.isComplete}
                       />
-                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage}>Send</button>
+                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage || activeConversation.isComplete}>Send</button>
                   </form>
               </div>
             )}
@@ -472,5 +494,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    

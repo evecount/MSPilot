@@ -25,6 +25,8 @@ export type ContinueConversationInput = z.infer<typeof ContinueConversationInput
 
 const ContinueConversationOutputSchema = z.object({
   response: z.string().describe("The AI's next response in the conversation."),
+  isComplete: z.boolean().describe("A flag indicating if the AI believes the conversation has reached a satisfactory conclusion and is ready for synthesis."),
+  summary: z.string().optional().describe("A summary of the problem defined, to be provided when isComplete is true."),
 });
 export type ContinueConversationOutput = z.infer<typeof ContinueConversationOutputSchema>;
 
@@ -40,14 +42,16 @@ const prompt = ai.definePrompt({
 
 The initial topic is: {{{topic}}}
 
-You must ask insightful questions to help the user clarify their thinking. Analyze the conversation history and provide a relevant, probing question or a thoughtful response to guide the dialogue forward.
+Analyze the conversation history.
+- If the conversation is still broad, ask an insightful, probing question to guide the dialogue forward and help the user clarify their thinking. Set 'isComplete' to false.
+- If the conversation has successfully narrowed down to a clear problem and a potential solution path (usually after 3-5 exchanges), your task is to conclude the dialogue. Set 'isComplete' to true, provide a brief summary of the problem, and give a final response like "This is a great foundation. I think we have enough to define an algorithm now."
 
 Conversation History:
 {{#each history}}
 - {{role}}: {{content}}
 {{/each}}
 
-Based on this, what is the best next thing to say to move towards defining a clear problem and solution? Your response should be engaging and encourage the user to provide more detail.
+Based on this, what is the best next step?
 `,
 });
 
