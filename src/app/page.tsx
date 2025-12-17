@@ -7,69 +7,16 @@ import { Loader2 } from 'lucide-react'
 import { spontaneousConversation, type SpontaneousConversationOutput } from '@/ai/flows/spontaneous-conversation';
 import { AppSidebar } from '@/components/app-sidebar';
 import { saveAlgorithm } from '@/app/serendipity-engine/actions';
-import type { AlgorithmicSolution } from '@/lib/types';
+import type { AlgorithmicSolution, SynthesizedAlgorithm } from '@/lib/types';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
-import { serendipityEngine } from '@/ai/flows/serendipity-engine';
-import allSolutions from '@/lib/algorithmic-solutions.json';
 
 
-const features = [
-  {
-    title: 'Contextual Understanding',
-    href: '/contextual-understanding',
-    description: 'Decompose language to understand its emotional and intellectual nuances.'
-  },
-  {
-    title: 'Comparative Analysis',
-    href: '/comparative-analysis',
-    description: 'Measure the semantic "distance" between two concepts to reveal hidden relationships.'
-  },
-   {
-    title: 'Paradoxical Inquiry',
-    href: '/paradoxical-inquiry',
-    description: 'Deconstruct a concept to find the opposing ideas held within it.'
-  },
-  {
-    title: 'Adaptive Anticipation',
-    href: '/adaptive-anticipation',
-    description: 'Foresee user requirements based on interaction history.'
-  },
-  {
-    title: 'Creative Synthesis',
-    href: '/creative-synthesis',
-    description: 'Combine distinct concepts to generate novel ideas, artwork, or stories.'
-  },
-  {
-    title: 'Emergent Inquiry',
-    href: '/emergent-inquiry',
-    description: 'Provide a topic and let the AI ask questions to build a knowledge base together.'
-  },
-  {
-    title: 'Serendipity Engine',
-    href: '/serendipity-engine',
-    description: 'The institutionalized "Aha!" moment. A completed algorithm born from collaboration.'
-  },
-  {
-    title: 'Dimensional Analysis',
-    href: '/dimensional-analysis',
-    description: 'Map concepts to a high-dimensional space where distance and direction define meaning.'
-  }
-];
-
-const staticTopics = [
-  "What is the underlying connection between all of mathematics? (Langlands Program)",
-  "How does turbulence in air and water really work? (Navier-Stokes Equation)",
-  "Is there a mathematical 'Theory of Everything'? (Yang-Mills and Mass Gap)",
-  "What's the fastest way to solve any 'find the answer' problem? (P vs NP)",
-  "How do prime numbers hide their patterns? (Riemann Hypothesis)",
-  "Can every shape be simplified into a sphere? (Poincaré Conjecture)",
-  "What are the secret rules governing random systems? (Birch and Swinnerton-Dyer Conjecture)",
-  "Is there a universal pattern connecting number theory and geometry? (Hodge Conjecture)",
-  "The nature of consciousness.",
-  "The balance between tradition and progress.",
-  "The meaning of a 'good life'.",
-  "The relationship between art and society.",
-  "The ethics of artificial intelligence.",
+const caseStudyTopics = [
+    "Travel (Airbnb): How can we create a personalized booking experience that matches a user's vague desires with specific, relevant listings and activities?",
+    "Logistics (DHL): How can we design the most efficient delivery routes to minimize travel distance and time while ensuring timely delivery for all customers?",
+    "Retail: How can we predict which products a customer is likely to buy next based on their past purchase history and browsing behavior?",
+    "Real Estate: How can we identify undervalued neighborhoods that are poised for gentrification and growth by analyzing city data?",
+    "Finance: How can we determine the true value of a company by assessing its intangible assets like brand strength and market perception?"
 ];
 
 type ConversationMessage = {
@@ -78,9 +25,9 @@ type ConversationMessage = {
 };
 
 type ActiveConversation = {
+  id: string; 
   topic: string;
   messages: ConversationMessage[];
-  isComplete: boolean;
 };
 
 export default function DashboardPage() {
@@ -91,28 +38,48 @@ export default function DashboardPage() {
     const [spinningContent, setSpinningContent] = useState('Click to Start');
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
-
+    
+    const [synthesizedSolution, setSynthesizedSolution] = useState<AlgorithmicSolution | null>(null);
     const [humanLedTitle, setHumanLedTitle] = useState('');
     const [humanLedDescription, setHumanLedDescription] = useState('');
-    const [proposedSummation, setProposedSummation] = useState<ProposeSummationOutput | null>(null);
     const [isProposing, setIsProposing] = useState(false);
-    
+
+    const [conversationHistory, setConversationHistory] = useState<ActiveConversation[]>([]);
+    const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
+    // Load history from local storage on initial render
+    useEffect(() => {
+        try {
+            const storedHistory = localStorage.getItem('msPilotConversationHistory');
+            if (storedHistory) {
+                setConversationHistory(JSON.parse(storedHistory));
+            }
+        } catch (error) {
+            console.error("Failed to parse conversation history:", error);
+            localStorage.removeItem('msPilotConversationHistory');
+        }
+    }, []);
+
+    // Function to save history to local storage
+    const saveHistory = (history: ActiveConversation[]) => {
+        setConversationHistory(history);
+        localStorage.setItem('msPilotConversationHistory', JSON.stringify(history));
+    };
+    
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
 
     useEffect(() => {
         scrollToBottom()
-    }, [activeConversation?.messages]);
+    }, [activeConversation?.messages, isSendingMessage]);
 
-    // Combine static and dynamic topics for the spinner
     const spinnerTopics = [
-        ...staticTopics,
-        ...allSolutions.map(s => `Problem #${s.problemId}: ${s.title}`)
+        ...caseStudyTopics
     ];
-
+    
     const handleProposeSummation = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!humanLedTitle || !humanLedDescription) {
@@ -120,38 +87,23 @@ export default function DashboardPage() {
             return;
         }
         setIsProposing(true);
-        setProposedSummation(null);
+        setSynthesizedSolution(null);
+        setActiveConversation(null);
         try {
             const result = await proposeSummation({ title: humanLedTitle, description: humanLedDescription });
-            setProposedSummation(result);
-        } catch (error) {
-            console.error('Failed to propose summation:', error);
-            alert(`Error: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
-        } finally {
-            setIsProposing(false);
-        }
-    };
-    
-
-    const handleSaveAlgorithm = async () => {
-        if (!proposedSummation) {
-            alert('Please generate a summation before saving.');
-            return;
-        }
-
-        setIsSendingMessage(true);
-        try {
+            
+            const synthesizedAlgorithm: SynthesizedAlgorithm = {
+                problemId: result.problemId,
+                title: result.title,
+                description: result.description,
+                summation: result.summation,
+            };
             const newSolution: AlgorithmicSolution = {
                 id: new Date().toISOString(),
-                problemId: proposedSummation.problemId,
-                title: proposedSummation.title,
+                problemId: result.problemId,
+                title: result.title,
                 timestamp: new Date().toLocaleString(),
-                synthesizedAlgorithm: {
-                    problemId: proposedSummation.problemId,
-                    title: proposedSummation.title,
-                    description: proposedSummation.description,
-                    summation: proposedSummation.summation,
-                },
+                synthesizedAlgorithm,
                 sourceHistory: { 
                     manualCreation: true,
                     title: humanLedTitle,
@@ -159,54 +111,58 @@ export default function DashboardPage() {
                 },
             };
 
-            const result = await saveAlgorithm(newSolution);
-            if (result.success) {
-                alert('Algorithm saved successfully!');
+            const saveResult = await saveAlgorithm(newSolution);
+            if (saveResult.success && saveResult.solution) {
+                setSynthesizedSolution(saveResult.solution);
                 setHumanLedTitle('');
                 setHumanLedDescription('');
-                setProposedSummation(null);
             } else {
-                 throw new Error(result.message || 'Failed to save algorithm.');
+                 throw new Error(saveResult.message || 'Failed to save algorithm.');
             }
 
         } catch (error) {
-            console.error('Failed to save algorithm:', error);
+            console.error('Failed to propose summation:', error);
             alert(`Error: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
         } finally {
-            setIsSendingMessage(false);
+            setIsProposing(false);
         }
     };
 
 
-    const stopSpinningAndStartConversation = useCallback(async () => {
+    const stopSpinningAndStartConversation = useCallback(async (finalTopic: string) => {
         setIsSpinning(false);
         if (spinInterval.current) {
             clearInterval(spinInterval.current);
             spinInterval.current = null;
         }
 
-        const finalTopic = spinningContent;
         setIsStartingConversation(true);
-        setActiveConversation(null); // Clear previous conversation
+        setActiveConversation(null); 
+        setSynthesizedSolution(null);
 
         try {
             const output: SpontaneousConversationOutput = await spontaneousConversation({ topic: finalTopic });
-            setActiveConversation({
+            const newConversation: ActiveConversation = {
+                id: new Date().toISOString(),
                 topic: finalTopic,
                 messages: [{ role: 'bot', content: output.openingLine }],
-                isComplete: false,
-            });
+            };
+            setActiveConversation(newConversation);
+            const currentHistory = JSON.parse(localStorage.getItem('msPilotConversationHistory') || '[]');
+            saveHistory([newConversation, ...currentHistory]);
+
         } catch (error) {
             console.error(error);
             alert("An error occurred. Failed to start a new conversation. Please try again.");
         } finally {
             setIsStartingConversation(false);
         }
-    }, [spinningContent]);
+    }, []);
 
     const startSpinning = () => {
         setIsSpinning(true);
-        setActiveConversation(null); // Clear active conversation when starting a new spin
+        setActiveConversation(null);
+        setSynthesizedSolution(null);
         
         spinInterval.current = setInterval(() => {
             const randomTopic = spinnerTopics[Math.floor(Math.random() * spinnerTopics.length)];
@@ -215,10 +171,10 @@ export default function DashboardPage() {
     };
 
     const handleSpinClick = () => {
-        if (isStartingConversation || isSendingMessage) return;
+        if (isStartingConversation || isSendingMessage || isProposing) return;
 
         if (isSpinning) {
-            stopSpinningAndStartConversation();
+            stopSpinningAndStartConversation(spinningContent);
         } else {
             startSpinning();
         }
@@ -234,52 +190,70 @@ export default function DashboardPage() {
 
     const handleSendMessage = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!message.trim() || !activeConversation || isSendingMessage || activeConversation.isComplete) return;
+        if (!message.trim() || !activeConversation || isSendingMessage) return;
 
         const userMessage: ConversationMessage = { role: 'user', content: message };
-        const updatedConversation = {
+        const updatedConversation: ActiveConversation = {
             ...activeConversation,
             messages: [...activeConversation.messages, userMessage],
-            isComplete: true, // Mark as complete after one user message
         };
-
+        
         setActiveConversation(updatedConversation);
+        
+        const updatedHistory = conversationHistory.map(conv => conv.id === updatedConversation.id ? updatedConversation : conv);
+        saveHistory(updatedHistory);
+        
         setMessage('');
         setIsSendingMessage(true);
+        setSynthesizedSolution(null);
 
         try {
-            const history = {
-                topic: updatedConversation.topic,
-                messages: updatedConversation.messages,
+            const result = await proposeSummation({
+              title: updatedConversation.topic,
+              description: userMessage.content,
+            });
+
+             const synthesizedAlgorithm: SynthesizedAlgorithm = {
+                problemId: result.problemId,
+                title: result.title,
+                description: result.description,
+                summation: result.summation,
             };
-
-            const synthesizedAlgorithm = await serendipityEngine({ history: JSON.stringify(history) });
-
-             const newSolution: AlgorithmicSolution = {
+            
+            const newSolution: AlgorithmicSolution = {
                 id: new Date().toISOString(),
                 problemId: synthesizedAlgorithm.problemId,
                 title: synthesizedAlgorithm.title,
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm,
-                sourceHistory: history,
+                sourceHistory: {
+                    topic: updatedConversation.topic,
+                    messages: updatedConversation.messages,
+                },
             };
 
-            const result = await saveAlgorithm(newSolution);
-            if (result.success) {
-                alert(`Algorithm "${synthesizedAlgorithm.title}" synthesized and saved!`);
-                setActiveConversation(null); // Clear conversation on success
+            const saveResult = await saveAlgorithm(newSolution);
+            if (saveResult.success && saveResult.solution) {
+                setSynthesizedSolution(saveResult.solution);
+                setActiveConversation(null); 
             } else {
-                 throw new Error(result.message || 'Failed to save algorithm.');
+                 throw new Error(saveResult.message || 'Failed to save algorithm.');
             }
 
         } catch (error) {
             console.error('Failed to synthesize from conversation:', error);
-            alert(`Synthesis Failed: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
-            // Reset conversation state to allow retry
-            setActiveConversation(prev => prev ? {...prev, isComplete: false} : null);
+            const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+            alert(`Synthesis Failed: ${errorMessage}\n\nYour conversation progress has been saved. You can try again from the history view.`);
+            setActiveConversation(prev => prev ? {...prev } : null);
         } finally {
             setIsSendingMessage(false);
         }
+    };
+
+    const loadConversationFromHistory = (conversation: ActiveConversation) => {
+        setActiveConversation(conversation);
+        setSynthesizedSolution(null);
+        setIsHistoryOpen(false);
     };
     
     const getSpinnerButtonContent = () => {
@@ -301,17 +275,15 @@ export default function DashboardPage() {
         <div className="brutalist-grid brutalist-grid-2-col">
           <div>
             <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-              <h3>Co-Creation with AI</h3>
+              <h3>Co-Creation: Synthesize from Ambiguity</h3>
               <p>
-                This is not a simple chatbot. Every conversation is a collaboration where you teach the AI how to think about a new problem. Your dialogue builds a new algorithm.
+                This is an inductive process. Start with a vague problem. Provide a single, intuitive response. The AI will synthesize an entirely new algorithm from these two disparate, unknown points. This is about creative discovery.
               </p>
-              <p>
-                Spin the wheel to provide the seed concept. Let's build your own algorithm.
-              </p>
+                <p>These five case studies are well-known problems. The goal is to see how the solution to one (e.g., logistics) can be algorithmically mapped to another (e.g., travel).</p>
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
                       onClick={handleSpinClick}
-                      disabled={isStartingConversation || isSendingMessage}
+                      disabled={isStartingConversation || isSendingMessage || isProposing}
                       style={{
                           height: '150px',
                           width: '150px',
@@ -331,10 +303,30 @@ export default function DashboardPage() {
                   >
                      {getSpinnerButtonContent()}
                   </button>
+                  <div>
+                    <button onClick={() => setIsHistoryOpen(true)} disabled={conversationHistory.length === 0}>
+                        View History ({conversationHistory.length})
+                    </button>
+                   </div>
               </div>
             </div>
 
-            {activeConversation && (
+            {isHistoryOpen && (
+                <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem', background: '#fff' }}>
+                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                        <h3>Conversation History</h3>
+                        <button onClick={() => setIsHistoryOpen(false)}>Close</button>
+                    </div>
+                     {conversationHistory.map(conv => (
+                        <div key={conv.id} style={{border: '1px solid #ccc', padding: '0.5rem', margin: '0.5rem 0', cursor: 'pointer'}} onClick={() => loadConversationFromHistory(conv)}>
+                            <p style={{fontWeight: 'bold', margin: 0}}>{conv.topic}</p>
+                            <p style={{fontSize: '0.8em', margin: 0}}>Last updated: {new Date(conv.id).toLocaleString()}</p>
+                        </div>
+                     ))}
+                </div>
+            )}
+
+            {activeConversation && !synthesizedSolution && (
               <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
@@ -376,21 +368,23 @@ export default function DashboardPage() {
                   <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
                       <input
                           type="text"
-                          placeholder={activeConversation.isComplete ? "Synthesizing your response..." : "Type your response..."}
+                          placeholder={isSendingMessage ? "Synthesizing your response..." : "Type your response..."}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           style={{ flex: 1, backgroundColor: '#222', color: '#f0f0f0', border: '2px solid #f0f0f0' }}
-                          disabled={isSendingMessage || activeConversation.isComplete}
+                          disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}
                       />
-                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage || activeConversation.isComplete}>Send</button>
+                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}>
+                        {isSendingMessage ? <Loader2 className="animate-spin" /> : 'Send & Synthesize'}
+                      </button>
                   </form>
               </div>
             )}
           </div>
 
           <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-              <h3>Led Creation</h3>
-              <p>Architect an algorithm from scratch. Describe the problem, and let the AI propose the mathematical steps to solve it.</p>
+              <h3>Led Creation: Propose from Definition</h3>
+              <p>This is a deductive process. Clearly define your problem. The AI will analyze it and propose a step-by-step mathematical summation to solve it. This is about structured deconstruction.</p>
               
               <form onSubmit={handleProposeSummation}>
                 <div style={{marginBottom: '1rem'}}>
@@ -398,7 +392,7 @@ export default function DashboardPage() {
                     <input 
                         type="text" 
                         name="algorithmTitle" 
-                        placeholder="e.g., Predicting Digital Roulette Patterns" 
+                        placeholder="e.g., Predicting Blackjack Outcomes" 
                         style={{width: '100%'}}
                         value={humanLedTitle}
                         onChange={(e) => setHumanLedTitle(e.target.value)}
@@ -408,45 +402,42 @@ export default function DashboardPage() {
                     <label>What problem are you trying to solve?</label>
                     <textarea 
                         name="algorithmDescription" 
-                        placeholder="e.g., 'Analyze historical spin data to predict the next likely outcome based on pattern cycles.'" 
+                        placeholder="e.g., 'Analyze card counting strategies to determine the optimal moment to increase a bet based on deck composition.'" 
                         style={{width: '100%'}} 
                         value={humanLedDescription}
                         onChange={(e) => setHumanLedDescription(e.target.value)}
                     />
                 </div>
                 <button type="submit" disabled={isProposing || isSendingMessage} style={{width: '100%'}}>
-                    {isProposing ? 'Proposing Steps...' : 'Propose Summation'}
+                    {isProposing ? <><Loader2 className="animate-spin" /> Proposing...</> : 'Propose Summation'}
                 </button>
               </form>
-
-              {proposedSummation && (
-                  <div style={{marginTop: '1rem'}}>
-                      <h4>Proposed Mathematical Summation</h4>
-                        {proposedSummation.summation.map((step, index) => (
-                            <div key={index} style={{ border: '2px solid #ddd', padding: '1rem', marginBottom: '1rem' }}>
-                                <p><strong>Step {index + 1}: {step.title}</strong></p>
-                                <p>{step.description}</p>
-                                <code>{step.formula}</code>
-                            </div>
-                        ))}
-                      <button onClick={handleSaveAlgorithm} disabled={isSendingMessage} style={{width: '100%'}}>
-                          {isSendingMessage ? 'Saving...' : 'Save Proposed Algorithm'}
-                      </button>
-                  </div>
-              )}
           </div>
         </div>
           
+        {synthesizedSolution && (
+            <div style={{ border: '2px solid #000', padding: '1rem', margin: '2rem 0', backgroundColor: '#d4edda' }}>
+                <h2>Algorithm Created Successfully!</h2>
+                <h3>Problem #{synthesizedSolution.problemId}: {synthesizedSolution.title}</h3>
+                <p>{synthesizedSolution.synthesizedAlgorithm.description}</p>
+                <hr />
+                <h3>Mathematical Summation</h3>
+                {synthesizedSolution.synthesizedAlgorithm.summation.map((step, index) => {
+                    return (
+                        <div key={index} style={{margin: '1rem 0', border: '2px solid #ccc', padding: '1rem'}}>
+                            <h4>{step.title}</h4>
+                            <p>{step.description}</p>
+                            <code>{step.formula}</code>
+                        </div>
+                    )
+                })}
+            </div>
+        )}
+        
         <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem' }}>
           <h3>How to Use MS Pilot</h3>
           <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
           <div className="brutalist-grid brutalist-grid-3-col">
-            {features.map((feature) => (
-              <div key={feature.title} style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-                <h4><Link href={feature.href}>{feature.title}</Link></h4>
-                <p>{feature.description}</p>
-              </div>
-            ))}
           </div>
         </div>
         
@@ -461,3 +452,7 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
+
+    
