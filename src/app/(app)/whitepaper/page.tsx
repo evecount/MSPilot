@@ -34,8 +34,8 @@ function Markdown({ content }: { content: string }) {
   const lines = content.split('\n');
   
   const processLine = (line: string) => {
-    // This regex handles **bold**, *italic*, _italic_, and `code`
-    const parts = line.split(/(\*\*.*?\*\*|\*.*?\*|_.*?_|`.*?`)/g);
+    // This regex handles **bold**, *italic*, _italic_, `code`, and ($...$)
+    const parts = line.split(/(\*\*.*?\*\*|\*.*?\*|_.*?_|`.*?`|\(\$.*?\$\))/g);
     return parts.map((part, index) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return <strong key={index}>{part.slice(2, -2)}</strong>;
@@ -45,6 +45,9 @@ function Markdown({ content }: { content: string }) {
       }
       if (part.startsWith('`') && part.endsWith('`')) {
         return <code key={index} style={{ backgroundColor: '#e0e0e0', padding: '0.2em 0.4em', borderRadius: '3px' }}>{part.slice(1, -1)}</code>;
+      }
+      if (part.startsWith('($') && part.endsWith('$)')) {
+          return <code key={index} style={{ backgroundColor: '#e0e0e0', padding: '0.2em 0.4em', borderRadius: '3px' }}>{part.slice(2, -2)}</code>;
       }
       return part;
     });
