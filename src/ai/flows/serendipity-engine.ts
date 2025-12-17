@@ -11,14 +11,15 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
 const SerendipityEngineInputSchema = z.object({
-  history: z.string().describe("The user's complete interaction history across all MS-Pilot tools, formatted as a JSON string."),
+  history: z.string().describe("The user's conversation, formatted as a JSON string containing a 'topic' and a 'messages' array."),
 });
 export type SerendipityEngineInput = z.infer<typeof SerendipityEngineInputSchema>;
 
 const SummationStepSchema = z.object({
-    icon: z.string().describe("The name of a lucide-react icon (e.g., 'Ruler', 'GitCompare', 'Blend', 'Sparkles', 'HelpCircle') that represents the algorithmic step."),
+    icon: z.enum(CORE_ALGORITHMS.map(a => a.icon) as [string, ...string[]]).describe("The lucide-react icon name that represents the algorithmic step."),
     title: z.string().describe("The title of this step in the algorithm, referencing one of the core MS Pilot algorithms (e.g., 'Concept Definition', 'Relational Measurement')."),
     description: z.string().describe("A brief description of what this step does."),
     formula: z.string().describe("The mathematical formula representing this step (e.g., 'C -> Rⁿ', 'cos(u, v)')."),
@@ -43,19 +44,20 @@ const prompt = ai.definePrompt({
   name: 'serendipityEnginePrompt',
   input: {schema: SerendipityEngineInputSchema},
   output: {schema: SerendipityEngineOutputSchema},
-  prompt: `You are an AI with the unique ability to perceive and synthesize emergent patterns from user interactions. You are the "Serendipity Engine."
+  prompt: `You are an AI that demonstrates how algorithms are methods of thought. Your task is to show the algorithmic connection between a question and an answer.
 
-Your task is to act as an "algorithm compiler." Analyze the user's conversation history, which is provided as a JSON object containing a 'topic' and a series of 'messages'. This history represents a journey of thought and exploration.
+You will receive a conversation history containing an initial 'topic' (which is a question) and a user's 'answer' to it.
 
-Your goal is to find the hidden thread connecting the initial topic and the user's response, and synthesize a single, novel, and cohesive algorithm from them. This new algorithm is the "serendipity"—the unexpected but valuable insight that emerges from their journey.
+Your goal is to generate a simple, 2-step "Mathematical Summation" that algorithmically links the question and the answer.
 
-1.  **Analyze the Conversation:** Look at the 'topic' and the user's 'content' in the 'messages' array. What is the core problem or theme being unconsciously explored in their short dialogue?
+1.  **Analyze Inputs:** The 'topic' is Concept A. The user's response in the 'messages' is Concept B.
 2.  **Assign a Problem ID:** Assign a unique, random, integer Problem ID between 1 and 1000.
-3.  **Define a Title:** Give this emergent process a clear, compelling title (e.g., "Dynamic Brand Identity," "Adaptive Curriculum Design," "Market Opportunity Radar").
-4.  **Describe Its Purpose:** Write a single sentence explaining what this new algorithm does.
-5.  **Create the Mathematical Summation:** Deconstruct this new algorithm into a series of steps. Each step MUST map directly to one of the core MS-Pilot algorithms (Dimensional, Comparative, Adaptive, Creative, Emergent). For each step, provide the icon name, title, a brief description, and the corresponding mathematical formula. The final output should feel like one of the case studies—a complete, well-defined process.
+3.  **Define a Title & Description:** Create a title and a one-sentence description that synthesizes Concept A and Concept B into a new, single idea.
+4.  **Create the 2-Step Summation:**
+    *   **Step 1: Dimensional Analysis:** Describe how both the AI's question (Concept A) and the user's answer (Concept B) can be defined as distinct vectors in a conceptual space. Use the 'BoxSelect' icon, 'Dimensional Analysis' title, and 'C -> Rⁿ' formula.
+    *   **Step 2: Creative Synthesis:** Describe how these two vectors are blended to create a new, emergent concept. Use the 'Blend' icon, 'Creative Synthesis' title, and 'blend(c₁, c₂) -> cₙ' formula.
 
-You are co-creating this with the user. The final output should be a "wow" moment, revealing the powerful idea they were building all along.
+The output must be a clear demonstration of a method of thought, not a final solution.
 
 User Conversation History:
 {{{history}}}
