@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link'
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Loader2 } from 'lucide-react'
 import { spontaneousConversation } from '@/ai/flows/spontaneous-conversation';
 import { AppSidebar } from '@/components/app-sidebar';
@@ -84,6 +84,7 @@ export default function DashboardPage() {
     const [spinningTopic, setSpinningTopic] = useState<string | null>(null);
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
+    const spinTimeout = useRef<NodeJS.Timeout | null>(null);
     
     const startConversation = useCallback(async (topic: string) => {
         setIsLoading(true);
@@ -100,21 +101,31 @@ export default function DashboardPage() {
         } finally {
             setIsLoading(false);
             setSpinningTopic(null);
+            setIsSpinning(false);
+             if (spinInterval.current) {
+                clearInterval(spinInterval.current);
+            }
         }
     }, []);
 
     const handleSpinStart = () => {
+        if (isLoading) return;
         setIsSpinning(true);
         setActiveConversation(null);
         spinInterval.current = setInterval(() => {
             const randomTopic = topics[Math.floor(Math.random() * topics.length)];
             setSpinningTopic(randomTopic);
         }, 100);
+         // Prevent click from firing on short press
+        if(spinTimeout.current) clearTimeout(spinTimeout.current);
+        spinTimeout.current = setTimeout(() => {
+            // If it's still spinning after a short delay, it's a hold, not a click
+        }, 200);
     };
 
     const handleSpinEnd = useCallback(() => {
-        if (!isSpinning) return;
-        setIsSpinning(false);
+        if (!isSpinning || isLoading) return;
+        if (spinTimeout.current) clearTimeout(spinTimeout.current);
         if (spinInterval.current) {
             clearInterval(spinInterval.current);
         }
@@ -122,13 +133,23 @@ export default function DashboardPage() {
         const finalTopic = spinningTopic || topics[Math.floor(Math.random() * topics.length)];
         setSpinningTopic(finalTopic);
         startConversation(finalTopic);
-    }, [spinningTopic, startConversation, isSpinning]);
+    }, [spinningTopic, startConversation, isSpinning, isLoading]);
 
     const handleQuickSpin = () => {
+        if (isLoading || isSpinning) return;
         const randomTopic = topics[Math.floor(Math.random() * topics.length)];
         setSpinningTopic(randomTopic);
         startConversation(randomTopic);
     }
+
+    // Cleanup on unmount
+    useEffect(() => {
+      return () => {
+        if (spinInterval.current) clearInterval(spinInterval.current);
+        if (spinTimeout.current) clearTimeout(spinTimeout.current);
+      }
+    }, []);
+
 
     const handleSendMessage = (e: React.FormEvent) => {
         e.preventDefault();
@@ -163,7 +184,7 @@ export default function DashboardPage() {
             <div style={{ border: '2px solid #000', padding: '1rem' }}>
               <h3>Begin Here</h3>
               <p>
-                This is not a simple chatbot. Every conversation is a collaboration where you teach the AI how to think about a new problem. Your dialogue builds a new algorithm.
+               This is not a simple chatbot. Every conversation is a collaboration where you teach the AI how to think about a new problem. Your dialogue builds a new algorithm.
               </p>
               <p>
                 Spin the wheel to provide the seed concept. Let's build your own algorithm.
@@ -175,6 +196,7 @@ export default function DashboardPage() {
                       onMouseLeave={handleSpinEnd}
                       onTouchStart={handleSpinStart}
                       onTouchEnd={handleSpinEnd}
+                      onClick={handleQuickSpin}
                       disabled={isLoading}
                       style={{
                           height: '150px',
@@ -183,7 +205,11 @@ export default function DashboardPage() {
                           border: '2px outset #f0f0f0',
                           backgroundColor: '#000',
                           color: '#f0f0f0',
-                          cursor: 'pointer'
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          textAlign: 'center'
                       }}
                   >
                       {isLoading ? (
@@ -191,11 +217,8 @@ export default function DashboardPage() {
                       ) : isSpinning || spinningTopic ? (
                           <span>{spinningTopic}</span>
                       ) : (
-                          <span>Hold to Spin</span>
+                          <span>Hold to Spin / Click for New Topic</span>
                       )}
-                  </button>
-                  <button onClick={handleQuickSpin} disabled={isLoading}>
-                      Try Another
                   </button>
               </div>
             </div>
@@ -206,13 +229,16 @@ export default function DashboardPage() {
                   <p>Let's explore this idea together to find and solve a problem.</p>
                   <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #f0f0f0', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#111' }}>
                       {activeConversation.messages.map((message, index) => (
-                          <div key={index} style={{ textAlign: message.role === 'user' ? 'right' : 'left', marginBottom: '0.5rem' }}>
+                          <div key={index} style={{ marginBottom: '1rem' }}>
                               <div style={{
                                   display: 'inline-block',
-                                  padding: '0.5rem',
+                                  padding: '0.5rem 1rem',
                                   border: '2px solid #444',
                                   borderRadius: '5px',
-                                  backgroundColor: message.role === 'user' ? '#222' : '#333'
+                                  backgroundColor: message.role === 'user' ? '#222' : '#333',
+                                  float: message.role === 'user' ? 'right' : 'left',
+                                  maxWidth: '80%',
+                                  clear: 'both'
                               }}>
                                   <p style={{ margin: 0 }}><strong>{message.role}:</strong> {message.content}</p>
                               </div>
