@@ -244,9 +244,10 @@ export default function DashboardPage() {
 
         } catch (error) {
             console.error('Failed to synthesize from conversation:', error);
-            alert(`Synthesis Failed: ${error instanceof Error ? error.message : "An unknown error occurred."}\n\nYour conversation has been saved to history. You can try synthesizing again later.`);
-            // Don't clear the conversation on failure, so user can see what happened
-             setActiveConversation(prev => prev ? {...prev } : null);
+            const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
+            alert(`Synthesis Failed: ${errorMessage}\n\nYour conversation progress has been saved. You can try again from the history view.`);
+            // Don't clear the conversation on failure, so user can see what happened and try again from history.
+            setActiveConversation(prev => prev ? {...prev } : null);
         } finally {
             setIsSendingMessage(false);
         }
@@ -328,7 +329,7 @@ export default function DashboardPage() {
                 </div>
             )}
 
-            {activeConversation && (
+            {activeConversation && !synthesizedSolution && (
               <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
@@ -454,5 +455,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
