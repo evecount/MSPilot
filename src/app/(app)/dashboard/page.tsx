@@ -160,7 +160,8 @@ export default function DashboardPage() {
                   width: '150px',
                   borderRadius: '50%',
                   border: '2px outset #000',
-                  backgroundColor: '#ddd',
+                  backgroundColor: '#000',
+                  color: '#f0f0f0',
                   cursor: 'pointer'
               }}
           >
