@@ -85,43 +85,50 @@ export default function DashboardPage() {
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
     const spinTimeout = useRef<NodeJS.Timeout | null>(null);
-    const randomQuestionsRef = useRef<string[]>([]);
     
     const startConversation = useCallback(async () => {
         setIsLoading(true);
+        setIsSpinning(true);
         setActiveConversation(null); // Clear previous conversation
         
-        const topic = topics[Math.floor(Math.random() * topics.length)];
-        let output: SpontaneousConversationOutput;
+        // Start the visual spinning immediately with the pre-loaded topics
+        spinInterval.current = setInterval(() => {
+            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+            setSpinningContent(randomTopic);
+        }, 150);
 
         try {
-            output = await spontaneousConversation({ topic });
-            randomQuestionsRef.current = output.randomQuestions;
+            // In parallel, pick the final topic and call the AI
+            const finalTopic = topics[Math.floor(Math.random() * topics.length)];
+            const aiPromise = spontaneousConversation({ topic: finalTopic });
 
-            // Start the visual spinning with questions
-            setIsSpinning(true);
-            spinInterval.current = setInterval(() => {
-                const randomQuestion = randomQuestionsRef.current[Math.floor(Math.random() * randomQuestionsRef.current.length)];
-                setSpinningContent(randomQuestion);
-            }, 150);
-            
-            // Set a timeout to stop spinning and show the result
-            spinTimeout.current = setTimeout(() => {
-                if (spinInterval.current) clearInterval(spinInterval.current);
-                setIsSpinning(false);
-                setIsLoading(false);
-                setSpinningContent(topic); // Show the final topic briefly
-                 setActiveConversation({
-                    topic: topic,
-                    messages: [{ role: 'bot', content: output.openingLine }],
-                });
-            }, 2000); // Spin for 2 seconds
+            // Set a timeout for the spin animation duration
+            const timeoutPromise = new Promise(resolve => {
+                spinTimeout.current = setTimeout(resolve, 2000);
+            });
+
+            // Wait for both the animation to finish and the AI to respond
+            const [aiResult] = await Promise.all([aiPromise, timeoutPromise]);
+            const output = aiResult as SpontaneousConversationOutput;
+
+            // Stop the spinning
+            if (spinInterval.current) clearInterval(spinInterval.current);
+            setIsSpinning(false);
+            setSpinningContent(finalTopic); // Show the final topic briefly
+
+            // Set the conversation
+            setActiveConversation({
+                topic: finalTopic,
+                messages: [{ role: 'bot', content: output.openingLine }],
+            });
 
         } catch (error) {
             console.error(error);
             alert("An error occurred. Failed to start a new conversation. Please try again.");
-            setIsLoading(false);
+            if (spinInterval.current) clearInterval(spinInterval.current);
             setIsSpinning(false);
+        } finally {
+            setIsLoading(false);
         }
     }, []);
 
@@ -196,10 +203,8 @@ export default function DashboardPage() {
                           padding: '1em'
                       }}
                   >
-                      {isLoading && !isSpinning ? (
-                          <Loader2 className="animate-spin" />
-                      ) : isSpinning || spinningContent ? (
-                          <span>{spinningContent}</span>
+                      {isSpinning || isLoading ? (
+                          spinningContent
                       ) : (
                           <span>Click to Start</span>
                       )}
