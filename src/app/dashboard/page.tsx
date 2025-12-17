@@ -57,19 +57,23 @@ const features = [
 ];
 
 const staticTopics = [
+  "How to design a better coffee cup.",
+  "The algorithm of a perfect morning routine.",
+  "The secret to a viral video.",
+  "How to learn a new skill in a week.",
+  "The connection between music and memory.",
+  "How to make a city more walkable.",
+  "The nature of consciousness.",
+  "The balance between tradition and progress.",
+  "The meaning of a 'good life'.",
+  "The relationship between art and society.",
+  "The ethics of artificial intelligence.",
   "What is the underlying connection between all of mathematics? (Langlands Program)",
   "How does turbulence in air and water really work? (Navier-Stokes Equation)",
   "Is there a mathematical 'Theory of Everything'? (Yang-Mills and Mass Gap)",
   "What's the fastest way to solve any 'find the answer' problem? (P vs NP)",
   "How do prime numbers hide their patterns? (Riemann Hypothesis)",
   "Can every shape be simplified into a sphere? (Poincaré Conjecture)",
-  "What are the secret rules governing random systems? (Birch and Swinnerton-Dyer Conjecture)",
-  "Is there a universal pattern connecting number theory and geometry? (Hodge Conjecture)",
-  "The nature of consciousness.",
-  "The balance between tradition and progress.",
-  "The meaning of a 'good life'.",
-  "The relationship between art and society.",
-  "The ethics of artificial intelligence.",
 ];
 
 type ConversationMessage = {
