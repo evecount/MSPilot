@@ -26,7 +26,7 @@ type ConversationMessage = {
 };
 
 type ActiveConversation = {
-  id: string; // Add an ID to track conversations
+  id: string; 
   topic: string;
   messages: ConversationMessage[];
 };
@@ -150,7 +150,8 @@ export default function DashboardPage() {
             };
             setActiveConversation(newConversation);
             // Save the start of the new conversation to history
-            saveHistory([newConversation, ...conversationHistory]);
+            const currentHistory = JSON.parse(localStorage.getItem('msPilotConversationHistory') || '[]');
+            saveHistory([newConversation, ...currentHistory]);
 
         } catch (error) {
             console.error(error);
@@ -158,7 +159,7 @@ export default function DashboardPage() {
         } finally {
             setIsStartingConversation(false);
         }
-    }, [conversationHistory]);
+    }, []);
 
     const startSpinning = () => {
         setIsSpinning(true);
@@ -244,7 +245,8 @@ export default function DashboardPage() {
         } catch (error) {
             console.error('Failed to synthesize from conversation:', error);
             alert(`Synthesis Failed: ${error instanceof Error ? error.message : "An unknown error occurred."}\n\nYour conversation has been saved to history. You can try synthesizing again later.`);
-            setActiveConversation(prev => prev ? {...prev } : null);
+            // Don't clear the conversation on failure, so user can see what happened
+             setActiveConversation(prev => prev ? {...prev } : null);
         } finally {
             setIsSendingMessage(false);
         }
@@ -372,9 +374,9 @@ export default function DashboardPage() {
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           style={{ flex: 1, backgroundColor: '#222', color: '#f0f0f0', border: '2px solid #f0f0f0' }}
-                          disabled={isSendingMessage}
+                          disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}
                       />
-                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage}>
+                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}} disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}>
                         {isSendingMessage ? <Loader2 className="animate-spin" /> : 'Send & Synthesize'}
                       </button>
                   </form>
