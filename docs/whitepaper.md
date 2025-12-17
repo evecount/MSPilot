@@ -27,7 +27,7 @@ All decisions are a symptom of an observation—whether it's observing differenc
 
 #### 2.1 The Algorithm of Space: Dimensional Analysis
 
-The journey begins by transforming human concepts into a format the machine can reason with: the vector. A vector is simply a list of numbers representing magnitude and direction. We use **Dimensional Analysis** to map any concept—whether a product, a risk profile, or an idea—onto a high-dimensional space (Rⁿ). Each dimension represents a quantifiable feature or characteristic.
+The journey begins by transforming human concepts into a format the machine can reason with: the vector. A vector is simply a list of numbers representing magnitude and direction. We use **Dimensional Analysis** to map any concept—whether a product, a risk profile, or an idea—onto a high-dimensional space (`R^n`). Each dimension represents a quantifiable feature or characteristic.
 
 **The Intuitive Example: Tomato vs. Book**
 
@@ -47,7 +47,7 @@ Once concepts are established as vectors in space (via Dimensional Analysis), th
 ##### 2.2.1 Operationalizing the Dot Product
 The mathematical function of this algorithm is the Dot Product, or more commonly in AI, Cosine Similarity. It measures the angle (`theta`) between two vectors (`u` and `v`). The smaller the angle, the stronger the conceptual alignment.
 
-`cos(theta) = (u ⋅ v) / (||u|| ⋅ ||v||)`
+`cos(theta) = (u * v) / (||u|| * ||v||)`
 
 Result: A score between -1 (perfect opposition) and +1 (perfect alignment).
 
@@ -64,7 +64,7 @@ We can showcase the power of Comparative Analysis in high-stakes decision-making
 
 #### 2.3 The Algorithm of Assistance: Adaptive Anticipation
 
-The most effective help is not just responsive, but predictive. This algorithm functions by analyzing the trajectory of vectors over time to anticipate future states. If a user's interactions, when vectorized, form a sequence (V₁, V₂, V₃), this algorithm seeks to predict V₄.
+The most effective help is not just responsive, but predictive. This algorithm functions by analyzing the trajectory of vectors over time to anticipate future states. If a user's interactions, when vectorized, form a sequence (`V1`, `V2`, `V3`), this algorithm seeks to predict `V4`.
 
 This is a regression problem in a high-dimensional space. By observing the "velocity" and "acceleration" of a user's semantic movement, the system can project their future intent. In MS Pilot, this is used to suggest next steps, like recommending restaurant reservations after a user books a flight and hotel, anticipating the next logical need in their travel journey.
 
@@ -101,10 +101,10 @@ This algorithm institutionalizes the "Aha!" moment by targeting high-value geome
 | Poetic "What"                                               | Conceptual Explanation                 | Mathematical Formalization                                       |
 | ----------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------- |
 | **Dimensional:** What is what based on many whats.          | Concept Definition                     | `C -> R^n`                                                       |
-| **Comparative:** What has instead of what.                  | Relational Measurement                 | `cos(theta) = (u ⋅ v) / (||u|| ⋅ ||v||)`                          |
+| **Comparative:** What has instead of what.                  | Relational Measurement                 | `cos(theta) = (u * v) / (||u|| * ||v||)`                          |
 | **Creative:** What is from whats.                           | Novelty Generation                     | `blend(c1, c2) -> c_n`                                           |
-| **Adaptive:** What because of what.                         | Intent Projection                      | `f(V_1, V_2...V_n) -> V_n+1`                                     |
-| **Emergent:** The exponent of creative with context and adaptive. | Structured Inquiry                     | `Sum(C, R^n, cos(theta), f(V_n)) -> q`                           |
+| **Adaptive:** What because of what.                         | Intent Projection                      | `f(V1, V2...Vn) -> Vn+1`                                     |
+| **Emergent:** The exponent of creative with context and adaptive. | Structured Inquiry                     | `sum(C, R^n, cos(theta), f(Vn)) -> q`                           |
 | **Serendipity:** What exists alongside what is that is akin to. | Constrained Randomness                 | `argmax(d(c_ref, c_prop)) such that cos(theta) > epsilon`         |
 
 These principles form a buildable architecture. We have shown how to represent concepts and how to operate on them. Now, we will revisit the very nature of that representation.
@@ -118,7 +118,7 @@ The entire system is unified by the foundational concept of the vector:
 1. **Dimensional Analysis (The Context):** By translating concepts into multi-dimensional vectors (`x -> R^n`), we establish the geometric map. This algorithm is the engine's core power source, defining **"what is what based on many whats."**
 2. **The Algorithms of Travel and Action:** The subsequent five algorithms (Opposition, Novelty, Assistance, Knowledge, Serendipity) are the **modes of reasoning** that navigate this map. They show that:
 * **Comparison** is the angle (`theta`) between vectors.
-* **Anticipation** is the trajectory (`V_n+1`) of a sequence of vectors.
+* **Anticipation** is the trajectory (`Vn+1`) of a sequence of vectors.
 * **Creation** is the blending of vectors (`c_new`).
 
 This framework reveals that **matrices are simply vectors with defined geometric relations**, and the design of an algorithm is the selection of the correct, geometrically sound mathematical structure to apply to those vectors.
