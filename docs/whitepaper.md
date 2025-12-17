@@ -46,7 +46,7 @@ Once concepts are established as vectors in space (via Dimensional Analysis), th
 
 ##### 2.2.1 Operationalizing the Dot Product
 The mathematical function of this algorithm is the Dot Product, or more commonly in AI, Cosine Similarity. It measures the angle ($\theta$) between two vectors ($\mathbf{u}$ and $\mathbf{v}$). The smaller the angle, the stronger the conceptual alignment.
-$$\cos(\theta) = \frac{\mathbf{u} \cdot \mathbf{v}}{||\mathbf{u}|| \cdot ||\mathbf{v}||}$$
+$$cos(\theta) = \frac{\mathbf{u} \cdot \mathbf{v}}{||\mathbf{u}|| \cdot ||\mathbf{v}||}$$
 Result: A score between -1 (perfect opposition) and +1 (perfect alignment).
 
 ##### Case Study: Investment Portfolio Alignment (Problem 5)
@@ -101,11 +101,11 @@ This algorithm institutionalizes the "Aha!" moment by targeting high-value geome
 | Poetic "What"                                               | Conceptual Explanation                 | Mathematical Formalization                                       |
 | ----------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------- |
 | **Dimensional:** What is what based on many whats.          | Concept Definition                     | `C -> Rⁿ`                                                        |
-| **Comparative:** What has instead of what.                  | Relational Measurement                 | `cos(θ) = (u ⋅ v) / (&#124;&#124;u&#124;&#124; ⋅ &#124;&#124;v&#124;&#124;)`                              |
+| **Comparative:** What has instead of what.                  | Relational Measurement                 | `cos(θ) = (u ⋅ v) / (||u|| ⋅ ||v||)`                              |
 | **Creative:** What is from whats.                           | Novelty Generation                     | `blend(c₁, c₂) -> cₙ`                                            |
 | **Adaptive:** What because of what.                         | Intent Projection                      | `f(V₁, V₂...Vₙ) -> Vₙ₊₁`                                         |
 | **Emergent:** The exponent of creative with context and adaptive. | Structured Inquiry                     | `Σ(C, Rⁿ, cos(θ), f(Vₙ)) -> q`                                   |
-| **Serendipity:** What exists alongside what is that is akin to. | Constrained Randomness                 | `argmax(d(c_ref, c_prop)) &#124; cos(θ) > ε`                          |
+| **Serendipity:** What exists alongside what is that is akin to. | Constrained Randomness                 | `argmax(d(c_ref, c_prop)) | cos(θ) > ε`                          |
 
 These principles form a buildable architecture. We have shown how to represent concepts and how to operate on them. Now, we will revisit the very nature of that representation.
 
