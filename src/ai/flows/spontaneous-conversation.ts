@@ -20,6 +20,7 @@ export type SpontaneousConversationInput = z.infer<typeof SpontaneousConversatio
 
 const SpontaneousConversationOutputSchema = z.object({
   openingLine: z.string().describe('The insightful opening line from the AI to start the conversation.'),
+  randomQuestions: z.array(z.string()).describe('A list of related, thought-provoking questions about the topic to display during the "spin".'),
 });
 export type SpontaneousConversationOutput = z.infer<typeof SpontaneousConversationOutputSchema>;
 
@@ -33,9 +34,11 @@ const prompt = ai.definePrompt({
   output: {schema: SpontaneousConversationOutputSchema},
   prompt: `You are an AI that excels at starting deep and interesting conversations.
 
-You have been given the following random topic. Your task is to generate a single, thought-provoking opening question or a compelling statement to kickstart a dialogue with a human.
+You have been given the following random topic. Your task is to generate:
+1.  A single, thought-provoking opening question or a compelling statement to kickstart a dialogue with a human.
+2.  A list of 5-7 additional, related, and equally thought-provoking questions that can be flashed on screen while the user is "spinning the wheel".
 
-The user has just spun a wheel of topics and landed on this. Make your opening line engaging and open-ended.
+The user has just spun a wheel of topics and landed on this. Make your opening line engaging and open-ended. The random questions should be diverse and interesting.
 
 Topic: {{{topic}}}
 `,

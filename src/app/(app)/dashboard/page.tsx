@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Loader2 } from 'lucide-react'
-import { spontaneousConversation } from '@/ai/flows/spontaneous-conversation';
+import { spontaneousConversation, type SpontaneousConversationOutput } from '@/ai/flows/spontaneous-conversation';
 import { AppSidebar } from '@/components/app-sidebar';
 
 const features = [
@@ -81,65 +81,53 @@ export default function DashboardPage() {
     const [activeConversation, setActiveConversation] = useState<ActiveConversation | null>(null);
     const [message, setMessage] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [spinningTopic, setSpinningTopic] = useState<string | null>(null);
+    const [spinningContent, setSpinningContent] = useState<string | null>(null);
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
     const spinTimeout = useRef<NodeJS.Timeout | null>(null);
+    const randomQuestionsRef = useRef<string[]>([]);
     
-    const startConversation = useCallback(async (topic: string) => {
+    const startConversation = useCallback(async () => {
         setIsLoading(true);
         setActiveConversation(null); // Clear previous conversation
+        
+        const topic = topics[Math.floor(Math.random() * topics.length)];
+        let output: SpontaneousConversationOutput;
+
         try {
-            const { openingLine } = await spontaneousConversation({ topic });
-            setActiveConversation({
-                topic: topic,
-                messages: [{ role: 'bot', content: openingLine }],
-            });
+            output = await spontaneousConversation({ topic });
+            randomQuestionsRef.current = output.randomQuestions;
+
+            // Start the visual spinning with questions
+            setIsSpinning(true);
+            spinInterval.current = setInterval(() => {
+                const randomQuestion = randomQuestionsRef.current[Math.floor(Math.random() * randomQuestionsRef.current.length)];
+                setSpinningContent(randomQuestion);
+            }, 150);
+            
+            // Set a timeout to stop spinning and show the result
+            spinTimeout.current = setTimeout(() => {
+                if (spinInterval.current) clearInterval(spinInterval.current);
+                setIsSpinning(false);
+                setIsLoading(false);
+                setSpinningContent(topic); // Show the final topic briefly
+                 setActiveConversation({
+                    topic: topic,
+                    messages: [{ role: 'bot', content: output.openingLine }],
+                });
+            }, 2000); // Spin for 2 seconds
+
         } catch (error) {
             console.error(error);
             alert("An error occurred. Failed to start a new conversation. Please try again.");
-        } finally {
             setIsLoading(false);
-            setSpinningTopic(null);
             setIsSpinning(false);
-             if (spinInterval.current) {
-                clearInterval(spinInterval.current);
-            }
         }
     }, []);
 
-    const handleSpinStart = () => {
-        if (isLoading) return;
-        setIsSpinning(true);
-        setActiveConversation(null);
-        spinInterval.current = setInterval(() => {
-            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
-            setSpinningTopic(randomTopic);
-        }, 100);
-         // Prevent click from firing on short press
-        if(spinTimeout.current) clearTimeout(spinTimeout.current);
-        spinTimeout.current = setTimeout(() => {
-            // If it's still spinning after a short delay, it's a hold, not a click
-        }, 200);
-    };
-
-    const handleSpinEnd = useCallback(() => {
-        if (!isSpinning || isLoading) return;
-        if (spinTimeout.current) clearTimeout(spinTimeout.current);
-        if (spinInterval.current) {
-            clearInterval(spinInterval.current);
-        }
-
-        const finalTopic = spinningTopic || topics[Math.floor(Math.random() * topics.length)];
-        setSpinningTopic(finalTopic);
-        startConversation(finalTopic);
-    }, [spinningTopic, startConversation, isSpinning, isLoading]);
-
-    const handleQuickSpin = () => {
+    const handleSpinClick = () => {
         if (isLoading || isSpinning) return;
-        const randomTopic = topics[Math.floor(Math.random() * topics.length)];
-        setSpinningTopic(randomTopic);
-        startConversation(randomTopic);
+        startConversation();
     }
 
     // Cleanup on unmount
@@ -191,13 +179,8 @@ export default function DashboardPage() {
               </p>
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
-                      onMouseDown={handleSpinStart}
-                      onMouseUp={handleSpinEnd}
-                      onMouseLeave={handleSpinEnd}
-                      onTouchStart={handleSpinStart}
-                      onTouchEnd={handleSpinEnd}
-                      onClick={handleQuickSpin}
-                      disabled={isLoading}
+                      onClick={handleSpinClick}
+                      disabled={isLoading || isSpinning}
                       style={{
                           height: '150px',
                           width: '150px',
@@ -209,15 +192,16 @@ export default function DashboardPage() {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          textAlign: 'center'
+                          textAlign: 'center',
+                          padding: '1em'
                       }}
                   >
-                      {isLoading ? (
+                      {isLoading && !isSpinning ? (
                           <Loader2 className="animate-spin" />
-                      ) : isSpinning || spinningTopic ? (
-                          <span>{spinningTopic}</span>
+                      ) : isSpinning || spinningContent ? (
+                          <span>{spinningContent}</span>
                       ) : (
-                          <span>Hold to Spin / Click for New Topic</span>
+                          <span>Click to Start</span>
                       )}
                   </button>
               </div>
