@@ -1,16 +1,16 @@
 # MS Pilot: Exploring Algorithm Creation Through Vector Concepts
 
-> Dimensional is what is what based on many whats.
->
-> Comparative is what has instead of what.
->
-> Creative is what is from whats.
->
-> Adaptive is what because of what.
->
-> Emergent is the exponent of creative with context and adaptive.
->
-> Serendipity is what exists alongside what is that is akin to.
+Dimensional is what is what based on many whats.
+
+Comparative is what has instead of what.
+
+Creative is what is from whats.
+
+Adaptive is what because of what.
+
+Emergent is the exponent of creative with context and adaptive.
+
+Serendipity is what exists alongside what is that is akin to.
 
 ---
 
