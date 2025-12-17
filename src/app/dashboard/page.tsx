@@ -122,6 +122,7 @@ export default function DashboardPage() {
         }
         setIsProposing(true);
         setProposedSummation(null);
+        setSynthesizedSolution(null);
         try {
             const result = await proposeSummation({ title: humanLedTitle, description: humanLedDescription });
             setProposedSummation(result);
@@ -161,8 +162,7 @@ export default function DashboardPage() {
             };
 
             const result = await saveAlgorithm(newSolution);
-            if (result.success) {
-                alert('Algorithm saved successfully!');
+            if (result.success && result.solution) {
                 setSynthesizedSolution(result.solution);
                 setHumanLedTitle('');
                 setHumanLedDescription('');
@@ -171,7 +171,7 @@ export default function DashboardPage() {
                  throw new Error(result.message || 'Failed to save algorithm.');
             }
 
-        } catch (error) {
+        } catch (error) => {
             console.error('Failed to save algorithm:', error);
             alert(`Error: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
         } finally {
@@ -337,7 +337,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {activeConversation && (
+            {activeConversation && !synthesizedSolution && (
               <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
@@ -389,25 +389,6 @@ export default function DashboardPage() {
                   </form>
               </div>
             )}
-            
-            {synthesizedSolution && (
-                <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
-                    <h2>Algorithm Synthesized!</h2>
-                    <h3>Problem #{synthesizedSolution.synthesizedAlgorithm.problemId}: {synthesizedSolution.synthesizedAlgorithm.title}</h3>
-                    <p>{synthesizedSolution.synthesizedAlgorithm.description}</p>
-                    <hr />
-                    <h3>Mathematical Summation</h3>
-                    {synthesizedSolution.synthesizedAlgorithm.summation.map((step, index) => {
-                        return (
-                            <div key={index} style={{margin: '1rem 0'}}>
-                                <h4>{step.title}</h4>
-                                <p>{step.description}</p>
-                                <code>{step.formula}</code>
-                            </div>
-                        )
-                    })}
-                </div>
-            )}
           </div>
 
           <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
@@ -441,7 +422,7 @@ export default function DashboardPage() {
                 </button>
               </form>
 
-              {proposedSummation && (
+              {proposedSummation && !synthesizedSolution && (
                   <div style={{marginTop: '1rem'}}>
                       <h4>Proposed Mathematical Summation</h4>
                         {proposedSummation.summation.map((step, index) => (
@@ -459,6 +440,25 @@ export default function DashboardPage() {
           </div>
         </div>
           
+        {synthesizedSolution && (
+            <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0', backgroundColor: '#d4edda' }}>
+                <h2>Algorithm Synthesized!</h2>
+                <h3>Problem #{synthesizedSolution.synthesizedAlgorithm.problemId}: {synthesizedSolution.synthesizedAlgorithm.title}</h3>
+                <p>{synthesizedSolution.synthesizedAlgorithm.description}</p>
+                <hr />
+                <h3>Mathematical Summation</h3>
+                {synthesizedSolution.synthesizedAlgorithm.summation.map((step, index) => {
+                    return (
+                        <div key={index} style={{margin: '1rem 0'}}>
+                            <h4>{step.title}</h4>
+                            <p>{step.description}</p>
+                            <code>{step.formula}</code>
+                        </div>
+                    )
+                })}
+            </div>
+        )}
+        
         <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem' }}>
           <h3>How to Use MS Pilot</h3>
           <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
@@ -483,5 +483,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
