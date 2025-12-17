@@ -23,6 +23,25 @@ const tools = [
     { href: "/serendipity-engine", label: "Serendipity Engine" },
 ]
 
+const contactEmail = "gwen@evecount.com";
+const emailSubject = "MS Pilot Inquiry";
+const emailBody = `Hello,
+
+I'm reaching out regarding MS Pilot for one of the following reasons:
+
+- [ ] Partnership Opportunity
+- [ ] Research Collaboration
+- [ ] Investment Inquiry
+- [ ] Technical Question
+- [ ] General Feedback
+
+[Please provide more details here]
+
+Best regards,
+`;
+
+const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
 export function AppSidebar() {
   const pathname = usePathname()
 
@@ -41,6 +60,11 @@ export function AppSidebar() {
               </Link>
             </li>
           ))}
+           <li style={{ listStyle: 'none', marginBottom: '0.5rem' }}>
+              <a href={mailtoHref}>
+                Contact Team
+              </a>
+            </li>
         </ul>
         <hr />
         <p>Tools</p>
