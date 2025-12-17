@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MS Pilot: The Algorithm Design Engine",
-  description: "An interactive platform for algorithm design, exploration, and synthesis. Ideal for students, lecturers, researchers, investors, and mathematicians exploring vector concepts, computational theory, and novel problem-solving.",
+  title: "MS Pilot | Gwendalynn Lim | Quantum Resilience Speaker & Consultant",
+  description: "An interactive platform for algorithm design by Gwendalynn Lim, a speaker, presenter, and consultant on quantum resilience, computational theory, and vector concepts. Ideal for researchers, investors, and mathematicians.",
 };
 
 export default function RootLayout({
