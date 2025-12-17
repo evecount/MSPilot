@@ -91,8 +91,6 @@ aside {
   flex-shrink: 0;
   border-right: 2px solid #000;
   padding: 1rem;
-  height: 100vh;
-  overflow-y: auto;
 }
 
 /* On smaller screens, stack the sidebar and main content */
