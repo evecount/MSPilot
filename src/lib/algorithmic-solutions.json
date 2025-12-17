@@ -1,5 +1,55 @@
 [
   {
+    "id": "2025-12-17T20:37:56.891Z",
+    "problemId": 731,
+    "title": "Adaptive Social Sentiment Intelligence",
+    "timestamp": "18/12/2025, 04:37:56",
+    "synthesizedAlgorithm": {
+      "problemId": 731,
+      "title": "Adaptive Social Sentiment Intelligence",
+      "description": "This algorithm analyzes social media sentiment, identifies emergent themes, tracks changes over time, and provides actionable recommendations for product and marketing strategies.",
+      "summation": [
+        {
+          "icon": "Ruler",
+          "title": "Dimensional Measurement",
+          "description": "Quantify sentiment and extract key entities/topics from unstructured social media data.",
+          "formula": "Text -> {SentimentScore, Keywords}"
+        },
+        {
+          "icon": "Sparkles",
+          "title": "Emergent Synthesis",
+          "description": "Identify unarticulated patterns and aggregate common themes from the extracted entities and sentiment.",
+          "formula": "{SentimentScore, Keywords} -> {EmergentThemes}"
+        },
+        {
+          "icon": "GitCompare",
+          "title": "Relational Measurement",
+          "description": "Evaluate the temporal shifts and causal relationships between external events and sentiment/theme prevalence.",
+          "formula": "Δ(Sentiment, Themes) = f(Events, Time)"
+        },
+        {
+          "icon": "Blend",
+          "title": "Adaptive Optimization",
+          "description": "Generate targeted, actionable strategies to improve sentiment and address emergent issues or capitalize on positive trends.",
+          "formula": "f(ΔSentiment, EmergentThemes) -> {ActionPlan}"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "Problem #789: Dynamic Product Evolution Framework",
+      "messages": [
+        {
+          "role": "bot",
+          "content": "If a product is truly dynamic, always evolving, what happens to the traditional concept of \"product launch\" or \"version finality\" within such a framework?"
+        },
+        {
+          "role": "user",
+          "content": "the luanch becomes iterative evolution"
+        }
+      ]
+    }
+  },
+  {
     "id": "2025-12-17T20:34:40.572Z",
     "problemId": 573,
     "title": "Intelligent Product Feedback Loop",

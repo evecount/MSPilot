@@ -10,7 +10,6 @@ import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SynthesizedAlgorithm } from '@/lib/types';
 import { serendipityEngine } from '@/ai/flows/serendipity-engine';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
-import allSolutions from '@/lib/algorithmic-solutions.json';
 
 
 const features = [
@@ -390,7 +389,7 @@ export default function DashboardPage() {
                     <input 
                         type="text" 
                         name="algorithmTitle" 
-                        placeholder="e.g., Predicting Digital Roulette Patterns" 
+                        placeholder="e.g., Predicting Blackjack Outcomes" 
                         style={{width: '100%'}}
                         value={humanLedTitle}
                         onChange={(e) => setHumanLedTitle(e.target.value)}
@@ -400,7 +399,7 @@ export default function DashboardPage() {
                     <label>What problem are you trying to solve?</label>
                     <textarea 
                         name="algorithmDescription" 
-                        placeholder="e.g., 'Analyze historical spin data to predict the next likely outcome based on pattern cycles.'" 
+                        placeholder="e.g., 'Analyze card counting strategies to determine the optimal moment to increase a bet based on deck composition.'" 
                         style={{width: '100%'}} 
                         value={humanLedDescription}
                         onChange={(e) => setHumanLedDescription(e.target.value)}
