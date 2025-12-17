@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link'
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { Loader2 } from 'lucide-react'
 import { spontaneousConversation } from '@/ai/flows/spontaneous-conversation';
 import { AppSidebar } from '@/components/app-sidebar';
@@ -84,6 +84,24 @@ export default function DashboardPage() {
     const [spinningTopic, setSpinningTopic] = useState<string | null>(null);
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
+    
+    const startConversation = useCallback(async (topic: string) => {
+        setIsLoading(true);
+        setActiveConversation(null); // Clear previous conversation
+        try {
+            const { openingLine } = await spontaneousConversation({ topic });
+            setActiveConversation({
+                topic: topic,
+                messages: [{ role: 'bot', content: openingLine }],
+            });
+        } catch (error) {
+            console.error(error);
+            alert("An error occurred. Failed to start a new conversation. Please try again.");
+        } finally {
+            setIsLoading(false);
+            setSpinningTopic(null);
+        }
+    }, []);
 
     const handleSpinStart = () => {
         setIsSpinning(true);
@@ -94,7 +112,7 @@ export default function DashboardPage() {
         }, 100);
     };
 
-    const handleSpinEnd = async () => {
+    const handleSpinEnd = useCallback(() => {
         setIsSpinning(false);
         if (spinInterval.current) {
             clearInterval(spinInterval.current);
@@ -102,22 +120,13 @@ export default function DashboardPage() {
 
         const finalTopic = spinningTopic || topics[Math.floor(Math.random() * topics.length)];
         setSpinningTopic(finalTopic);
-        setIsLoading(true);
+        startConversation(finalTopic);
+    }, [spinningTopic, startConversation]);
 
-        try {
-            const { openingLine } = await spontaneousConversation({ topic: finalTopic });
-            setActiveConversation({
-                topic: finalTopic,
-                messages: [{ role: 'bot', content: openingLine }],
-            });
-        } catch (error) {
-            console.error(error);
-            alert("An error occurred. Failed to start a new conversation. Please try again.");
-        } finally {
-            setIsLoading(false);
-            setSpinningTopic(null);
-        }
-    };
+    const handleQuickSpin = () => {
+        const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+        startConversation(randomTopic);
+    }
 
     const handleSendMessage = (e: React.FormEvent) => {
         e.preventDefault();
@@ -151,9 +160,9 @@ export default function DashboardPage() {
           <div style={{ border: '2px solid #000', padding: '1rem' }}>
             <h3>Begin Here</h3>
             <p>
-              The spinner is the primary interface for our collaborative process. When you spin the wheel, you provide a seed concept. I will generate an opening question, and our subsequent conversation will be used to build a real-time knowledge graph. build your own algorithm.
+              Iconic companies can be seen as complex systems built from simple algorithms. This is your invitation to build. Spin the wheel to begin our collaboration.
             </p>
-            <div style={{ padding: '2rem 0', textAlign: 'center' }}>
+            <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                 <button
                     onMouseDown={handleSpinStart}
                     onMouseUp={handleSpinEnd}
@@ -178,6 +187,9 @@ export default function DashboardPage() {
                     ) : (
                         <span>Hold to Spin</span>
                     )}
+                </button>
+                 <button onClick={handleQuickSpin} disabled={isLoading}>
+                    Try Another
                 </button>
             </div>
           </div>
