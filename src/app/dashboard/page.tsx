@@ -373,7 +373,7 @@ export default function DashboardPage() {
                   <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
                       <input
                           type="text"
-                          placeholder={isSendingMessage ? "Synthesizing your response..." : "Type your response..."}
+                          placeholder={isSendingMessage || activeConversation.isComplete ? "Synthesizing your response..." : "Type your response..."}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           style={{ flex: 1, backgroundColor: '#222', color: '#f0f0f0', border: '2px solid #f0f0f0' }}
