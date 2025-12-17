@@ -113,6 +113,7 @@ export default function DashboardPage() {
     };
 
     const handleSpinEnd = useCallback(() => {
+        if (!isSpinning) return;
         setIsSpinning(false);
         if (spinInterval.current) {
             clearInterval(spinInterval.current);
@@ -121,10 +122,11 @@ export default function DashboardPage() {
         const finalTopic = spinningTopic || topics[Math.floor(Math.random() * topics.length)];
         setSpinningTopic(finalTopic);
         startConversation(finalTopic);
-    }, [spinningTopic, startConversation]);
+    }, [spinningTopic, startConversation, isSpinning]);
 
     const handleQuickSpin = () => {
         const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+        setSpinningTopic(randomTopic);
         startConversation(randomTopic);
     }
 
@@ -157,41 +159,78 @@ export default function DashboardPage() {
         <h1>MS Pilot: Deconstructing Complexity</h1>
         
         <div className="brutalist-grid brutalist-grid-2-col">
-          <div style={{ border: '2px solid #000', padding: '1rem' }}>
-            <h3>Begin Here</h3>
-            <p>
-              Iconic companies can be seen as complex systems built from simple algorithms. This is your invitation to build. Spin the wheel to begin our collaboration.
-            </p>
-            <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
-                <button
-                    onMouseDown={handleSpinStart}
-                    onMouseUp={handleSpinEnd}
-                    onMouseLeave={isSpinning ? handleSpinEnd : undefined}
-                    onTouchStart={handleSpinStart}
-                    onTouchEnd={handleSpinEnd}
-                    disabled={isLoading}
-                    style={{
-                        height: '150px',
-                        width: '150px',
-                        borderRadius: '50%',
-                        border: '2px outset #000',
-                        backgroundColor: '#000',
-                        color: '#f0f0f0',
-                        cursor: 'pointer'
-                    }}
-                >
-                    {isLoading ? (
-                        "Loading..."
-                    ) : isSpinning || spinningTopic ? (
-                        <span>{spinningTopic}</span>
-                    ) : (
-                        <span>Hold to Spin</span>
-                    )}
-                </button>
-                 <button onClick={handleQuickSpin} disabled={isLoading}>
-                    Try Another
-                </button>
+          <div>
+            <div style={{ border: '2px solid #000', padding: '1rem' }}>
+              <h3>Begin Here</h3>
+              <p>
+                This is not a simple chatbot. Every conversation is a collaboration where you teach the AI how to think about a new problem. Your dialogue builds a new algorithm.
+              </p>
+              <p>
+                Spin the wheel to provide the seed concept. Let's build your own algorithm.
+              </p>
+              <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
+                  <button
+                      onMouseDown={handleSpinStart}
+                      onMouseUp={handleSpinEnd}
+                      onMouseLeave={handleSpinEnd}
+                      onTouchStart={handleSpinStart}
+                      onTouchEnd={handleSpinEnd}
+                      disabled={isLoading}
+                      style={{
+                          height: '150px',
+                          width: '150px',
+                          borderRadius: '50%',
+                          border: '2px outset #f0f0f0',
+                          backgroundColor: '#000',
+                          color: '#f0f0f0',
+                          cursor: 'pointer'
+                      }}
+                  >
+                      {isLoading ? (
+                          <Loader2 className="animate-spin" />
+                      ) : isSpinning || spinningTopic ? (
+                          <span>{spinningTopic}</span>
+                      ) : (
+                          <span>Hold to Spin</span>
+                      )}
+                  </button>
+                  <button onClick={handleQuickSpin} disabled={isLoading}>
+                      Try Another
+                  </button>
+              </div>
             </div>
+
+            {activeConversation && (
+              <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
+                  <h3 style={{ borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem' }}>Topic: {activeConversation.topic}</h3>
+                  <p>Let's explore this idea together to find and solve a problem.</p>
+                  <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #f0f0f0', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#111' }}>
+                      {activeConversation.messages.map((message, index) => (
+                          <div key={index} style={{ textAlign: message.role === 'user' ? 'right' : 'left', marginBottom: '0.5rem' }}>
+                              <div style={{
+                                  display: 'inline-block',
+                                  padding: '0.5rem',
+                                  border: '2px solid #444',
+                                  borderRadius: '5px',
+                                  backgroundColor: message.role === 'user' ? '#222' : '#333'
+                              }}>
+                                  <p style={{ margin: 0 }}><strong>{message.role}:</strong> {message.content}</p>
+                              </div>
+                          </div>
+                      ))}
+                  </div>
+                  <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
+                      <input
+                          type="text"
+                          placeholder="Type your response..."
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                          style={{ flex: 1, backgroundColor: '#222', color: '#f0f0f0', border: '2px solid #f0f0f0' }}
+                      />
+                      <button type="submit" style={{backgroundColor: '#f0f0f0', color: '#000', border: '2px solid #f0f0f0'}}>Send</button>
+                  </form>
+              </div>
+            )}
           </div>
 
           <div style={{ border: '2px solid #000', padding: '1rem' }}>
@@ -225,38 +264,6 @@ export default function DashboardPage() {
               </ul>
           </div>
         </div>
-
-        {activeConversation && (
-              <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
-                  <h3>Topic: {activeConversation.topic}</h3>
-                  <p>Let's explore this idea together to find and solve a problem.</p>
-                  <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #000', padding: '0.5rem', marginBottom: '1rem' }}>
-                      {activeConversation.messages.map((message, index) => (
-                          <div key={index} style={{ textAlign: message.role === 'user' ? 'right' : 'left', marginBottom: '0.5rem' }}>
-                              <div style={{
-                                  display: 'inline-block',
-                                  padding: '0.5rem',
-                                  border: '2px solid #ddd',
-                                  borderRadius: '5px',
-                                  backgroundColor: message.role === 'user' ? '#dcf8c6' : '#fff'
-                              }}>
-                                  <p><strong>{message.role}:</strong> {message.content}</p>
-                              </div>
-                          </div>
-                      ))}
-                  </div>
-                  <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
-                      <input
-                          type="text"
-                          placeholder="Type your response..."
-                          value={message}
-                          onChange={(e) => setMessage(e.target.value)}
-                          style={{ flex: 1 }}
-                      />
-                      <button type="submit">Send</button>
-                  </form>
-              </div>
-        )}
           
         <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
           <h3>How to Use MS Pilot</h3>
