@@ -50,21 +50,19 @@ const features = [
 ];
 
 const topics = [
+  "What is the underlying connection between all of mathematics? (Langlands Program)",
+  "How does turbulence in air and water really work? (Navier-Stokes Equation)",
+  "Is there a mathematical 'Theory of Everything'? (Yang-Mills and Mass Gap)",
+  "What's the fastest way to solve any 'find the answer' problem? (P vs NP)",
+  "How do prime numbers hide their patterns? (Riemann Hypothesis)",
+  "Can every shape be simplified into a sphere? (Poincaré Conjecture)",
+  "What are the secret rules governing random systems? (Birch and Swinnerton-Dyer Conjecture)",
+  "Is there a universal pattern connecting number theory and geometry? (Hodge Conjecture)",
   "The nature of consciousness.",
   "The balance between tradition and progress.",
   "The meaning of a 'good life'.",
   "The relationship between art and society.",
-  "The future of human evolution.",
   "The ethics of artificial intelligence.",
-  "The concept of justice in a globalized world.",
-  "The role of solitude in personal growth.",
-  "The impact of technology on memory.",
-  "The definition of 'truth' in the information age.",
-  "The intersection of science and spirituality.",
-  "The psychology of creativity.",
-  "The challenges of interstellar travel.",
-  "The evolution of language.",
-  "The concept of beauty across cultures.",
 ];
 
 type ConversationMessage = {
@@ -176,7 +174,7 @@ export default function DashboardPage() {
         
         <div className="brutalist-grid brutalist-grid-2-col">
           <div>
-            <div style={{ border: '2px solid #000', padding: '1rem' }}>
+            <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
               <h3>Begin Here</h3>
               <p>
                This is not a simple chatbot. Every conversation is a collaboration where you teach the AI how to think about a new problem. Your dialogue builds a new algorithm.
@@ -213,7 +211,7 @@ export default function DashboardPage() {
             </div>
 
             {activeConversation && (
-              <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
+              <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem', backgroundColor: '#000', color: '#f0f0f0' }}>
                   <h3 style={{ borderBottom: '2px solid #f0f0f0', paddingBottom: '0.5rem' }}>Topic: {activeConversation.topic}</h3>
                   <p>Let's explore this idea together to find and solve a problem.</p>
                   <div style={{ height: '400px', overflowY: 'auto', border: '2px solid #f0f0f0', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#111' }}>
@@ -248,7 +246,7 @@ export default function DashboardPage() {
             )}
           </div>
 
-          <div style={{ border: '2px solid #000', padding: '1rem' }}>
+          <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
               <h3>Example: A Synthesized Algorithm</h3>
               <p>This is an example of what we can build. This algorithm designs efficient delivery routes by combining our core modes of reasoning.</p>
               <h4>Dynamic Route Optimization</h4>
@@ -280,12 +278,12 @@ export default function DashboardPage() {
           </div>
         </div>
           
-        <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
+        <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem' }}>
           <h3>How to Use MS Pilot</h3>
           <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
           <div className="brutalist-grid brutalist-grid-3-col">
             {features.map((feature) => (
-              <div key={feature.title} style={{ border: '2px solid #000', padding: '1rem' }}>
+              <div key={feature.title} style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
                 <h4><Link href={feature.href}>{feature.title}</Link></h4>
                 <p>{feature.description}</p>
               </div>
@@ -293,7 +291,7 @@ export default function DashboardPage() {
           </div>
         </div>
         
-        <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
+        <div style={{ border: '2px solid #f0f0f0', padding: '1rem', marginTop: '1rem' }}>
             <h3>Read the White Paper</h3>
             <p>Explore the core philosophy behind MS Pilot and the creation of algorithms through vector concepts.</p>
             <Link href="/whitepaper">
