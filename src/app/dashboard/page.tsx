@@ -8,7 +8,6 @@ import { spontaneousConversation, type SpontaneousConversationOutput } from '@/a
 import { AppSidebar } from '@/components/app-sidebar';
 import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SynthesizedAlgorithm } from '@/lib/types';
-import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
 import { serendipityEngine } from '@/ai/flows/serendipity-engine';
 import allSolutions from '@/lib/algorithmic-solutions.json';
 
@@ -83,11 +82,6 @@ export default function DashboardPage() {
     const [spinningContent, setSpinningContent] = useState('Click to Start');
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
-
-    const [humanLedTitle, setHumanLedTitle] = useState('');
-    const [humanLedDescription, setHumanLedDescription] = useState('');
-    const [proposedSummation, setProposedSummation] = useState<ProposeSummationOutput | null>(null);
-    const [isProposing, setIsProposing] = useState(false);
     
     const [synthesizedSolution, setSynthesizedSolution] = useState<AlgorithmicSolution | null>(null);
 
@@ -105,72 +99,6 @@ export default function DashboardPage() {
         ...staticTopics,
         ...allSolutions.map(s => `Problem #${s.problemId}: ${s.title}`)
     ];
-
-    const handleProposeSummation = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!humanLedTitle || !humanLedDescription) {
-            alert('Please fill out the problem name and description first.');
-            return;
-        }
-        setIsProposing(true);
-        setProposedSummation(null);
-        setSynthesizedSolution(null);
-        try {
-            const result = await proposeSummation({ title: humanLedTitle, description: humanLedDescription });
-            setProposedSummation(result);
-        } catch (error) {
-            console.error('Failed to propose summation:', error);
-            alert(`Error: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
-        } finally {
-            setIsProposing(false);
-        }
-    };
-    
-
-    const handleSaveHumanLedAlgorithm = async () => {
-        if (!proposedSummation) {
-            alert('Please generate a summation before saving.');
-            return;
-        }
-
-        setIsSendingMessage(true);
-        try {
-            const newSolution: AlgorithmicSolution = {
-                id: new Date().toISOString(),
-                problemId: proposedSummation.problemId,
-                title: proposedSummation.title,
-                timestamp: new Date().toLocaleString(),
-                synthesizedAlgorithm: {
-                    problemId: proposedSummation.problemId,
-                    title: proposedSummation.title,
-                    description: proposedSummation.description,
-                    summation: proposedSummation.summation,
-                },
-                sourceHistory: { 
-                    manualCreation: true,
-                    title: humanLedTitle,
-                    description: humanLedDescription 
-                },
-            };
-
-            const result = await saveAlgorithm(newSolution);
-            if (result.success && result.solution) {
-                setSynthesizedSolution(result.solution);
-                setHumanLedTitle('');
-                setHumanLedDescription('');
-                setProposedSummation(null);
-            } else {
-                 throw new Error(result.message || 'Failed to save algorithm.');
-            }
-
-        } catch (error) {
-            console.error('Failed to save algorithm:', error);
-            alert(`Error: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
-        } finally {
-            setIsSendingMessage(false);
-        }
-    };
-
 
     const stopSpinningAndStartConversation = useCallback(async () => {
         setIsSpinning(false);
@@ -287,7 +215,7 @@ export default function DashboardPage() {
       <main>
         <h1>MS Pilot: Deconstructing Complexity</h1>
         
-        <div className="brutalist-grid brutalist-grid-2-col">
+        <div>
           <div>
             <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
               <h3>Co-Creation with AI</h3>
@@ -376,53 +304,6 @@ export default function DashboardPage() {
             )}
           </div>
 
-          <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
-              <h3>Led Creation</h3>
-              <p>Architect an algorithm from scratch. Describe the problem, and let the AI propose the mathematical steps to solve it.</p>
-              
-              <form onSubmit={handleProposeSummation}>
-                <div style={{marginBottom: '1rem'}}>
-                    <label>Problem Name</label>
-                    <input 
-                        type="text" 
-                        name="algorithmTitle" 
-                        placeholder="e.g., Predicting Digital Roulette Patterns" 
-                        style={{width: '100%'}}
-                        value={humanLedTitle}
-                        onChange={(e) => setHumanLedTitle(e.target.value)}
-                    />
-                </div>
-                 <div style={{marginBottom: '1rem'}}>
-                    <label>What problem are you trying to solve?</label>
-                    <textarea 
-                        name="algorithmDescription" 
-                        placeholder="e.g., 'Analyze historical spin data to predict the next likely outcome based on pattern cycles.'" 
-                        style={{width: '100%'}} 
-                        value={humanLedDescription}
-                        onChange={(e) => setHumanLedDescription(e.target.value)}
-                    />
-                </div>
-                <button type="submit" disabled={isProposing || isSendingMessage} style={{width: '100%'}}>
-                    {isProposing ? 'Proposing Steps...' : 'Propose Summation'}
-                </button>
-              </form>
-
-              {proposedSummation && (
-                  <div style={{marginTop: '1rem'}}>
-                      <h4>Proposed Mathematical Summation</h4>
-                        {proposedSummation.summation.map((step, index) => (
-                            <div key={index} style={{ border: '2px solid #ddd', padding: '1rem', marginBottom: '1rem' }}>
-                                <p><strong>Step {index + 1}: {step.title}</strong></p>
-                                <p>{step.description}</p>
-                                <code>{step.formula}</code>
-                            </div>
-                        ))}
-                      <button onClick={handleSaveHumanLedAlgorithm} disabled={isSendingMessage} style={{width: '100%'}}>
-                          {isSendingMessage ? 'Saving...' : 'Save Proposed Algorithm'}
-                      </button>
-                  </div>
-              )}
-          </div>
         </div>
           
         {synthesizedSolution && (
@@ -468,3 +349,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
