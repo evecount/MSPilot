@@ -9,7 +9,7 @@ import { continueConversation, type ContinueConversationOutput, type Conversatio
 import { AppSidebar } from '@/components/app-sidebar';
 import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SummationStep } from '@/lib/types';
-import { classifyAlgorithmStep } from '@/ai/flows/classify-algorithm-step';
+import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
 import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
 import allSolutions from '@/lib/algorithmic-solutions.json';
 
@@ -78,12 +78,6 @@ type ActiveConversation = {
   messages: ConversationMessage[];
 };
 
-type ManualStep = {
-    title: string;
-    description: string;
-    formula: string;
-};
-
 export default function DashboardPage() {
     const [activeConversation, setActiveConversation] = useState<ActiveConversation | null>(null);
     const [message, setMessage] = useState('');
@@ -93,72 +87,69 @@ export default function DashboardPage() {
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
 
-    const [showExample, setShowExample] = useState(false);
-    const [manualSteps, setManualSteps] = useState<ManualStep[]>([]);
+    const [humanLedTitle, setHumanLedTitle] = useState('');
+    const [humanLedDescription, setHumanLedDescription] = useState('');
+    const [proposedSummation, setProposedSummation] = useState<ProposeSummationOutput | null>(null);
+    const [isProposing, setIsProposing] = useState(false);
 
     // Combine static and dynamic topics for the spinner
     const spinnerTopics = [
         ...staticTopics,
         ...allSolutions.map(s => `Problem #${s.problemId}: ${s.title}`)
     ];
-    
-    const addManualStep = () => {
-        setManualSteps([...manualSteps, { title: '', description: '', formula: ''}]);
-    };
 
-    const handleManualStepChange = (index: number, field: keyof ManualStep, value: string) => {
-        const newSteps = [...manualSteps];
-        newSteps[index][field] = value;
-        setManualSteps(newSteps);
-    };
-
-    const handleSaveAlgorithm = async (e: React.FormEvent) => {
+    const handleProposeSummation = async (e: React.FormEvent) => {
         e.preventDefault();
-        const form = e.target as HTMLFormElement;
-        const algorithmTitle = (form.querySelector('input[name="algorithmTitle"]') as HTMLInputElement)?.value;
-        const algorithmDescription = (form.querySelector('textarea[name="algorithmDescription"]') as HTMLTextAreaElement)?.value;
+        if (!humanLedTitle || !humanLedDescription) {
+            alert('Please fill out the title and description first.');
+            return;
+        }
+        setIsProposing(true);
+        setProposedSummation(null);
+        try {
+            const result = await proposeSummation({ title: humanLedTitle, description: humanLedDescription });
+            setProposedSummation(result);
+        } catch (error) {
+            console.error('Failed to propose summation:', error);
+            alert(`Error: ${error instanceof Error ? error.message : "An unknown error occurred."}`);
+        } finally {
+            setIsProposing(false);
+        }
+    };
+    
 
-        if (!algorithmTitle || !algorithmDescription || manualSteps.some(step => !step.title || !step.description || !step.formula)) {
-            alert('Please fill out all fields for the algorithm before saving.');
+    const handleSaveAlgorithm = async () => {
+        if (!proposedSummation) {
+            alert('Please generate a summation before saving.');
             return;
         }
 
         setIsSendingMessage(true);
         try {
-            // Use Promise.all to classify all steps in parallel
-            const classifiedSteps: SummationStep[] = await Promise.all(
-                manualSteps.map(async (step) => {
-                    const classification = await classifyAlgorithmStep({
-                        title: step.title,
-                        description: step.description,
-                        formula: step.formula
-                    });
-                    return {
-                        ...step,
-                        icon: classification.icon,
-                    };
-                })
-            );
-
             const newSolution: AlgorithmicSolution = {
                 id: new Date().toISOString(),
-                problemId: Math.floor(Math.random() * 1000) + 1,
-                title: algorithmTitle,
+                problemId: proposedSummation.problemId,
+                title: proposedSummation.title,
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm: {
-                    problemId: Math.floor(Math.random() * 1000) + 1,
-                    title: algorithmTitle,
-                    description: algorithmDescription,
-                    summation: classifiedSteps,
+                    problemId: proposedSummation.problemId,
+                    title: proposedSummation.title,
+                    description: proposedSummation.description,
+                    summation: proposedSummation.summation,
                 },
-                sourceHistory: { manualCreation: true, steps: manualSteps },
+                sourceHistory: { 
+                    manualCreation: true,
+                    title: humanLedTitle,
+                    description: humanLedDescription 
+                },
             };
 
             const result = await saveAlgorithm(newSolution);
             if (result.success) {
                 alert('Algorithm saved successfully!');
-                setManualSteps([]);
-                form.reset();
+                setHumanLedTitle('');
+                setHumanLedDescription('');
+                setProposedSummation(null);
             } else {
                  throw new Error(result.message || 'Failed to save algorithm.');
             }
@@ -410,68 +401,49 @@ export default function DashboardPage() {
 
           <div style={{ border: '2px solid #f0f0f0', padding: '1rem' }}>
               <h3>Led Creation</h3>
-              <p>Architect an algorithm from scratch by defining its purpose and composing its core mathematical steps.</p>
+              <p>Architect an algorithm from scratch. Describe the problem, and let the AI propose the mathematical steps to solve it.</p>
               
-              <form onSubmit={handleSaveAlgorithm}>
+              <form onSubmit={handleProposeSummation}>
                 <div style={{marginBottom: '1rem'}}>
                     <label>Algorithm Title</label>
-                    <input type="text" name="algorithmTitle" placeholder="e.g., Dynamic Route Optimization" style={{width: '100%'}}/>
+                    <input 
+                        type="text" 
+                        name="algorithmTitle" 
+                        placeholder="e.g., Predicting Digital Roulette Patterns" 
+                        style={{width: '100%'}}
+                        value={humanLedTitle}
+                        onChange={(e) => setHumanLedTitle(e.target.value)}
+                    />
                 </div>
                  <div style={{marginBottom: '1rem'}}>
                     <label>Description</label>
-                    <textarea name="algorithmDescription" placeholder="A one-sentence summary of what this algorithm does." style={{width: '100%'}} />
+                    <textarea 
+                        name="algorithmDescription" 
+                        placeholder="A one-sentence summary of what this algorithm does. e.g., 'Analyzes historical spin data to predict the next outcome.'" 
+                        style={{width: '100%'}} 
+                        value={humanLedDescription}
+                        onChange={(e) => setHumanLedDescription(e.target.value)}
+                    />
                 </div>
-                
-                <h4>Mathematical Summation</h4>
-                {manualSteps.map((step, index) => (
-                    <div key={index} style={{ border: '2px solid #ddd', padding: '1rem', marginBottom: '1rem' }}>
-                        <p>Step {index + 1}</p>
-                        <input value={step.title} onChange={(e) => handleManualStepChange(index, 'title', e.target.value)} type="text" placeholder="Step Title (e.g., Scalar Interaction)" style={{marginBottom: '0.5rem', width: '100%'}} />
-                        <textarea value={step.description} onChange={(e) => handleManualStepChange(index, 'description', e.target.value)} placeholder="Step Description" style={{marginBottom: '0.5rem', minHeight: '60px', width: '100%'}} />
-                        <input value={step.formula} onChange={(e) => handleManualStepChange(index, 'formula', e.target.value)} type="text" placeholder="Formula (e.g., Σ(c₁...cₙ) -> Cluster)" style={{width: '100%'}}/>
-                    </div>
-                ))}
-                
-                <button type="button" onClick={addManualStep} style={{marginRight: '1rem'}}>+ Add Step</button>
-                <button type="submit" disabled={isSendingMessage}>
-                    {isSendingMessage ? 'Saving...' : 'Save Algorithm'}
+                <button type="submit" disabled={isProposing || isSendingMessage} style={{width: '100%'}}>
+                    {isProposing ? 'Proposing Steps...' : 'Propose Summation'}
                 </button>
               </form>
 
-              <button onClick={() => setShowExample(!showExample)} style={{width: '100%', marginTop: '2rem'}}>
-                {showExample ? 'Hide' : 'Show'} Example: Dynamic Route Optimization
-              </button>
-
-              {showExample && (
-                <div style={{ border: '2px solid #ccc', padding: '1rem', marginTop: '1rem' }}>
-                    <p>This is an example of what we can build. This algorithm designs efficient delivery routes by combining our core modes of reasoning.</p>
-                    <h4>Dynamic Route Optimization</h4>
-                    <p>For companies like DHL, this algorithm minimizes travel distance and time while ensuring timely deliveries.</p>
-                    
-                    <h5>Mathematical Summation</h5>
-                    <ul>
-                        <li>
-                            <h6>Scalar Interaction (Clustering)</h6>
-                            <p>Group delivery points into geographically dense clusters based on their vector proximity.</p>
-                            <code>Σ(c₁...cₙ) -> Cluster</code>
-                        </li>
-                        <li>
-                            <h6>Relational Comparison (Pathfinding)</h6>
-                            <p>Within each cluster, solve the "Traveling Salesman Problem" by finding the shortest path connecting all points.</p>
-                            <code>minimize Σ ||pᵢ₊₁ - pᵢ||</code>
-                        </li>
-                        <li>
-                            <h6>Adaptive Anticipation (Forecasting)</h6>
-                            <p>Project future traffic patterns and potential delays based on real-time data for predictive re-routing.</p>
-                            <code>ƒ(V_traffic) -> V_future</code>
-                        </li>
-                        <li>
-                            <h6>Creative Synthesis (Scheduling)</h6>
-                            <p>Synthesize all data—clusters, paths, and predictions—into a single, optimized master schedule.</p>
-                            <code>blend(clusters, paths, ƒ(V)) -> Schedule</code>
-                        </li>
-                    </ul>
-                </div>
+              {proposedSummation && (
+                  <div style={{marginTop: '1rem'}}>
+                      <h4>Proposed Mathematical Summation</h4>
+                        {proposedSummation.summation.map((step, index) => (
+                            <div key={index} style={{ border: '2px solid #ddd', padding: '1rem', marginBottom: '1rem' }}>
+                                <p><strong>Step {index + 1}: {step.title}</strong></p>
+                                <p>{step.description}</p>
+                                <code>{step.formula}</code>
+                            </div>
+                        ))}
+                      <button onClick={handleSaveAlgorithm} disabled={isSendingMessage} style={{width: '100%'}}>
+                          {isSendingMessage ? 'Saving...' : 'Save Proposed Algorithm'}
+                      </button>
+                  </div>
               )}
           </div>
         </div>
@@ -500,5 +472,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    

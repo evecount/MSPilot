@@ -1,7 +1,11 @@
+
 'use server';
 
 /**
  * @fileOverview A flow that uses generative AI to classify a user-defined algorithm step and map it to one of the core MS Pilot algorithms.
+ *
+ * This flow is now deprecated in favor of `propose-summation.ts`, but is kept for potential future use or reference.
+ * The new 'Human-led' workflow involves the AI proposing the entire summation, not just classifying individual steps.
  *
  * - classifyAlgorithmStep - A function that handles the classification.
  * - ClassifyAlgorithmStepInput - The input type for the function.
@@ -9,7 +13,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
 const ClassifyAlgorithmStepInputSchema = z.object({
