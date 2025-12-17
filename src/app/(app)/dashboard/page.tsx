@@ -144,7 +144,7 @@ export default function DashboardPage() {
     <div>
       <h1>MS Pilot: Deconstructing Complexity</h1>
       <p>
-        Iconic companies can be seen as complex systems built from simple algorithms. This is your invitation to build. Spin the wheel to begin our collaboration.
+        The spinner is the primary interface for our collaborative process. When you spin the wheel, you provide a seed concept. I will generate an opening question, and our subsequent conversation will be used to build a real-time knowledge graph. You are not just a user; you are a mentor teaching the AI. Let's begin.
       </p>
       
       <div style={{ padding: '2rem 0', textAlign: 'center' }}>
