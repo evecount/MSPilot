@@ -107,7 +107,7 @@ export default function DashboardPage() {
 
     useEffect(() => {
         scrollToBottom()
-    }, [activeConversation?.messages]);
+    }, [activeConversation?.messages, isSendingMessage]);
 
     const spinnerTopics = [
         ...staticTopics,
@@ -241,23 +241,17 @@ export default function DashboardPage() {
         if (!message.trim() || !activeConversation || isSendingMessage || activeConversation.isComplete) return;
 
         const userMessage: ConversationMessage = { role: 'user', content: message };
-        const updatedConversation = {
-            ...activeConversation,
-            messages: [...activeConversation.messages, userMessage],
-            isComplete: true, 
-        };
-
-        setActiveConversation(updatedConversation);
+        setActiveConversation(prev => prev ? { ...prev, messages: [...prev.messages, userMessage], isComplete: true } : null);
         setMessage('');
         setIsSendingMessage(true);
 
         try {
-            const history = {
-                topic: updatedConversation.topic,
-                messages: updatedConversation.messages,
+            const currentConversation = {
+                topic: activeConversation.topic,
+                messages: [...activeConversation.messages, userMessage],
             };
 
-            const synthesizedAlgorithm = await serendipityEngine({ history: JSON.stringify(history) });
+            const synthesizedAlgorithm = await serendipityEngine({ history: JSON.stringify(currentConversation) });
 
              const newSolution: AlgorithmicSolution = {
                 id: new Date().toISOString(),
@@ -265,7 +259,7 @@ export default function DashboardPage() {
                 title: synthesizedAlgorithm.title,
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm,
-                sourceHistory: history,
+                sourceHistory: currentConversation,
             };
 
             const result = await saveAlgorithm(newSolution);
@@ -358,6 +352,22 @@ export default function DashboardPage() {
                               </div>
                           </div>
                       ))}
+                      {isSendingMessage && (
+                           <div style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
+                              <div style={{
+                                  padding: '0.5rem 1rem',
+                                  border: '2px solid #444',
+                                  borderRadius: '5px',
+                                  backgroundColor: '#333',
+                                  float: 'left',
+                                  maxWidth: '80%',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                              }}>
+                                  <Loader2 className="animate-spin" style={{marginRight: '0.5rem'}} /> Synthesizing...
+                              </div>
+                          </div>
+                      )}
                       <div ref={messagesEndRef} />
                   </div>
                   <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
