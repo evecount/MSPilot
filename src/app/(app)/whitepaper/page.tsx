@@ -34,10 +34,17 @@ function Markdown({ content }: { content: string }) {
   const lines = content.split('\n');
   
   const processLine = (line: string) => {
-    const parts = line.split(/(\*\*.*?\*\*)/g);
+    // This regex handles **bold**, *italic*, _italic_, and `code`
+    const parts = line.split(/(\*\*.*?\*\*|\*.*?\*|_.*?_|`.*?`)/g);
     return parts.map((part, index) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return <strong key={index}>{part.slice(2, -2)}</strong>;
+      }
+      if ((part.startsWith('*') && part.endsWith('*')) || (part.startsWith('_') && part.endsWith('_'))) {
+        return <em key={index}>{part.slice(1, -1)}</em>;
+      }
+      if (part.startsWith('`') && part.endsWith('`')) {
+        return <code key={index} style={{ backgroundColor: '#e0e0e0', padding: '0.2em 0.4em', borderRadius: '3px' }}>{part.slice(1, -1)}</code>;
       }
       return part;
     });
