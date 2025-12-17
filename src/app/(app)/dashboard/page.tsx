@@ -143,36 +143,72 @@ export default function DashboardPage() {
   return (
     <div>
       <h1>MS Pilot: Deconstructing Complexity</h1>
-      <p>
-        The spinner is the primary interface for our collaborative process. When you spin the wheel, you provide a seed concept. I will generate an opening question, and our subsequent conversation will be used to build a real-time knowledge graph. You are not just a user; you are a mentor teaching the AI. Let's begin.
-      </p>
       
-      <div style={{ padding: '2rem 0', textAlign: 'center' }}>
-          <button
-              onMouseDown={handleSpinStart}
-              onMouseUp={handleSpinEnd}
-              onMouseLeave={isSpinning ? handleSpinEnd : undefined}
-              onTouchStart={handleSpinStart}
-              onTouchEnd={handleSpinEnd}
-              disabled={isLoading}
-              style={{
-                  height: '150px',
-                  width: '150px',
-                  borderRadius: '50%',
-                  border: '2px outset #000',
-                  backgroundColor: '#000',
-                  color: '#f0f0f0',
-                  cursor: 'pointer'
-              }}
-          >
-              {isLoading ? (
-                  "Loading..."
-              ) : isSpinning || spinningTopic ? (
-                   <span>{spinningTopic}</span>
-              ) : (
-                  <span>Hold to Spin</span>
-              )}
-          </button>
+      <div className="brutalist-grid brutalist-grid-2-col">
+        <div style={{ border: '2px solid #000', padding: '1rem' }}>
+          <h3>Begin Here</h3>
+          <p>
+            The spinner is the primary interface for our collaborative process. When you spin the wheel, you provide a seed concept. I will generate an opening question, and our subsequent conversation will be used to build a real-time knowledge graph. You are not just a user; you are a mentor teaching the AI. Let's begin.
+          </p>
+          <div style={{ padding: '2rem 0', textAlign: 'center' }}>
+              <button
+                  onMouseDown={handleSpinStart}
+                  onMouseUp={handleSpinEnd}
+                  onMouseLeave={isSpinning ? handleSpinEnd : undefined}
+                  onTouchStart={handleSpinStart}
+                  onTouchEnd={handleSpinEnd}
+                  disabled={isLoading}
+                  style={{
+                      height: '150px',
+                      width: '150px',
+                      borderRadius: '50%',
+                      border: '2px outset #000',
+                      backgroundColor: '#000',
+                      color: '#f0f0f0',
+                      cursor: 'pointer'
+                  }}
+              >
+                  {isLoading ? (
+                      "Loading..."
+                  ) : isSpinning || spinningTopic ? (
+                      <span>{spinningTopic}</span>
+                  ) : (
+                      <span>Hold to Spin</span>
+                  )}
+              </button>
+          </div>
+        </div>
+
+        <div style={{ border: '2px solid #000', padding: '1rem' }}>
+            <h3>Example: A Synthesized Algorithm</h3>
+            <p>This is an example of what we can build. This algorithm designs efficient delivery routes by combining our core modes of reasoning.</p>
+            <h4>Dynamic Route Optimization</h4>
+            <p>For companies like DHL, this algorithm minimizes travel distance and time while ensuring timely deliveries.</p>
+            
+            <h5>Mathematical Summation</h5>
+            <ul>
+                <li>
+                    <h6>Scalar Interaction (Clustering)</h6>
+                    <p>Group delivery points into geographically dense clusters based on their vector proximity.</p>
+                    <code>Σ(c₁...cₙ) -> Cluster</code>
+                </li>
+                <li>
+                    <h6>Relational Comparison (Pathfinding)</h6>
+                    <p>Within each cluster, solve the "Traveling Salesman Problem" by finding the shortest path connecting all points.</p>
+                    <code>minimize Σ ||pᵢ₊₁ - pᵢ||</code>
+                </li>
+                <li>
+                    <h6>Adaptive Anticipation (Forecasting)</h6>
+                    <p>Project future traffic patterns and potential delays based on real-time data for predictive re-routing.</p>
+                    <code>ƒ(V_traffic) -> V_future</code>
+                </li>
+                <li>
+                    <h6>Creative Synthesis (Scheduling)</h6>
+                    <p>Synthesize all data—clusters, paths, and predictions—into a single, optimized master schedule.</p>
+                    <code>blend(clusters, paths, ƒ(V)) -> Schedule</code>
+                </li>
+            </ul>
+        </div>
       </div>
 
       {activeConversation && (
@@ -207,37 +243,6 @@ export default function DashboardPage() {
             </div>
       )}
         
-      <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
-          <h3>TL;DR: A Synthesized Algorithm</h3>
-          <p>This is an example of what we can build. This algorithm designs efficient delivery routes by combining our core modes of reasoning.</p>
-          <h4>Dynamic Route Optimization</h4>
-          <p>For companies like DHL, this algorithm minimizes travel distance and time while ensuring timely deliveries.</p>
-          
-          <h5>Mathematical Summation</h5>
-          <ul>
-              <li>
-                  <h6>Scalar Interaction (Clustering)</h6>
-                  <p>Group delivery points into geographically dense clusters based on their vector proximity.</p>
-                  <code>Σ(c₁...cₙ) -> Cluster</code>
-              </li>
-              <li>
-                  <h6>Relational Comparison (Pathfinding)</h6>
-                  <p>Within each cluster, solve the "Traveling Salesman Problem" by finding the shortest path connecting all points.</p>
-                  <code>minimize Σ ||pᵢ₊₁ - pᵢ||</code>
-              </li>
-              <li>
-                  <h6>Adaptive Anticipation (Forecasting)</h6>
-                  <p>Project future traffic patterns and potential delays based on real-time data for predictive re-routing.</p>
-                  <code>ƒ(V_traffic) -> V_future</code>
-              </li>
-              <li>
-                  <h6>Creative Synthesis (Scheduling)</h6>
-                  <p>Synthesize all data—clusters, paths, and predictions—into a single, optimized master schedule.</p>
-                  <code>blend(clusters, paths, ƒ(V)) -> Schedule</code>
-              </li>
-          </ul>
-      </div>
-
       <div style={{ border: '2px solid #000', padding: '1rem', marginTop: '1rem' }}>
         <h3>How to Use MS Pilot</h3>
         <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
