@@ -1,26 +1,10 @@
-
 "use client";
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2 } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
 import { comparativeAnalysis, type ComparativeAnalysisOutput } from "@/ai/flows/comparative-analysis";
-
 
 const formSchema = z.object({
   concept: z.string().min(3, { message: "Please enter a concept." }),
@@ -29,7 +13,6 @@ const formSchema = z.object({
 export default function ParadoxicalInquiryClient() {
   const [result, setResult] = useState<ComparativeAnalysisOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -42,8 +25,6 @@ export default function ParadoxicalInquiryClient() {
     setIsLoading(true);
     setResult(null);
     try {
-      // For this tool, we are reusing the comparativeAnalysis flow.
-      // We will ask it to compare the concept with its direct opposite.
       const output = await comparativeAnalysis({
         conceptA: values.concept,
         conceptB: `The exact opposite of: ${values.concept}`
@@ -51,88 +32,50 @@ export default function ParadoxicalInquiryClient() {
       setResult(output);
     } catch (error) {
       console.error(error);
-      toast({
-        title: "An error occurred.",
-        description: "Failed to get analysis. Please try again.",
-        variant: "destructive",
-      });
+      alert("An error occurred. Failed to get analysis. Please try again.");
     } finally {
       setIsLoading(false);
     }
   }
 
   return (
-    <Card className="h-full">
-        <CardHeader>
-            <CardTitle>Deconstruction Tool</CardTitle>
-            <CardDescription>Enter a concept to find the paradox within.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-            <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField
-                    control={form.control}
-                    name="concept"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormControl>
-                        <Textarea
-                            placeholder="e.g., 'Creative Freedom'"
-                            className="min-h-[100px] resize-none"
-                            {...field}
-                        />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-                <Button type="submit" disabled={isLoading} className="w-full">
-                    {isLoading ? (
-                    <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Deconstructing...
-                    </>
-                    ) : (
-                    <>
-                        <Wand2 className="mr-2 h-4 w-4" />
-                        Find The Paradox
-                    </>
-                    )}
-                </Button>
-                </form>
-            </Form>
-      
-            {result && (
-                <div className="animate-fade-in space-y-4 pt-4 border-t">
-                    <div className="space-y-2">
-                        <h3 className="font-semibold">Paradox Found</h3>
-                        <p className="text-sm text-muted-foreground">The core tension within <span className="font-semibold text-foreground">"{form.getValues('concept')}"</span> can be seen as a relationship between these two opposing poles:</p>
+    <div style={{border: '1px solid #ccc', padding: '1rem', height: '100%'}}>
+        <h3>Deconstruction Tool</h3>
+        <p>Enter a concept to find the paradox within.</p>
+        <form onSubmit={form.handleSubmit(onSubmit)} style={{marginTop: '1rem'}}>
+            <textarea
+                placeholder="e.g., 'Creative Freedom'"
+                style={{minHeight: '100px', width: '100%', marginBottom: '1rem'}}
+                {...form.register("concept")}
+            />
+             {form.formState.errors.concept && <p style={{color: 'red'}}>{form.formState.errors.concept.message}</p>}
+            <button type="submit" disabled={isLoading} style={{width: '100%'}}>
+                {isLoading ? "Deconstructing..." : "Find The Paradox"}
+            </button>
+        </form>
+  
+        {result && (
+            <div style={{marginTop: '2rem', borderTop: '1px solid #ccc', paddingTop: '1rem'}}>
+                <div>
+                    <h4>Paradox Found</h4>
+                    <p>The core tension within "{form.getValues('concept')}" can be seen as a relationship between these two opposing poles:</p>
+                </div>
+                <div style={{marginTop: '1rem'}}>
+                    <div style={{border: '1px solid #eee', padding: '0.5rem', marginBottom: '0.5rem'}}>
+                        <h5>Pole A</h5>
+                        <p>{result.conceptA}</p>
                     </div>
-                    <div className="grid grid-cols-1 gap-4">
-                        <Card className="p-4 bg-muted/50">
-                            <CardHeader className="p-0">
-                                <CardTitle className="text-base font-semibold">Pole A</CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0 pt-1">
-                                <p className="text-sm text-muted-foreground">{result.conceptA}</p>
-                            </CardContent>
-                        </Card>
-                        <Card className="p-4 bg-muted/50">
-                             <CardHeader className="p-0">
-                                <CardTitle className="text-base font-semibold">Pole B</CardTitle>
-                            </CardHeader>
-                            <CardContent className="p-0 pt-1">
-                                <p className="text-sm text-muted-foreground">{result.conceptB}</p>
-                            </CardContent>
-                        </Card>
-                    </div>
-                    <div>
-                    <h3 className="font-semibold">Explanation of the Paradox</h3>
-                    <p className="text-muted-foreground text-sm whitespace-pre-wrap">{result.explanation}</p>
+                    <div style={{border: '1px solid #eee', padding: '0.5rem'}}>
+                         <h5>Pole B</h5>
+                        <p>{result.conceptB}</p>
                     </div>
                 </div>
-            )}
-        </CardContent>
-    </Card>
+                <div style={{marginTop: '1rem'}}>
+                <h4>Explanation of the Paradox</h4>
+                <p>{result.explanation}</p>
+                </div>
+            </div>
+        )}
+    </div>
   );
 }

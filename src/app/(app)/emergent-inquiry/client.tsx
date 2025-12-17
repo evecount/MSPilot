@@ -1,30 +1,11 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Wand2, History, Trash2, Bot, User, Send, FileText } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
 import { emergentInquiry, type EmergentInquiryOutput } from "@/ai/flows/emergent-inquiry";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const formSchema = z.object({
   topic: z.string().min(10, {
@@ -56,7 +37,6 @@ export default function EmergentInquiryClient() {
   const [activeInquiry, setActiveInquiry] = useState<ActiveInquiry | null>(null);
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
@@ -90,10 +70,7 @@ export default function EmergentInquiryClient() {
     setActiveInquiry(null);
     form.reset();
     localStorage.removeItem("emergentInquiryHistory");
-    toast({
-      title: "History Cleared",
-      description: "Your emergent inquiry history has been cleared.",
-    });
+    alert("History Cleared");
     setIsHistoryOpen(false);
   }
   
@@ -119,11 +96,7 @@ export default function EmergentInquiryClient() {
       saveToHistory(newInquiry);
     } catch (error) {
       console.error(error);
-      toast({
-        title: "An error occurred.",
-        description: "Failed to generate questions. Please try again.",
-        variant: "destructive",
-      });
+      alert("An error occurred. Failed to generate questions. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -162,156 +135,93 @@ export default function EmergentInquiryClient() {
 
   return (
     <>
-      <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-medium">
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem'}}>
+            <h3>
                 {activeInquiry ? "Current Inquiry" : "Start a New Inquiry"}
             </h3>
-            <Sheet open={isHistoryOpen} onOpenChange={setIsHistoryOpen}>
-                <SheetTrigger asChild>
-                    <Button variant="outline" size="sm">
-                        <History className="mr-2 h-4 w-4" />
-                        View History
-                    </Button>
-                </SheetTrigger>
-                <SheetContent>
-                    <SheetHeader>
-                        <SheetTitle>Inquiry History</SheetTitle>
-                    </SheetHeader>
-                    <div className="py-4">
-                        {history.length > 0 ? (
-                            <div className="space-y-2">
-                                <Button variant="outline" size="sm" className="w-full" onClick={clearHistory}>
-                                    <Trash2 className="mr-2 h-4 w-4" />
-                                    Clear History
-                                </Button>
-                                {history.map((item) => (
-                                <div key={item.id} className="p-2 border rounded-md hover:bg-muted cursor-pointer" onClick={() => loadFromHistory(item)}>
-                                    <p className="font-medium text-sm truncate">{item.topic}</p>
-                                    <p className="text-xs text-muted-foreground">{item.timestamp}</p>
-                                </div>
-                                ))}
+            <button onClick={() => setIsHistoryOpen(!isHistoryOpen)}>View History</button>
+            {isHistoryOpen && (
+                <div style={{position: 'fixed', top: 0, right: 0, width: '300px', height: '100%', background: 'white', borderLeft: '1px solid #ccc', padding: '1rem', overflowY: 'auto'}}>
+                    <h3>Inquiry History</h3>
+                    <button onClick={() => setIsHistoryOpen(false)}>Close</button>
+                     {history.length > 0 ? (
+                        <div>
+                            <button onClick={clearHistory}>Clear History</button>
+                            {history.map((item) => (
+                            <div key={item.id} style={{border: '1px solid #ddd', padding: '0.5rem', margin: '0.5rem 0', cursor: 'pointer'}} onClick={() => loadFromHistory(item)}>
+                                <p><strong>{item.topic}</strong></p>
+                                <p>{item.timestamp}</p>
                             </div>
-                        ) : (
-                            <p className="text-sm text-muted-foreground text-center py-8">No history yet.</p>
-                        )}
-                    </div>
-                </SheetContent>
-            </Sheet>
+                            ))}
+                        </div>
+                    ) : (
+                        <p>No history yet.</p>
+                    )}
+                </div>
+            )}
         </div>
         {!activeInquiry ? (
-              <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                      <FormField
-                      control={form.control}
-                      name="topic"
-                      render={({ field }) => (
-                          <FormItem>
-                          <FormControl>
-                              <Textarea
-                                  placeholder="For example: 'The history of artificial intelligence...'"
-                                  className="min-h-[150px] resize-none"
-                                  {...field}
-                              />
-                          </FormControl>
-                          <FormMessage />
-                          </FormItem>
-                      )}
-                      />
-                      <Button type="submit" disabled={isLoading} className="w-full">
-                      {isLoading ? (
-                          <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Generating Questions...</>
-                      ) : (
-                          <><Wand2 className="mr-2 h-4 w-4" />Start Inquiry</>
-                      )}
-                      </Button>
-                  </form>
-              </Form>
+              <form onSubmit={form.handleSubmit(onSubmit)}>
+                <textarea
+                    placeholder="For example: 'The history of artificial intelligence...'"
+                    style={{minHeight: '150px', width: '100%', margin: '1rem 0'}}
+                    {...form.register("topic")}
+                />
+                {form.formState.errors.topic && <p style={{color: 'red'}}>{form.formState.errors.topic.message}</p>}
+                <button type="submit" disabled={isLoading} style={{width: '100%'}}>
+                  {isLoading ? "Generating Questions..." : "Start Inquiry"}
+                </button>
+              </form>
         ) : (
-            <div className="space-y-6">
-                <Card className="bg-muted/50">
-                    <CardHeader>
-                         <CardTitle className="font-headline text-lg">Current Topic</CardTitle>
-                         <CardDescription>{activeInquiry.topic}</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                         <Button onClick={startNewInquiry} variant="outline" size="sm" className="w-full">
-                            Start a New Inquiry
-                        </Button>
-                    </CardContent>
-                </Card>
+            <div>
+                <div style={{border: '1px solid #ccc', padding: '1rem', marginBottom: '1rem'}}>
+                     <h4>Current Topic</h4>
+                     <p>{activeInquiry.topic}</p>
+                     <button onClick={startNewInquiry}>
+                        Start a New Inquiry
+                    </button>
+                </div>
 
-                 <Card>
-                    <CardHeader>
-                        <CardTitle className="font-headline text-lg">My Questions</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <ul className="list-decimal list-inside space-y-2 text-sm text-muted-foreground">
-                            {activeInquiry.questions.map((q, i) => <li key={i}>{q}</li>)}
-                        </ul>
-                    </CardContent>
-                </Card>
+                 <div style={{border: '1px solid #ccc', padding: '1rem', marginBottom: '1rem'}}>
+                    <h4>My Questions</h4>
+                    <ol>
+                        {activeInquiry.questions.map((q, i) => <li key={i}>{q}</li>)}
+                    </ol>
+                </div>
                 
-                <Card className="flex flex-col h-[600px]">
-                    <CardHeader>
-                        <CardTitle className="font-headline text-lg">Knowledge-Building Dialogue</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-grow flex flex-col h-0">
-                        <ScrollArea className="flex-grow pr-4 -mr-4 h-0">
-                            {activeInquiry.conversation.length === 0 && (
-                                 <div className="flex h-full items-center justify-center text-muted-foreground text-center p-8">
-                                    Answer my questions here to build our knowledge base.
-                                </div>
-                            )}
-                            <div className="space-y-4">
-                            {activeInquiry.conversation.map((message, index) => (
-                                <div
+                <div style={{border: '1px solid #ccc', padding: '1rem', height: '600px', display: 'flex', flexDirection: 'column'}}>
+                    <h4>Knowledge-Building Dialogue</h4>
+                    <div style={{flexGrow: 1, overflowY: 'auto', border: '1px solid #eee', padding: '0.5rem', marginBottom: '1rem'}}>
+                        {activeInquiry.conversation.length === 0 && (
+                             <div>Answer my questions here to build our knowledge base.</div>
+                        )}
+                        {activeInquiry.conversation.map((message, index) => (
+                            <div
                                 key={index}
-                                className={cn(
-                                    "flex items-start gap-3",
-                                    message.role === "user" ? "justify-end" : ""
-                                )}
-                                >
-                                {message.role === "bot" && (
-                                        <Avatar className="h-8 w-8">
-                                        <AvatarFallback><Bot /></AvatarFallback>
-                                    </Avatar>
-                                )}
-                                <div
-                                    className={cn(
-                                    "rounded-lg px-3 py-2 max-w-[85%]",
-                                    message.role === "user"
-                                        ? "bg-primary text-primary-foreground"
-                                        : "bg-muted"
-                                    )}
-                                >
-                                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                                style={{textAlign: message.role === "user" ? "right" : "left", marginBottom: '0.5rem'}}
+                            >
+                                <div style={{display: 'inline-block', border: '1px solid #ddd', padding: '0.5rem', borderRadius: '5px', backgroundColor: message.role === 'user' ? '#dcf8c6' : '#fff'}}>
+                                    <p><strong>{message.role}:</strong> {message.content}</p>
                                 </div>
-                                {message.role === "user" && (
-                                    <Avatar className="h-8 w-8">
-                                        <AvatarFallback><User /></AvatarFallback>
-                                    </Avatar>
-                                )}
-                                </div>
-                            ))}
                             </div>
-                        </ScrollArea>
-                        <form
-                            onSubmit={handleSendMessage}
-                            className="mt-4 flex items-center gap-2 border-t pt-4"
-                        >
-                            <Input 
-                                placeholder="Answer my questions here..."
-                                value={message}
-                                onChange={(e) => setMessage(e.target.value)}
-                                className="flex-grow"
-                                disabled={!activeInquiry}
-                            />
-                            <Button type="submit" size="icon" disabled={!activeInquiry}>
-                                <Send className="h-4 w-4" />
-                            </Button>
-                        </form>
-                    </CardContent>
-                </Card>
+                        ))}
+                    </div>
+                    <form
+                        onSubmit={handleSendMessage}
+                        style={{display: 'flex', gap: '0.5rem' }}
+                    >
+                        <input 
+                            placeholder="Answer my questions here..."
+                            value={message}
+                            onChange={(e) => setMessage(e.target.value)}
+                            style={{flexGrow: 1}}
+                            disabled={!activeInquiry}
+                        />
+                        <button type="submit" disabled={!activeInquiry}>
+                            Send
+                        </button>
+                    </form>
+                </div>
             </div>
         )}
     </>
