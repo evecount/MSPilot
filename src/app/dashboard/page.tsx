@@ -8,7 +8,6 @@ import { spontaneousConversation, type SpontaneousConversationOutput } from '@/a
 import { AppSidebar } from '@/components/app-sidebar';
 import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SynthesizedAlgorithm } from '@/lib/types';
-import { serendipityEngine } from '@/ai/flows/serendipity-engine';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
 
 
@@ -149,7 +148,6 @@ export default function DashboardPage() {
                 messages: [{ role: 'bot', content: output.openingLine }],
             };
             setActiveConversation(newConversation);
-            // Save the start of the new conversation to history
             const currentHistory = JSON.parse(localStorage.getItem('msPilotConversationHistory') || '[]');
             saveHistory([newConversation, ...currentHistory]);
 
@@ -201,7 +199,6 @@ export default function DashboardPage() {
         };
 
         setActiveConversation(updatedConversation);
-        // Update history with the user's message
         const updatedHistory = conversationHistory.map(conv => conv.id === updatedConversation.id ? updatedConversation : conv);
         saveHistory(updatedHistory);
         
@@ -210,12 +207,11 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
 
         try {
-            const historyForEngine = {
-                topic: updatedConversation.topic,
-                messages: updatedConversation.messages,
-            };
-
-            const result = await serendipityEngine({ history: JSON.stringify(historyForEngine) });
+            // Use the reliable proposeSummation flow, mapping the conversation to its inputs
+            const result = await proposeSummation({
+              title: activeConversation.topic,
+              description: userMessage.content,
+            });
 
              const synthesizedAlgorithm: SynthesizedAlgorithm = {
                 problemId: result.problemId,
@@ -230,14 +226,16 @@ export default function DashboardPage() {
                 title: synthesizedAlgorithm.title,
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm,
-                sourceHistory: historyForEngine,
+                sourceHistory: {
+                    topic: activeConversation.topic,
+                    messages: updatedConversation.messages,
+                },
             };
 
             const saveResult = await saveAlgorithm(newSolution);
             if (saveResult.success && saveResult.solution) {
                 setSynthesizedSolution(saveResult.solution);
-                // Remove the successfully synthesized conversation from active view
-                setActiveConversation(null);
+                setActiveConversation(null); // Clear conversation on success
             } else {
                  throw new Error(saveResult.message || 'Failed to save algorithm.');
             }
@@ -246,7 +244,6 @@ export default function DashboardPage() {
             console.error('Failed to synthesize from conversation:', error);
             const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
             alert(`Synthesis Failed: ${errorMessage}\n\nYour conversation progress has been saved. You can try again from the history view.`);
-            // Don't clear the conversation on failure, so user can see what happened and try again from history.
             setActiveConversation(prev => prev ? {...prev } : null);
         } finally {
             setIsSendingMessage(false);
@@ -455,3 +452,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
