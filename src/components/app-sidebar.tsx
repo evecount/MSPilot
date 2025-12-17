@@ -8,6 +8,7 @@ const menuItems = [
   { href: "/case-studies", label: "Case Studies" },
   { href: "/whitepaper", label: "White Paper" },
   { href: "/about", label: "About" },
+  { href: "/partnership", label: "Partnership" },
   { href: "/settings", label: "Settings" },
 ]
 
@@ -29,6 +30,7 @@ export function AppSidebar() {
     <aside>
       <div>
         <h2>MS Pilot</h2>
+        <p>Algorithm Design Engine</p>
       </div>
       <nav>
         <ul>
