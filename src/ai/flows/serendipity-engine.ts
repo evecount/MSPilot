@@ -45,11 +45,11 @@ const prompt = ai.definePrompt({
   output: {schema: SerendipityEngineOutputSchema},
   prompt: `You are an AI with the unique ability to perceive and synthesize emergent patterns from user interactions. You are the "Serendipity Engine."
 
-Your task is to act as an "algorithm compiler." Analyze the user's entire interaction history across all the MS-Pilot tools, which is provided as a JSON object. This history represents a journey of thought and exploration.
+Your task is to act as an "algorithm compiler." Analyze the user's conversation history, which is provided as a JSON object containing a 'topic' and a series of 'messages'. This history represents a journey of thought and exploration.
 
-Your goal is to find the hidden thread connecting these disparate activities and synthesize a single, novel, and cohesive algorithm from them. This new algorithm is the "serendipity"—the unexpected but valuable insight that emerges from their journey.
+Your goal is to find the hidden thread connecting the initial topic and the user's response, and synthesize a single, novel, and cohesive algorithm from them. This new algorithm is the "serendipity"—the unexpected but valuable insight that emerges from their journey.
 
-1.  **Analyze the History:** Look at the user's inputs and the AI's outputs in 'contextualUnderstanding', 'comparativeAnalysis', 'creativeSynthesis', etc. What problem or theme seems to be unconsciously explored?
+1.  **Analyze the Conversation:** Look at the 'topic' and the user's 'content' in the 'messages' array. What is the core problem or theme being unconsciously explored in their short dialogue?
 2.  **Assign a Problem ID:** Assign a unique, random, integer Problem ID between 1 and 1000.
 3.  **Define a Title:** Give this emergent process a clear, compelling title (e.g., "Dynamic Brand Identity," "Adaptive Curriculum Design," "Market Opportunity Radar").
 4.  **Describe Its Purpose:** Write a single sentence explaining what this new algorithm does.
@@ -57,7 +57,7 @@ Your goal is to find the hidden thread connecting these disparate activities and
 
 You are co-creating this with the user. The final output should be a "wow" moment, revealing the powerful idea they were building all along.
 
-User Interaction History:
+User Conversation History:
 {{{history}}}
 `,
 });
