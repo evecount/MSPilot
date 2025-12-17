@@ -7,13 +7,16 @@ export type SummationStep = {
 };
 
 export type SynthesizedAlgorithm = {
-  algorithmName: string;
+  problemId: number;
+  title: string;
   description: string;
   summation: SummationStep[];
 };
 
 export type AlgorithmicSolution = {
-  id: string;
+  id: string; // Unique ID for the solution instance
+  problemId: number; // The ID of the problem/algorithm
+  title: string; // The title of the algorithm
   timestamp: string;
   synthesizedAlgorithm: SynthesizedAlgorithm;
   sourceHistory: any; 

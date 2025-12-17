@@ -13,10 +13,15 @@ export async function saveAlgorithm(newSolution: AlgorithmicSolution) {
     let solutions: AlgorithmicSolution[] = [];
     try {
       const data = await fs.readFile(solutionsFilePath, 'utf-8');
-      solutions = JSON.parse(data);
-    } catch (error) {
-      // If the file doesn't exist or is empty, start with an empty array
-      console.log('Solutions file not found or empty, creating a new one.');
+      if (data) {
+        solutions = JSON.parse(data);
+      }
+    } catch (error: any) {
+      // If the file doesn't exist, start with an empty array. ENOENT is 'Error NO ENTry' or 'Error NO ENTity'
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+      console.log('Solutions file not found, creating a new one.');
     }
 
     // Add the new solution to the beginning of the array

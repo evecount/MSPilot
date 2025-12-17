@@ -50,6 +50,8 @@ export default function SerendipityEnginePage() {
             
             const newSolution: AlgorithmicSolution = {
                 id: new Date().toISOString(),
+                problemId: synthesizedAlgorithm.problemId,
+                title: synthesizedAlgorithm.title,
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm,
                 sourceHistory: history,
@@ -97,7 +99,7 @@ export default function SerendipityEnginePage() {
           
           {result && (
             <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
-                <h2>{result.algorithmName}</h2>
+                <h2>Problem #{result.problemId}: {result.title}</h2>
                 <p>{result.description}</p>
                 <hr />
                 <h3>Mathematical Summation</h3>

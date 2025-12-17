@@ -25,7 +25,8 @@ const SummationStepSchema = z.object({
 });
 
 const SerendipityEngineOutputSchema = z.object({
-  algorithmName: z.string().describe("A compelling, descriptive name for the newly synthesized algorithm."),
+  problemId: z.number().describe("A unique numeric identifier for this problem/solution, like 45, 101, etc."),
+  title: z.string().describe("A compelling, descriptive title for the newly synthesized algorithm/problem."),
   description: z.string().describe("A brief, one-sentence description of what this new algorithm does."),
   summation: z.array(SummationStepSchema).describe("The step-by-step breakdown of the algorithm, with each step referencing a core MS Pilot algorithm."),
 });
@@ -49,9 +50,10 @@ Your task is to act as an "algorithm compiler." Analyze the user's entire intera
 Your goal is to find the hidden thread connecting these disparate activities and synthesize a single, novel, and cohesive algorithm from them. This new algorithm is the "serendipity"—the unexpected but valuable insight that emerges from their journey.
 
 1.  **Analyze the History:** Look at the user's inputs and the AI's outputs in 'contextualUnderstanding', 'comparativeAnalysis', 'creativeSynthesis', etc. What problem or theme seems to be unconsciously explored?
-2.  **Define a New Algorithm:** Give this emergent process a clear, compelling name (e.g., "Dynamic Brand Identity," "Adaptive Curriculum Design," "Market Opportunity Radar").
-3.  **Describe Its Purpose:** Write a single sentence explaining what this new algorithm does.
-4.  **Create the Mathematical Summation:** Deconstruct this new algorithm into a series of steps. Each step MUST map directly to one of the core MS-Pilot algorithms (Dimensional, Comparative, Adaptive, Creative, Emergent). For each step, provide the icon name, title, a brief description, and the corresponding mathematical formula. The final output should feel like one of the case studies—a complete, well-defined process.
+2.  **Assign a Problem ID:** Assign a unique, random, integer Problem ID between 1 and 1000.
+3.  **Define a Title:** Give this emergent process a clear, compelling title (e.g., "Dynamic Brand Identity," "Adaptive Curriculum Design," "Market Opportunity Radar").
+4.  **Describe Its Purpose:** Write a single sentence explaining what this new algorithm does.
+5.  **Create the Mathematical Summation:** Deconstruct this new algorithm into a series of steps. Each step MUST map directly to one of the core MS-Pilot algorithms (Dimensional, Comparative, Adaptive, Creative, Emergent). For each step, provide the icon name, title, a brief description, and the corresponding mathematical formula. The final output should feel like one of the case studies—a complete, well-defined process.
 
 You are co-creating this with the user. The final output should be a "wow" moment, revealing the powerful idea they were building all along.
 
