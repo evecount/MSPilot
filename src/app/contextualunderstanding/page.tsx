@@ -1,5 +1,5 @@
 import ContextualUnderstandingClient from "./client";
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar } from "@/components/AppSidebar";
 
 export default function ContextualUnderstandingPage() {
   return (

@@ -1,7 +1,7 @@
 'use client';
 import AdaptiveAnticipationClient from "./client";
 import { useState, useCallback } from "react";
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar } from "@/components/AppSidebar";
 
 type Message = {
   role: "user" | "bot";

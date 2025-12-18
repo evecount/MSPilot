@@ -1,4 +1,4 @@
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar } from "@/components/AppSidebar";
 
 // This page had a theme toggler which is no longer relevant in the '1995' style.
 // It can be removed from the sidebar. For now, it will be a simple page.

@@ -1,6 +1,6 @@
 import { promises as fs } from 'fs';
 import path from 'path';
-import { AppSidebar } from '@/components/app-sidebar';
+import { AppSidebar } from '@/components/AppSidebar';
 
 const caseStudies = [
     {
@@ -154,8 +154,7 @@ async function getWhitepaperContent() {
         return fileContent;
     } catch (error) {
         console.error("Error reading whitepaper:", error);
-        // Explicitly return a user-facing error message instead of letting the error propagate.
-        return "Error: Could not load the whitepaper. The file might be missing or there was a server error.";
+        return "Error: Could not load the whitepaper content. The file may be missing or unreadable.";
     }
 }
 
