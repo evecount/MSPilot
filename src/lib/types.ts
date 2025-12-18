@@ -1,5 +1,4 @@
 export type SummationStep = {
-  icon: string;
   title: string;
   description: string;
   formula: string;

@@ -20,7 +20,6 @@ const ProposeSummationInputSchema = z.object({
 export type ProposeSummationInput = z.infer<typeof ProposeSummationInputSchema>;
 
 const SummationStepSchema = z.object({
-    icon: z.enum(CORE_ALGORITHMS.map(a => a.icon) as [string, ...string[]]).describe("The lucide-react icon name that best represents the core MS Pilot algorithm for this step."),
     title: z.string().describe("The title of this step in the algorithm, referencing one of the core MS Pilot algorithms (e.g., 'Concept Definition', 'Relational Measurement')."),
     description: z.string().describe("A brief description of what this step does."),
     formula: z.string().describe("The mathematical formula representing this step (e.g., 'C -> Rⁿ', 'cos(u, v)')."),
@@ -46,11 +45,11 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI expert in the MS Pilot algorithmic framework. Your task is to take a user's high-level problem description and deconstruct it into a formal 'Mathematical Summation' using the core MS Pilot algorithms.
 
   Core Algorithms:
-  ${CORE_ALGORITHMS.map(a => `- ${a.title} (${a.icon}): ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
+  ${CORE_ALGORITHMS.map(a => `- ${a.title}: ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
 
   Analyze the user's problem below. Propose a series of steps (a summation) that would solve this problem. For each step, you must:
   1. Choose the most appropriate core MS Pilot algorithm.
-  2. Provide the corresponding icon, title, a clear description of the step, and the formal mathematical formula.
+  2. Provide the title, a clear description of the step, and the formal mathematical formula.
   3. Assign a random, unique Problem ID between 1 and 1000.
 
   The final output should be a complete, well-defined process that translates the user's intent into a structured algorithm.

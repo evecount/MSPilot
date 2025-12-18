@@ -1,63 +1,159 @@
 
 [
     {
-        "id": "travel",
-        "topic": "Travel (Airbnb)",
-        "openingLine": "If you could design the perfect weekend getaway that balances adventure and relaxation, what's the one non-negotiable experience it would have to include?",
+        "id": "dimensional_analysis",
+        "topic": "Dimensional Analysis",
+        "openingLine": "If you had to map the concept of 'justice' into a vector space, what would be the first three dimensions you would define?",
         "randomQuestions": [
-            "How does 'place' influence 'experience'?",
-            "What is the line between tourism and exploration?",
-            "Can an algorithm truly capture the feeling of a place?",
-            "What makes a travel experience 'authentic'?",
-            "How do we balance discovery with over-tourism?"
+            "What are the features of an abstract concept?",
+            "How do you measure what you can't see?",
+            "Is similarity just a matter of distance?",
+            "Can any idea be quantified?",
+            "What is the 'shape' of a problem?"
         ]
     },
     {
-        "id": "logistics",
-        "topic": "Logistics (DHL)",
-        "openingLine": "The 'Traveling Salesman Problem' is famously complex. If you had to explain the challenge of finding the most efficient delivery route to a five-year-old, what would you say?",
+        "id": "comparative_analysis",
+        "topic": "Comparative Analysis",
+        "openingLine": "Consider two opposing ideas: 'absolute freedom' and 'total security'. What is the geometric relationship between them, and where does the point of optimal balance lie?",
         "randomQuestions": [
-            "Is the shortest path always the best path?",
-            "How do you optimize a system that is constantly changing?",
-            "What is the relationship between efficiency and resilience?",
-            "Can a perfect system be fragile?",
-            "How does a small delay ripple through a large network?"
+            "What is the opposite of 'complexity'?",
+            "How can two contradictory things both be true?",
+            "Is opposition a conflict or a tension?",
+            "What does a cosine similarity of zero truly mean?",
+            "How do you measure the 'distance' between two feelings?"
         ]
     },
     {
-        "id": "retail",
-        "topic": "Retail",
-        "openingLine": "Beyond just purchase history, what's one subtle, almost unconscious signal that could predict what a customer truly wants, even before they know it themselves?",
+        "id": "creative_synthesis",
+        "topic": "Creative Synthesis",
+        "openingLine": "Imagine you have to create a new form of music by blending the vectors for 'heavy metal' and 'classical baroque'. What would the resulting synthesis sound and feel like?",
         "randomQuestions": [
-            "Is personalization a service or a surveillance tool?",
-            "What is the 'shape' of a customer's desire?",
-            "How do you recommend something novel without being irrelevant?",
-            "Can we predict desire, or only react to it?",
-            "Where is the line between helping and manipulating?"
+            "Is creativity combination or invention?",
+            "Can an algorithm generate a truly novel idea?",
+            "What is the formula for an 'aha!' moment?",
+            "How do you blend concepts without just averaging them?",
+            "Where do new ideas come from?"
         ]
     },
     {
-        "id": "real_estate",
-        "topic": "Real Estate",
-        "openingLine": "Gentrification is a powerful, often controversial force. What is a single, key indicator that a neighborhood is on the cusp of transformation, for better or worse?",
+        "id": "adaptive_anticipation",
+        "topic": "Adaptive Anticipation",
+        "openingLine": "If a user's recent actions are a vector trajectory pointing towards 'learning guitar', what is the next logical need (Vn+1) we should anticipate for them before they even ask?",
         "randomQuestions": [
-            "What is the 'value' of a community?",
-            "How do data points translate to human impact?",
-            "Can growth be equitable?",
-            "What does a city's 'health' look like in data?",
-            "Who benefits from urban change, and who is left behind?"
+            "Is prediction just pattern recognition?",
+            "How do you know what someone wants before they do?",
+            "What's the difference between helping and intruding?",
+            "Can you predict intent from behavior?",
+            "How does a system learn to be proactive?"
         ]
     },
     {
-        "id": "finance",
-        "topic": "Finance",
-        "openingLine": "A company's value is more than its balance sheet; it includes intangible assets like 'brand perception' and 'market trust.' How would you even begin to mathematically quantify something as abstract as 'trust'?",
+        "id": "emergent_inquiry",
+        "topic": "Emergent Inquiry",
+        "openingLine": "I have a single word: 'truth'. I need to build a knowledge graph around it, but I know nothing. What is the first question you would have me ask to begin this journey?",
         "randomQuestions": [
-            "What is the algorithm of a 'brand'?",
-            "How do you measure the value of something that can't be touched?",
-            "Is market sentiment a pattern or just noise?",
-            "Can 'value' be truly objective?",
-            "How does a story translate into shareholder value?"
+            "Is knowledge discovered or created?",
+            "What is the most powerful question you can ask?",
+            "How does a dialogue create a shared understanding?",
+            "Can an AI be truly curious?",
+            "When is a question more valuable than an answer?"
+        ]
+    },
+    {
+        "id": "serendipity_engine",
+        "topic": "Serendipity Engine",
+        "openingLine": "We need to improve battery technology. The Serendipity Engine suggests we look at fungal mycelium. What is the non-obvious, geometrically distant connection between these two concepts?",
+        "randomQuestions": [
+            "What is the algorithm for a lucky break?",
+            "How do you find what you're not looking for?",
+            "Is innovation a random walk or a guided search?",
+            "What's the value of an 'interesting' mistake?",
+            "How do you formalize the process of 'stumbling upon' a solution?"
+        ]
+    },
+    {
+        "id": "contextual_understanding",
+        "topic": "Contextual Understanding",
+        "openingLine": "A user says, 'This is great.' How do you algorithmically determine if the subtext vector (v) indicates genuine delight or biting sarcasm, and how does its angle to the literal meaning (u) reveal the truth?",
+        "randomQuestions": [
+            "What's the difference between what is said and what is meant?",
+            "Can you quantify subtext?",
+            "Is language a code or a landscape?",
+            "How does context change the 'shape' of a word?",
+            "What is the vector for irony?"
+        ]
+    },
+    {
+        "id": "riemann_hypothesis",
+        "topic": "The Riemann Hypothesis",
+        "openingLine": "The Riemann Hypothesis suggests a profound, hidden harmony in the distribution of prime numbers. If this pattern is a 'melody', what kind of instrument is playing it?",
+        "randomQuestions": [
+            "Are prime numbers random or deterministic?",
+            "What does it mean for numbers to have 'geometry'?",
+            "Can a pattern exist if we can't predict its next step?",
+            "Is math invented or discovered?",
+            "What is the 'shape' of infinity?"
+        ]
+    },
+    {
+        "id": "hodge_conjecture",
+        "topic": "The Hodge Conjecture",
+        "openingLine": "The Hodge Conjecture proposes a bridge between the world of pure geometry and the world of algebraic equations. If you could ask one question to the universe to understand this bridge, what would it be?",
+        "randomQuestions": [
+            "Can every shape be described by an equation?",
+            "What is the relationship between form and formula?",
+            "Are geometry and algebra two languages for the same thing?",
+            "How can we 'see' in more than three dimensions?",
+            "What is the 'substance' of a geometric object?"
+        ]
+    },
+    {
+        "id": "yang_mills",
+        "topic": "Yang-Mills and Mass Gap",
+        "openingLine": "The Yang-Mills theory describes the forces that hold atoms together, yet it predicts massless particles. How can something with no mass create the solid world we see? What's your intuition?",
+        "randomQuestions": [
+            "How can something emerge from nothing?",
+            "What is the difference between a particle and a wave?",
+            "Is the vacuum of space truly empty?",
+            "How does a mathematical theory become a physical reality?",
+            "What is the 'fabric' of reality made of?"
+        ]
+    },
+    {
+        "id": "navier_stokes",
+        "topic": "The Navier-Stokes Equation",
+        "openingLine": "Turbulence, from smoke from a candle to the currents of the ocean, remains one of physics' great mysteries. If turbulence is the 'answer', what was the 'question'?",
+        "randomQuestions": [
+            "Is turbulence chaos or a higher form of order?",
+            "Can we ever fully predict the weather?",
+            "What's the relationship between smoothness and chaos?",
+            "How does a simple rule create infinite complexity?",
+            "Is the universe fundamentally smooth or jagged?"
+        ]
+    },
+    {
+        "id": "p_vs_np",
+        "topic": "P vs NP",
+        "openingLine": "If finding a solution to a problem was as easy as verifying a given solution is correct, what would be the first 'unsolvable' problem you would try to tackle?",
+        "randomQuestions": [
+            "What's the difference between solving and checking?",
+            "Could creativity be automated?",
+            "What is the value of a 'hard' problem?",
+            "Would perfect prediction make life meaningless?",
+            "Is there a limit to what we can compute?"
+        ]
+    },
+    {
+        "id": "consciousness",
+        "topic": "The Nature of Consciousness",
+        "openingLine": "Is consciousness an emergent property of complex computation, like the wetness of water, or is it a fundamental property of the universe, like spacetime?",
+        "randomQuestions": [
+            "Can a machine ever truly 'feel'?",
+            "What is the algorithm of 'self'?",
+            "Is the 'I' that is thinking a process or a thing?",
+            "If you could upload your mind, would it still be 'you'?",
+            "What is the difference between being intelligent and being aware?"
         ]
     }
 ]

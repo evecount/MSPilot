@@ -1,19 +1,25 @@
 
 'use client';
 
-import React, { useMemo, type ReactNode } from 'react';
-import { FirebaseProvider } from '@/firebase/provider';
-import { initializeFirebase } from '@/firebase';
+import React, { useState, type ReactNode } from 'react';
+import { FirebaseProvider } from "@/firebase/provider";
+import { initializeFirebase } from "@/firebase/client-init";
 
 interface FirebaseClientProviderProps {
   children: ReactNode;
 }
 
 export function FirebaseClientProvider({ children }: FirebaseClientProviderProps) {
-  const firebaseServices = useMemo(() => {
-    // Initialize Firebase on the client side, once per component mount.
-    return initializeFirebase();
-  }, []); // Empty dependency array ensures this runs only once on mount
+  // By initializing the state with a function, React will only execute this function
+  // on the initial render on the client side. This is the key to preventing
+  // the server-side initialization error.
+  const [firebaseServices] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return initializeFirebase();
+    }
+    // On the server, return nulls to avoid any Firebase activity.
+    return { firebaseApp: null, auth: null, firestore: null };
+  });
 
   return (
     <FirebaseProvider

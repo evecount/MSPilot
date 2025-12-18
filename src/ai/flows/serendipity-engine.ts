@@ -19,7 +19,6 @@ const SerendipityEngineInputSchema = z.object({
 export type SerendipityEngineInput = z.infer<typeof SerendipityEngineInputSchema>;
 
 const SummationStepSchema = z.object({
-    icon: z.enum(CORE_ALGORITHMS.map(a => a.icon) as [string, ...string[]]).describe("The lucide-react icon name that represents the algorithmic step."),
     title: z.string().describe("The title of this step in the algorithm, referencing one of the core MS Pilot algorithms (e.g., 'Concept Definition', 'Relational Measurement')."),
     description: z.string().describe("A brief description of what this step does."),
     formula: z.string().describe("The mathematical formula representing this step (e.g., 'C -> Rⁿ', 'cos(u, v)')."),
@@ -59,7 +58,7 @@ To do this, you must first reason internally by asking yourself these core quest
 Based on your internal analysis of those questions, you will construct a 'Mathematical Summation' that algorithmically links the question and the answer.
 
 Core Algorithms:
-${CORE_ALGORITHMS.map(a => `- ${a.title} (${a.icon}): ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
+${CORE_ALGORITHMS.map(a => `- ${a.title}: ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
 
 1.  **Analyze Inputs:** The 'topic' is Concept A (the question). The user's response in the 'messages' is Concept B (the answer).
 2.  **Assign a Problem ID:** Assign a unique, random, integer Problem ID between 1 and 1000.
