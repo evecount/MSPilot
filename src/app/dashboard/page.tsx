@@ -328,15 +328,15 @@ export default function DashboardPage() {
                     <h3>Topic: {activeConversation.topic}</h3>
                   </div>
                   <p>Let's explore this idea together to find and solve a problem.</p>
-                  <div style={{ height: '400px', overflowY: 'auto', border: '1px solid hsl(var(--border))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: 'hsl(var(--background))' }}>
+                  <div style={{ height: '400px', overflowY: 'auto', border: '1px solid #fff', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#000', color: '#fff' }}>
                       {activeConversation.messages.map((msg, index) => (
                           <div key={index} style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
-                                  border: '1px solid hsl(var(--border))',
+                                  border: '1px solid #444',
                                   borderRadius: 'var(--radius)',
-                                  backgroundColor: msg.role === 'user' ? 'hsl(var(--primary))' : 'hsl(var(--card))',
-                                  color: msg.role === 'user' ? 'hsl(var(--primary-foreground))' : 'hsl(var(--card-foreground))',
+                                  backgroundColor: msg.role === 'user' ? '#333' : '#111',
+                                  color: '#fff',
                                   float: msg.role === 'user' ? 'right' : 'left',
                                   maxWidth: '80%',
                               }}>
@@ -348,9 +348,9 @@ export default function DashboardPage() {
                            <div style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
-                                  border: '1px solid hsl(var(--border))',
+                                  border: '1px solid #444',
                                   borderRadius: 'var(--radius)',
-                                  backgroundColor: 'hsl(var(--card))',
+                                  backgroundColor: '#111',
                                   float: 'left',
                                   maxWidth: '80%',
                                   display: 'flex',
@@ -368,7 +368,7 @@ export default function DashboardPage() {
                           placeholder={isSendingMessage ? "Synthesizing your response..." : "Type your response..."}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
-                          style={{ flex: 1 }}
+                          style={{ flex: 1, backgroundColor: '#fff', color: '#000' }}
                           disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}
                       />
                       <button type="submit" style={{marginTop: '0.5rem', width: '100%'}} disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}>
@@ -434,5 +434,7 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
 
     
