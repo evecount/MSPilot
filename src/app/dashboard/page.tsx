@@ -9,6 +9,7 @@ import { AppSidebar } from '@/components/app-sidebar';
 import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SynthesizedAlgorithm } from '@/lib/types';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
+import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
 import spinnerContent from '@/lib/spinner-content.json';
 
 
@@ -79,7 +80,7 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
         setActiveConversation(null);
         try {
-            const result = await proposeSummation({ title: humanLedTitle, description: humanLedDescription });
+            const result: ProposeSummationOutput = await proposeSummation({ title: humanLedTitle, description: humanLedDescription });
             
             const synthesizedAlgorithm: SynthesizedAlgorithm = {
                 problemId: result.problemId,
@@ -87,6 +88,7 @@ export default function DashboardPage() {
                 description: result.description,
                 summation: result.summation,
             };
+            
             const newSolution: AlgorithmicSolution = {
                 id: new Date().toISOString(),
                 problemId: result.problemId,
@@ -182,7 +184,6 @@ export default function DashboardPage() {
         if (!message.trim() || !activeConversation || isSendingMessage) return;
 
         const userMessage: ConversationMessage = { role: 'user', content: message };
-        
         const updatedConversation: ActiveConversation = {
             ...activeConversation,
             messages: [...activeConversation.messages, userMessage],
@@ -194,9 +195,13 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
 
         try {
-            const result = await proposeSummation({
-              title: updatedConversation.topic,
-              description: userMessage.content,
+             const historyPayload = {
+                topic: updatedConversation.topic,
+                messages: updatedConversation.messages,
+            };
+
+            const result: SerendipityEngineOutput = await serendipityEngine({
+              history: JSON.stringify(historyPayload),
             });
 
              const synthesizedAlgorithm: SynthesizedAlgorithm = {
@@ -212,10 +217,7 @@ export default function DashboardPage() {
                 title: synthesizedAlgorithm.title,
                 timestamp: new Date().toLocaleString(),
                 synthesizedAlgorithm,
-                sourceHistory: {
-                    topic: updatedConversation.topic,
-                    messages: updatedConversation.messages,
-                },
+                sourceHistory: historyPayload,
             };
 
             const saveResult = await saveAlgorithm(newSolution);
@@ -231,8 +233,16 @@ export default function DashboardPage() {
         } catch (error) {
             console.error('Failed to synthesize from conversation:', error);
             const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
-            alert(`Synthesis Failed: ${errorMessage}\n\nYour conversation progress has been saved. You can try again from the history view.`);
-            setActiveConversation(prev => prev ? {...prev } : null);
+            
+            // Revert UI state on failure
+            setActiveConversation(prev => {
+                if (prev) {
+                    return { ...prev, messages: prev.messages.slice(0, -1) };
+                }
+                return null;
+            });
+
+            alert(`Synthesis Failed: ${errorMessage}\n\nYour conversation progress has been saved. Please try your response again.`);
         } finally {
             setIsSendingMessage(false);
         }
@@ -419,6 +429,7 @@ export default function DashboardPage() {
                         </div>
                     )
                 })}
+                 <p>Source Topic: {typeof synthesizedSolution.sourceHistory === 'object' && synthesizedSolution.sourceHistory.topic ? synthesizedSolution.sourceHistory.topic : 'N/A'}</p>
             </div>
         )}
         
@@ -440,3 +451,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    

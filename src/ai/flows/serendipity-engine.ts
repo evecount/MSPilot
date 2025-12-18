@@ -14,7 +14,7 @@ import {z} from 'genkit';
 import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
 const SerendipityEngineInputSchema = z.object({
-  history: z.string().describe("The user's conversation, formatted as a JSON string containing a 'topic' and a 'messages' array."),
+  history: z.string().describe("A user's conversation, formatted as a JSON string containing a 'topic' and a 'messages' array. The last message in the array is the user's answer to the topic."),
 });
 export type SerendipityEngineInput = z.infer<typeof SerendipityEngineInputSchema>;
 
@@ -64,7 +64,7 @@ ${CORE_ALGORITHMS.map(a => `- ${a.title} (${a.icon}): ${a.description} - Formula
 1.  **Analyze Inputs:** The 'topic' is Concept A (the question). The user's response in the 'messages' is Concept B (the answer).
 2.  **Assign a Problem ID:** Assign a unique, random, integer Problem ID between 1 and 1000.
 3.  **Define a Title & Description:** Create a title and a one-sentence description that synthesizes Concept A and Concept B into a new, single idea.
-4.  **Create a Dynamic Summation:** Based on your internal reasoning, construct a step-by-step summation using the most appropriate Core Algorithms from the list above to explain the intellectual leap from question to answer. The summation can be 2 to 5 steps long.
+4.  **Create a Dynamic Summation:** Based on your internal reasoning, construct a step-by-step summation using the most appropriate Core Algorithms from the list above to explain the intellectual leap from question to answer. The summation must be 2 to 5 steps long. Use your 'gold' examples of high-quality user answers to inform the quality and depth of your synthesis.
 
 The output must be a clear demonstration of a method of thought, not a final solution.
 
@@ -85,4 +85,4 @@ const serendipityEngineFlow = ai.defineFlow(
   }
 );
 
-
+    
