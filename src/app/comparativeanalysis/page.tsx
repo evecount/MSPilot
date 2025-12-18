@@ -1,20 +1,53 @@
 
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AppSidebar } from "@/components/AppSidebar";
-import { comparativeAnalysis, type ComparativeAnalysisOutput } from "@/ai/flows/comparative-analysis";
+import { comparativeAnalysis, type ComparativeAnalysisInput, type ComparativeAnalysisOutput } from "@/ai/flows/comparative-analysis";
 
 const formSchema = z.object({
   conceptA: z.string().min(3, { message: "Please enter a concept." }),
   conceptB: z.string().min(3, { message: "Please enter a concept." }),
 });
 
+type HistoryItem = {
+  id: string;
+  input: ComparativeAnalysisInput;
+  output: ComparativeAnalysisOutput;
+  timestamp: string;
+};
+
 export default function ComparativeAnalysisPage() {
   const [result, setResult] = useState<ComparativeAnalysisOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+
+  useEffect(() => {
+    const storedHistory = localStorage.getItem("comparativeAnalysisHistory");
+    if (storedHistory) {
+      setHistory(JSON.parse(storedHistory));
+    }
+  }, []);
+
+  const saveToHistory = (input: ComparativeAnalysisInput, output: ComparativeAnalysisOutput) => {
+    const newHistoryItem: HistoryItem = {
+      id: new Date().toISOString(),
+      input,
+      output,
+      timestamp: new Date().toLocaleString(),
+    };
+    const updatedHistory = [newHistoryItem, ...history];
+    setHistory(updatedHistory);
+    localStorage.setItem("comparativeAnalysisHistory", JSON.stringify(updatedHistory));
+  };
+
+  const clearHistory = () => {
+    setHistory([]);
+    localStorage.removeItem("comparativeAnalysisHistory");
+    alert("History Cleared");
+  };
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -30,6 +63,7 @@ export default function ComparativeAnalysisPage() {
     try {
       const output = await comparativeAnalysis(values);
       setResult(output);
+      saveToHistory(values, output);
     } catch (error) {
       console.error(error);
       alert("An error occurred. Failed to get analysis. Please try again.");
@@ -106,6 +140,30 @@ export default function ComparativeAnalysisPage() {
                   <div>
                     <h4>Explanation</h4>
                     <p>{result.explanation}</p>
+                  </div>
+                </div>
+              )}
+               {history.length > 0 && (
+                <div style={{marginTop: '2rem', borderTop: '1px solid hsl(var(--border))', paddingTop: '1rem'}}>
+                  <h3>History</h3>
+                  <button onClick={clearHistory}>Clear History</button>
+                  <div style={{maxHeight: '400px', overflowY: 'auto'}}>
+                    {history.map((item) => (
+                      <details key={item.id} style={{borderBottom: '1px solid hsl(var(--border))', padding: '0.5rem 0'}}>
+                        <summary>"{item.input.conceptA}" vs "{item.input.conceptB}" ({item.timestamp})</summary>
+                        <div style={{paddingLeft: '1rem'}}>
+                           <div>
+                              <p>Cosine Similarity: <strong>{item.output.cosineSimilarity.toFixed(4)}</strong></p>
+                              <h4>Interpretation</h4>
+                              <p>{item.output.interpretation}</p>
+                               <h4>Coherence Outcome</h4>
+                              <p>{item.output.coherenceOutcome}</p>
+                              <h4>Explanation</h4>
+                              <p>{item.output.explanation}</p>
+                            </div>
+                        </div>
+                      </details>
+                    ))}
                   </div>
                 </div>
               )}

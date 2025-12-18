@@ -1,7 +1,7 @@
 export const CORE_ALGORITHMS = [
   {
     title: 'Dimensional Analysis',
-    icon: 'BoxSelect',
+    icon: 'SquareStack',
     description: 'Concept Definition: What is what based on many whats.',
     formula: 'C -> Rⁿ',
     href: '/dimensionalanalysis'
@@ -19,13 +19,6 @@ export const CORE_ALGORITHMS = [
     description: 'Relational Measurement: What has instead of what.',
     formula: 'cos(u, v)',
     href: '/comparativeanalysis'
-  },
-    {
-    title: 'Paradoxical Inquiry',
-    icon: 'Combine',
-    description: 'Deconstruction of a concept to find opposing internal ideas.',
-    formula: 'cos(c, c\') -> ||Vᵢ||',
-    href: '/paradoxicalinquiry'
   },
   {
     title: 'Creative Synthesis',
@@ -50,7 +43,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Serendipity Engine',
-    icon: 'Sparkle',
+    icon: 'Sparkles',
     description: 'Constrained Randomness: What exists alongside what is that is akin to.',
     formula: 'argmax(d(c_ref, c_prop))',
     href: '/serendipityengine'

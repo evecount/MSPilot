@@ -4,6 +4,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { AppSidebar } from '@/components/AppSidebar';
+import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
 const briefs = [
     {
@@ -116,6 +117,11 @@ export default function CaseStudiesPage() {
     const [activeTab, setActiveTab] = useState(briefs[0].id);
     const activeBrief = briefs.find(b => b.id === activeTab);
 
+    const getToolHref = (toolTitle: string) => {
+      const tool = CORE_ALGORITHMS.find(t => t.title === toolTitle);
+      return tool ? tool.href : '/';
+    }
+
   return (
     <div className="app-container">
       <AppSidebar />
@@ -151,7 +157,7 @@ export default function CaseStudiesPage() {
                                       <p>{step.description}</p>
                                       <div>
                                           {step.tools.map((tool) => (
-                                              <Link href={`/${tool.toLowerCase().replace(/ /g, '')}`} key={tool}>
+                                              <Link href={getToolHref(tool)} key={tool}>
                                                   <button style={{ marginRight: '0.5rem' }}>{tool}</button>
                                               </Link>
                                           ))}

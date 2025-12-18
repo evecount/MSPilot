@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: "MS Pilot | Gwendalynn Lim | Quantum Resilience Speaker & Consultant",
@@ -15,8 +16,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16"/>
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-5388RYQQLD"
+        />
+        <Script id="google-analytics">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-5388RYQQLD');
+          `}
+        </Script>
+      </head>
       <body>
-          <Providers>{children}</Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

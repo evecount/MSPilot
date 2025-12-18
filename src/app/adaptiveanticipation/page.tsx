@@ -1,6 +1,6 @@
 
 'use client';
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -28,33 +28,6 @@ type HistoryItem = {
 }
 
 const feedbackEmojis = ["👍", "👎", "🤯", "🤔", "😂"];
-
-const quickStartScenarios = [
-  {
-    title: "Travel Planning",
-    messages: [
-      { role: "user", content: "I need to book a flight to Paris for next month." },
-      { role: "user", content: "I'm looking for a hotel near the Eiffel Tower." },
-      { role: "user", content: "What are some must-see museums?" },
-    ] as Message[]
-  },
-  {
-    title: "Project Management",
-    messages: [
-      { role: "user", content: "Let's create a new task for the Q3 report." },
-      { role: "user", content: "Assign it to the finance team and set the deadline for Friday." },
-      { role: "user", content: "Also, schedule a review meeting for next week." },
-    ] as Message[]
-  },
-  {
-    title: "Brainstorming Session",
-    messages: [
-      { role: "user", content: "We need a new slogan for our 'Eco-friendly' product line." },
-      { role: "user", content: "Maybe something about nature and sustainability." },
-      { role: "user", content: "I like the word 'harmony'. Can we work with that?" },
-    ] as Message[]
-  }
-];
 
 export default function AdaptiveAnticipationPage() {
   const [result, setResult] = useState<AdaptiveAnticipationOutput | null>(null);
@@ -165,28 +138,12 @@ export default function AdaptiveAnticipationPage() {
         
         <div className="brutalist-grid brutalist-grid-2-col">
           <div>
-            <div className="card" style={{ marginBottom: '1rem' }}>
-              <h3>Quick Start</h3>
-              <p>Don't know where to start? Try one of these scenarios.</p>
-                {messages.length > 0 && (
-                  <button onClick={clearConversation}>
-                      Start Over
-                  </button>
-              )}
-              <div>
-                {quickStartScenarios.map((scenario) => (
-                    <button key={scenario.title} onClick={() => setMessages(scenario.messages)}>
-                      {scenario.title}
-                    </button>
-                ))}
-              </div>
-            </div>
             <div className="card">
               <h3>Conversation</h3>
               <p>Your dialogue shapes the AI's understanding.</p>
               <div style={{border: '1px solid hsl(var(--border))', borderRadius: 'var(--radius)', padding: '0.5rem', height: '400px', overflowY: 'auto', background: 'hsl(var(--background))'}}>
                 {messages.length === 0 && (
-                    <div>Start the conversation by typing a message below, or use a Quick Start scenario.</div>
+                    <div>Start the conversation by typing a message below.</div>
                 )}
                 {messages.map((message, index) => (
                   <div
