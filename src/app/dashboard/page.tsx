@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link'
@@ -85,6 +84,8 @@ export default function DashboardPage() {
             const finalSolution: SynthesizedAlgorithm = { ...result, problemId };
             setSynthesizedSolution(finalSolution);
 
+            const creationId = new Date().toISOString();
+            
             const newConversation: Omit<Conversation, 'id' | 'timestamp'> = {
                 userId: user.uid,
                 topic: `Human-led: ${humanLedTitle}`,
@@ -96,7 +97,7 @@ export default function DashboardPage() {
             const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
 
             const solutionForLocalStorage: AlgorithmicSolution = {
-                id: docRef.id,
+                id: creationId,
                 problemId: finalSolution.problemId,
                 title: finalSolution.title,
                 timestamp: new Date().toLocaleString(),
@@ -217,6 +218,8 @@ export default function DashboardPage() {
             setSynthesizedSolution(finalSolution);
             setActiveConversation(null); 
 
+            const creationId = new Date().toISOString();
+
             // Save to Firestore
             const newConversation: Omit<Conversation, 'id' | 'timestamp'> = {
                 userId: user.uid,
@@ -229,7 +232,7 @@ export default function DashboardPage() {
             const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
             
             const solutionForLocalStorage: AlgorithmicSolution = {
-                id: docRef.id,
+                id: creationId,
                 problemId: finalSolution.problemId,
                 title: finalSolution.title,
                 timestamp: new Date().toLocaleString(),
@@ -429,5 +432,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    

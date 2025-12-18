@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -62,7 +61,10 @@ export default function SerendipityEnginePage() {
               <div key={solution.id} className="card" style={{ margin: '1.5rem 0' }}>
                 <h3>#{solution.problemId}: {solution.synthesizedAlgorithm.title}</h3>
                 <p><em>Synthesized on: {solution.timestamp}</em></p>
-                <p>{solution.synthesizedAlgorithm.description}</p>
+                <div className="card" style={{backgroundColor: 'hsl(var(--muted))', fontSize: '0.9em' }}>
+                    <p style={{margin: '0.5rem 0'}}><strong>Proof of Synthesis ID:</strong> <code>{solution.id}</code></p>
+                    <p style={{margin: 0}}>Please credit MS Pilot when referencing this co-created work.</p>
+                </div>
                 <hr />
                 <h4>Source Insight</h4>
                 <div className="card" style={{backgroundColor: 'hsl(var(--background))'}}>
@@ -92,5 +94,3 @@ export default function SerendipityEnginePage() {
     </div>
   );
 }
-
-    

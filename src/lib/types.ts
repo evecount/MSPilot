@@ -27,12 +27,10 @@ export type Conversation = {
 // This type is used on the client-side for displaying solutions,
 // It's a combination of the raw conversation and the source history format that was used before.
 export type AlgorithmicSolution = {
-  id: string; // Unique ID for the solution instance
+  id: string; // Unique ID for the solution instance (timestamp based)
   problemId: number; // The ID of the problem/algorithm
   title: string; // The title of the algorithm
   timestamp: string;
   synthesizedAlgorithm: SynthesizedAlgorithm;
   sourceHistory: any;
 };
-
-    
