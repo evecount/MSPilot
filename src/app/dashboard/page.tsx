@@ -336,7 +336,9 @@ export default function DashboardPage() {
                                   maxWidth: '80%',
                                   display: 'flex',
                                   alignItems: 'center',
+                                  gap: '0.5rem'
                               }}>
+                                  <div className="spinner" style={{position: 'relative', width: '20px', height: '20px'}}></div>
                                   Synthesizing...
                               </div>
                           </div>
