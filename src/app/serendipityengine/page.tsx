@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -8,6 +9,7 @@ import Link from 'next/link';
 export default function SerendipityEnginePage() {
   const [solutions, setSolutions] = useState<AlgorithmicSolution[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [attribution, setAttribution] = useState('');
 
   useEffect(() => {
     // This component now loads data from localStorage, which is synchronous.
@@ -43,8 +45,19 @@ export default function SerendipityEnginePage() {
                 As an open-source exploration, this platform **does not save your data to a server**. All algorithms you create are only stored in your browser for your current session.
             </p>
             <p>
-                To permanently save your work, you **must take a screenshot** of the synthesized algorithm. If you close your browser or clear your cache, this history will be lost. Ensure you have a stable connection while creating.
+                To permanently save your work, you **must take a screenshot** of the synthesized algorithm. If you close your browser or clear your cache, this history will be lost.
             </p>
+        </div>
+
+        <div className="card" style={{marginTop: '1.5rem'}}>
+            <label htmlFor="attribution">Add Your Attribution (e.g., Name or LinkedIn URL)</label>
+            <input
+                id="attribution"
+                type="text"
+                value={attribution}
+                onChange={(e) => setAttribution(e.target.value)}
+                placeholder="This is not saved and is for screenshot purposes only."
+            />
         </div>
 
         {solutions.length > 0 && (
@@ -63,6 +76,9 @@ export default function SerendipityEnginePage() {
                 <p><em>Synthesized on: {solution.timestamp}</em></p>
                 <div className="card" style={{backgroundColor: 'hsl(var(--muted))', fontSize: '0.9em' }}>
                     <p style={{margin: '0.5rem 0'}}><strong>Proof of Synthesis ID:</strong> <code>{solution.id}</code></p>
+                    {attribution && (
+                        <p style={{margin: '0.5rem 0'}}><strong>Co-Created By:</strong> {attribution}</p>
+                    )}
                     <p style={{margin: 0}}>Please credit MS Pilot when referencing this co-created work.</p>
                 </div>
                 <hr />
