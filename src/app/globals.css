@@ -1,80 +1,131 @@
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 3.9%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 3.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 3.9%;
+
+  --primary: 0 0% 9%;
+  --primary-foreground: 0 0% 98%;
+
+  --secondary: 0 0% 96.1%;
+  --secondary-foreground: 0 0% 9%;
+
+  --muted: 0 0% 96.1%;
+  --muted-foreground: 0 0% 45.1%;
+
+  --accent: 0 0% 96.1%;
+  --accent-foreground: 0 0% 9%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 0 0% 89.8%;
+  --input: 0 0% 89.8%;
+  --ring: 0 0% 3.9%;
+
+  --radius: 0.5rem;
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
-  background-color: #f0f0f0;
-  color: #000;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   margin: 0;
   padding: 0;
 }
 
 a {
-  color: #0000ee;
+  color: hsl(var(--foreground));
+  text-decoration: underline;
 }
-a:visited {
-  color: #551a8b;
+a:hover {
+  opacity: 0.8;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  margin-top: 1em;
+  margin-top: 1.5em;
   margin-bottom: 0.5em;
-  font-weight: bold;
+  font-weight: 600;
 }
 
-h1 { font-size: 2em; }
-h2 { font-size: 1.5em; }
-h3 { font-size: 1.17em; }
-h4 { font-size: 1em; }
-h5 { font-size: 0.83em; }
-h6 { font-size: 0.67em; }
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.875rem; }
 
 p, ul, ol, form {
   margin-bottom: 1em;
+  line-height: 1.6;
 }
 
 ul, ol {
-    padding-left: 40px;
+    padding-left: 20px;
 }
 
 button, input, textarea, select {
   font-family: inherit;
   font-size: 1em;
-  padding: 4px 8px;
-  border: 1px solid #000;
-  background-color: #f0f0f0;
-  box-sizing: border-box; /* Ensures padding doesn't break layouts */
+  padding: 0.5rem 1rem;
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border-radius: var(--radius);
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;
 }
 
 button {
-  border-width: 2px;
-  border-style: outset;
-  border-color: buttonface;
-  background-color: #ddd;
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: hsl(var(--primary));
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+    filter: brightness(1.2);
 }
 
 button:active {
-    border-style: inset;
+    filter: brightness(0.9);
+}
+
+button:disabled {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  border-color: hsl(var(--muted));
+  cursor: not-allowed;
 }
 
 input[type="text"], textarea {
     background-color: #fff;
-    width: 100%; /* Make form inputs responsive */
+    width: 100%;
 }
 
 textarea {
-  min-height: 100px;
+  min-height: 120px;
 }
 
 form {
-    border: 2px solid #000;
-    padding: 1em;
+    border: 1px solid hsl(var(--border));
+    background-color: hsl(var(--card));
+    padding: 1.5em;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
 hr {
     border: none;
-    border-top: 2px solid #000;
-    margin: 1em 0;
+    border-top: 1px solid hsl(var(--border));
+    margin: 2em 0;
 }
 
-/* Responsive Layout */
 .app-container {
   display: flex;
   flex-direction: row;
@@ -82,18 +133,18 @@ hr {
 
 main {
   flex: 1;
-  padding: 1rem;
-  min-width: 0; /* Prevents content from overflowing */
+  padding: 2rem;
+  min-width: 0;
 }
 
 aside {
-  width: 200px;
+  width: 250px;
   flex-shrink: 0;
-  border-right: 2px solid #000;
-  padding: 1rem;
+  border-right: 1px solid hsl(var(--border));
+  padding: 2rem;
+  background-color: hsl(var(--background));
 }
 
-/* On smaller screens, stack the sidebar and main content */
 @media (max-width: 768px) {
   .app-container {
     flex-direction: column;
@@ -102,21 +153,31 @@ aside {
     width: 100%;
     height: auto;
     border-right: none;
-    border-bottom: 2px solid #000;
+    border-bottom: 1px solid hsl(var(--border));
   }
 }
 
-/* Brutalist Grid for multi-column layouts */
 .brutalist-grid {
   display: grid;
   gap: 1.5rem;
+  grid-template-columns: 1fr;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .brutalist-grid-2-col {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .brutalist-grid-3-col {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* Card Styles */
+.card {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }

@@ -45,7 +45,7 @@ export default function PartnershipPage() {
             This is just the beginning. If you are intrigued by the potential of this Algorithm Design Engine and wish to be part of its evolution, we invite you to connect with the creators.
           </p>
           <p>
-              Explore the <Link href="/whitepaper">White Paper</Link> to understand the core philosophy, or dive into the <Link href="/case-studies">Case Studies</Link> to see its practical application.
+              Explore the <Link href="/whitepaper">White Paper</Link> to understand the core philosophy, or dive into the <Link href="/casestudies">Case Studies</Link> to see its practical application.
           </p>
         </div>
       </main>
