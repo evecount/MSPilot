@@ -1,6 +1,233 @@
 
 [
   {
+    "id": "2025-12-18T10:00:00.001Z",
+    "problemId": 1001,
+    "title": "Deviation from Expected State (Error) Algorithm",
+    "timestamp": "18/12/2025, 18:00:01",
+    "synthesizedAlgorithm": {
+      "problemId": 1001,
+      "title": "Deviation from Expected State (Error) Algorithm",
+      "description": "An algorithm to define an expected or 'correct' state and measure any deviation from it, thereby quantifying an 'error' as a measurable distance from the ideal.",
+      "summation": [
+        {
+          "title": "Dimensional Analysis (Concept Definition)",
+          "description": "Define the 'Expected State' as a precise vector (v_expected) in a high-dimensional feature space. Each dimension represents a critical parameter of the system.",
+          "formula": "ExpectedState -> v_expected"
+        },
+        {
+          "title": "Dimensional Analysis (Concept Definition)",
+          "description": "Define the 'Actual State' as another vector (v_actual) in the same feature space, representing the real-time condition of the system.",
+          "formula": "ActualState -> v_actual"
+        },
+        {
+          "title": "Comparative Analysis (Relational Measurement)",
+          "description": "Measure the geometric distance (e.g., Euclidean distance) between the two vectors. This distance is the 'Error'. A distance of zero means no error.",
+          "formula": "Error = ||v_actual - v_expected||"
+        },
+        {
+          "title": "Adaptive Anticipation (Intent Projection)",
+          "description": "Analyze the 'error vector' (the difference between actual and expected) to predict the future trajectory of the error if no correction is applied, allowing for proactive intervention.",
+          "formula": "f(v_actual - v_expected) -> Error_t+1"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "An algorithm to gauge what an error is.",
+      "messages": [
+        {
+          "role": "bot",
+          "content": "How would you define an 'error' in any system?"
+        },
+        {
+          "role": "user",
+          "content": "An error is when something isn't what it's supposed to be."
+        }
+      ]
+    }
+  },
+  {
+    "id": "2025-12-18T10:00:00.002Z",
+    "problemId": 1002,
+    "title": "Personalized Travel Experience Engine",
+    "timestamp": "18/12/2025, 18:00:02",
+    "synthesizedAlgorithm": {
+      "problemId": 1002,
+      "title": "Personalized Travel Experience Engine",
+      "description": "An algorithm that matches a user's vague desires with specific, relevant listings and activities to create a personalized booking experience.",
+      "summation": [
+        {
+          "title": "Contextual Understanding (Semantic Decomposition)",
+          "description": "Deconstruct the user's vague desire ('fun weekend') into its core semantic and emotional vectors.",
+          "formula": "f('fun weekend') -> { u, v }"
+        },
+        {
+          "title": "Comparative Analysis (Relational Comparison)",
+          "description": "Measure the cosine similarity between the user's intent vectors and the vectors of listings/activities to find the closest matches.",
+          "formula": "cos(u, v_listing)"
+        },
+        {
+          "title": "Creative Synthesis (Novelty Generation)",
+          "description": "Blend the vectors of the top-matched listings and user preferences into a novel, cohesive itinerary vector.",
+          "formula": "blend(c_listing, c_preference) -> c_itinerary"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "Case Study: Travel (Airbnb)",
+      "messages": [
+        {
+          "role": "bot",
+          "content": "How can we create a personalized booking experience that matches a user's vague desires with specific, relevant listings and activities?"
+        },
+        {
+          "role": "user",
+          "content": "Deconstruct the query, compare it to listings, and synthesize a new plan."
+        }
+      ]
+    }
+  },
+    {
+    "id": "2025-12-18T10:00:00.003Z",
+    "problemId": 1003,
+    "title": "Efficient Logistics Route Optimization",
+    "timestamp": "18/12/2025, 18:00:03",
+    "synthesizedAlgorithm": {
+      "problemId": 1003,
+      "title": "Efficient Logistics Route Optimization",
+      "description": "An algorithm to design the most efficient delivery routes to minimize travel distance and time while ensuring timely delivery for all customers.",
+      "summation": [
+        {
+            "title": "Dimensional Analysis (Scalar Interaction)",
+            "description": "Use Dimensional Analysis to group delivery points (c₁...cₙ) into geographically dense clusters based on their vector proximity.",
+            "formula": "Σ(c₁...cₙ) -> Cluster"
+        },
+        {
+            "title": "Comparative Analysis (Relational Comparison)",
+            "description": "Within each cluster, use Comparative Analysis to find the shortest path connecting all points by minimizing the total distance (Traveling Salesman Problem).",
+            "formula": "minimize Σ ||pᵢ₊₁ - pᵢ||"
+        },
+        {
+            "title": "Adaptive Anticipation (Intent Projection)",
+            "description": "Project future traffic patterns and potential delays based on real-time data, allowing for predictive re-routing.",
+            "formula": "ƒ(V_traffic) -> V_future"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "Case Study: Logistics (DHL)",
+      "messages": [
+        { "role": "bot", "content": "How can we design the most efficient delivery routes?" },
+        { "role": "user", "content": "Cluster the points, find the shortest path in each cluster, and adapt to traffic." }
+      ]
+    }
+  },
+  {
+    "id": "2025-12-18T10:00:00.004Z",
+    "problemId": 1004,
+    "title": "Serendipitous Recommendation Engine",
+    "timestamp": "18/12/2025, 18:00:04",
+    "synthesizedAlgorithm": {
+      "problemId": 1004,
+      "title": "Serendipitous Recommendation Engine",
+      "description": "A recommendation engine that not only suggests similar items but also introduces users to novel, serendipitous discoveries.",
+      "summation": [
+        {
+            "title": "Dimensional Analysis (Vector Definition)",
+            "description": "Map users and items to vectors in a shared N-dimensional space.",
+            "formula": "User -> u, Item -> v"
+        },
+        {
+            "title": "Comparative Analysis (Similarity Recommendation)",
+            "description": "Recommend items where the cosine similarity between the user and item vector is high, providing reliable matches.",
+            "formula": "recommend if cos(u, v) > 0.8"
+        },
+        {
+            "title": "Serendipity Engine (Constrained Randomness)",
+            "description": "Recommend items that are geometrically distant but share a minimal, non-obvious alignment, maximizing novelty and sparking discovery.",
+            "formula": "recommend if argmax(d(u, v)) s.t. cos(u, v) > 0.1"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "Case Study: Retail (Netflix/Amazon)",
+      "messages": [
+        { "role": "bot", "content": "How do we build a recommendation engine that suggests novel items?" },
+        { "role": "user", "content": "Vectorize users and items, find similar items, but also intentionally find distant but slightly related items." }
+      ]
+    }
+  },
+  {
+    "id": "2025-12-18T10:00:00.005Z",
+    "problemId": 1005,
+    "title": "Neighborhood Growth Prediction (Gentrification)",
+    "timestamp": "18/12/2025, 18:00:05",
+    "synthesizedAlgorithm": {
+      "problemId": 1005,
+      "title": "Neighborhood Growth Prediction (Gentrification)",
+      "description": "An algorithm to predict the next high-growth neighborhood by analyzing subtle, leading indicators before property values skyrocket.",
+      "summation": [
+        {
+            "title": "Dimensional Analysis (Vector Definition)",
+            "description": "Define each neighborhood as a time-series of vectors, with dimensions for demographics, business types, etc.",
+            "formula": "Neighborhood -> [v_t1, v_t2, v_t3...]"
+        },
+        {
+            "title": "Adaptive Anticipation (Velocity Calculation)",
+            "description": "Calculate the 'velocity' of change for each neighborhood vector to measure its rate of transformation over time.",
+            "formula": "Δv = v_t2 - v_t1"
+        },
+        {
+            "title": "Comparative Analysis (Pattern Matching)",
+            "description": "Measure the similarity between a neighborhood's velocity vector (Δv_target) and the historical velocity vectors of known growth areas (Δv_growth).",
+            "formula": "cos(Δv_target, Δv_growth)"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "Case Study: Real Estate (McDonald's)",
+      "messages": [
+        { "role": "bot", "content": "How can we predict gentrification?" },
+        { "role": "user", "content": "Define neighborhoods as vectors over time, calculate their rate of change, and compare that change to historical growth patterns." }
+      ]
+    }
+  },
+  {
+    "id": "2025-12-18T10:00:00.006Z",
+    "problemId": 1006,
+    "title": "Intangible Asset Valuation (Brand Trust)",
+    "timestamp": "18/12/2025, 18:00:06",
+    "synthesizedAlgorithm": {
+      "problemId": 1006,
+      "title": "Intangible Asset Valuation (Brand Trust)",
+      "description": "An algorithm to quantify a company's 'brand value' or 'trustworthiness'—intangible assets not found on a balance sheet.",
+      "summation": [
+        {
+            "title": "Contextual Understanding (Semantic Vectorization)",
+            "description": "Convert textual data about a company (news, social media) into a semantic vector representing concepts like 'trust'.",
+            "formula": "f(text_corpus) -> v_trust"
+        },
+        {
+            "title": "Comparative Analysis (Benchmark Comparison)",
+            "description": "Measure the cosine similarity between the company's 'trust' vector and an idealized 'benchmark' trust vector.",
+            "formula": "cos(v_trust, v_benchmark)"
+        },
+        {
+            "title": "Creative Synthesis (Score Synthesis)",
+            "description": "Create a composite 'Brand Value' score by taking a weighted blend of the alignment scores for various intangible vectors.",
+            "formula": "Value = blend(cos_trust, cos_innovation, ...)"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "Case Study: Finance (Bridgewater)",
+      "messages": [
+        { "role": "bot", "content": "How can we quantify 'brand value'?" },
+        { "role": "user", "content": "Turn text about a company into a 'trust' vector, compare it to a benchmark, and blend the scores." }
+      ]
+    }
+  },
+  {
     "id": "2025-12-17T22:15:01.123Z",
     "problemId": 901,
     "title": "Structural Feature Comparison Engine",
