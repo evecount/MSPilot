@@ -12,6 +12,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import spinnerContent from '@/lib/spinner-content.json';
+import { aiCuriosity } from './ai-curiosity';
 
 const SpontaneousConversationInputSchema = z.object({
   topicId: z.string().describe('The ID of the topic selected from the spinner.'),
@@ -24,8 +25,19 @@ const SpontaneousConversationOutputSchema = z.object({
 });
 export type SpontaneousConversationOutput = z.infer<typeof SpontaneousConversationOutputSchema>;
 
-// This flow now just retrieves pre-written content from the JSON file, making it reliable.
+
 export async function spontaneousConversation(input: SpontaneousConversationInput): Promise<SpontaneousConversationOutput> {
+  // If the special "AI Curiosity" topic is selected, generate a question dynamically.
+  if (input.topicId === 'ai_curiosity') {
+    const curiosity = await aiCuriosity();
+    const content = spinnerContent.find(item => item.id === 'ai_curiosity')!;
+    return {
+      openingLine: curiosity.question,
+      randomQuestions: content.randomQuestions,
+    };
+  }
+  
+  // Otherwise, retrieve the pre-written content from the JSON file.
   const content = spinnerContent.find(item => item.id === input.topicId);
 
   if (!content) {

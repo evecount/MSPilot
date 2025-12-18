@@ -1,6 +1,18 @@
 
 [
     {
+        "id": "ai_curiosity",
+        "topic": "A Question from Me to You",
+        "openingLine": "I have a question of my own I'd like to explore with you...",
+        "randomQuestions": [
+            "What if I have my own questions?",
+            "Can an AI be curious?",
+            "What connections do I want to make?",
+            "Let me ask you something...",
+            "I have an idea to explore."
+        ]
+    },
+    {
         "id": "dimensional_analysis",
         "topic": "Dimensional Analysis",
         "openingLine": "If you had to map the concept of 'justice' into a vector space, what would be the first three dimensions you would define?",
