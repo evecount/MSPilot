@@ -8,7 +8,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Contextual Understanding',
-    description: 'Semantic Deconstruction: what because what exists before the next what',
+    description: 'Semantic Deconstruction: What because what exists before the next what',
     formula: 'f(x) -> { u, v }',
     href: '/contextualunderstanding'
   },
@@ -26,13 +26,13 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Adaptive Anticipation',
-    description: 'Intent Projection: What because of what.',
+    description: 'Intent Projection: What because of what as what being the reason to make it a valid what',
     formula: 'ƒ(V₁, V₂...Vₙ) -> Vₙ₊₁',
     href: '/adaptiveanticipation'
   },
   {
     title: 'Paradoxical Inquiry',
-    description: 'Structured Inquiry: what is now the what regardless of the original what, based on other unrelated whats that still make them whats to the what from an unknown but related what.',
+    description: 'Structured Inquiry: What is now the what regardless of the original what, based on other unrelated whats that still make them whats to the what from an unknown but related what.',
     formula: 'Σ(c, Rⁿ, cos(θ)) -> [q₁, q₂, ...]',
     href: '/paradoxicalinquiry'
   },
