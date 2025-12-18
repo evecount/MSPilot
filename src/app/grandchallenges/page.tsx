@@ -192,8 +192,8 @@ export default function GrandChallengesPage() {
                       </div>
                       <div>
                            <div className="card">
-                              <h3>Mathematical Summation</h3>
-                              <p>The proposed algorithmic pathway to reframe the problem.</p>
+                              <h3>Algorithmic Pathway</h3>
+                              <p>The proposed algorithmic recipe to reframe the problem.</p>
                               {activeChallenge.summation.map((sum) => (
                                    <div key={sum.title} style={{ marginTop: '1rem', borderTop: '2px solid hsl(var(--border))', paddingTop: '1rem' }}>
                                       <h4>{sum.title}</h4>
@@ -211,3 +211,5 @@ export default function GrandChallengesPage() {
     </div>
   );
 }
+
+    
