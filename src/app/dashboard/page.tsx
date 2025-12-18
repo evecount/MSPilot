@@ -305,11 +305,11 @@ export default function DashboardPage() {
             </div>
 
             {activeConversation && !synthesizedSolution && (
-              <div className="card" style={{ marginTop: '1.5rem' }}>
-                  <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid hsl(var(--border))', paddingBottom: '0.5rem'}}>
+              <div className="card" style={{ marginTop: '1.5rem', backgroundColor: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))' }}>
+                  <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid hsl(var(--primary-foreground))', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
                   </div>
-                  <div style={{ height: '300px', overflowY: 'auto', border: '2px solid hsl(var(--border))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', marginTop: '1rem' }}>
+                  <div style={{ height: '300px', overflowY: 'auto', border: '2px solid hsl(var(--primary-foreground))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', marginTop: '1rem', backgroundColor: 'hsl(var(--background))', color: 'hsl(var(--foreground))' }}>
                       {activeConversation.messages.map((msg, index) => (
                           <div key={index} style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
@@ -430,3 +430,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
