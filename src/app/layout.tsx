@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AppSidebar } from "@/components/app-sidebar";
 
 export const metadata: Metadata = {
   title: "MS Pilot | Gwendalynn Lim | Quantum Resilience Speaker & Consultant",
