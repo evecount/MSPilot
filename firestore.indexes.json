@@ -3,7 +3,7 @@
   "indexes": [
     {
       "collectionGroup": "conversations",
-      "queryScope": "COLLECTION",
+      "queryScope": "COLLECTION_GROUP",
       "fields": [
         {
           "fieldPath": "userId",
@@ -12,6 +12,18 @@
         {
           "fieldPath": "timestamp",
           "order": "DESCENDING"
+        },
+        {
+          "fieldPath": "synthesizedAlgorithm",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "topic",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "userResponse",
+          "order": "ASCENDING"
         }
       ]
     }
