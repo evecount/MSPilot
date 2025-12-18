@@ -12,6 +12,7 @@ import spinnerContent from '@/lib/spinner-content.json';
 import { useUser, useFirestore } from '@/firebase/provider';
 import { collection, addDoc, query, where, getDocs, orderBy } from 'firebase/firestore';
 import type { Conversation, SynthesizedAlgorithm } from '@/lib/types';
+import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
 
 type ConversationMessage = {
@@ -434,9 +435,22 @@ export default function DashboardPage() {
                 })}
             </div>
         )}
+
+        <div style={{marginTop: '3rem'}}>
+            <h2>How to Use MS Pilot</h2>
+            <p>Each tool is a step in the process of algorithmic reasoning. Explore them to deconstruct problems and synthesize solutions.</p>
+            <div className="brutalist-grid" style={{gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem'}}>
+                {CORE_ALGORITHMS.map(algo => (
+                    <div key={algo.title} className="card">
+                        <h3>
+                            <Link href={algo.href}>{algo.title}</Link>
+                        </h3>
+                        <p>{algo.description}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
       </main>
     </div>
   )
 }
-
-    
