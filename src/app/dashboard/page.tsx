@@ -9,15 +9,8 @@ import { AppSidebar } from '@/components/app-sidebar';
 import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SynthesizedAlgorithm } from '@/lib/types';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
+import { spinnerTopics } from '@/lib/spinner-topics';
 
-
-const caseStudyTopics = [
-    "Travel (Airbnb): How can we create a personalized booking experience that matches a user's vague desires with specific, relevant listings and activities?",
-    "Logistics (DHL): How can we design the most efficient delivery routes to minimize travel distance and time while ensuring timely delivery for all customers?",
-    "Retail: How can we predict which products a customer is likely to buy next based on their past purchase history and browsing behavior?",
-    "Real Estate: How can we identify undervalued neighborhoods that are poised for gentrification and growth by analyzing city data?",
-    "Finance: How can we determine the true value of a company by assessing its intangible assets like brand strength and market perception?"
-];
 
 type ConversationMessage = {
   role: 'user' | 'bot';
@@ -75,10 +68,6 @@ export default function DashboardPage() {
     useEffect(() => {
         scrollToBottom()
     }, [activeConversation?.messages, isSendingMessage]);
-
-    const spinnerTopics = [
-        ...caseStudyTopics
-    ];
     
     const handleProposeSummation = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -193,6 +182,7 @@ export default function DashboardPage() {
         if (!message.trim() || !activeConversation || isSendingMessage) return;
 
         const userMessage: ConversationMessage = { role: 'user', content: message };
+        
         const updatedConversation: ActiveConversation = {
             ...activeConversation,
             messages: [...activeConversation.messages, userMessage],
