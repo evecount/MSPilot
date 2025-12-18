@@ -9,7 +9,7 @@ import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propos
 import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
 import spinnerContent from '@/lib/spinner-content.json';
 import { useUser, useFirestore } from '@/firebase/provider';
-import { collection, addDoc, query, where, getDocs, orderBy } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import type { Conversation, SynthesizedAlgorithm } from '@/lib/types';
 import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
@@ -42,10 +42,6 @@ export default function DashboardPage() {
     const [humanLedDescription, setHumanLedDescription] = useState('');
     const [isProposing, setIsProposing] = useState(false);
 
-    const [conversationHistory, setConversationHistory] = useState<Conversation[]>([]);
-    const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-    const [isHistoryLoading, setIsHistoryLoading] = useState(false);
-
     const messagesEndRef = useRef<HTMLDivElement>(null);
     
     const scrollToBottom = () => {
@@ -56,37 +52,6 @@ export default function DashboardPage() {
         scrollToBottom()
     }, [activeConversation?.messages, isSendingMessage]);
     
-    // Fetch history from Firestore when user is available
-    const fetchHistory = useCallback(async () => {
-        if (!user || !firestore) return;
-        setIsHistoryLoading(true);
-        try {
-            const q = query(
-                collection(firestore, "conversations"), 
-                where("userId", "==", user.uid),
-                orderBy("timestamp", "desc")
-            );
-            const querySnapshot = await getDocs(q);
-            const history: Conversation[] = [];
-            querySnapshot.forEach((doc) => {
-                history.push({ id: doc.id, ...doc.data() } as Conversation);
-            });
-            setConversationHistory(history);
-        } catch (error) {
-            console.error("Failed to fetch conversation history:", error);
-            alert("Could not load your history. Please try again later.");
-        } finally {
-            setIsHistoryLoading(false);
-        }
-    }, [user, firestore]);
-    
-    useEffect(() => {
-        // Ensure we only fetch history once the user is confirmed and loaded.
-        if (user && !isUserLoading && firestore) {
-            fetchHistory();
-        }
-    }, [user, isUserLoading, firestore, fetchHistory]);
-
     const handleProposeSummation = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!humanLedTitle || !humanLedDescription) {
@@ -109,16 +74,15 @@ export default function DashboardPage() {
             const finalSolution: SynthesizedAlgorithm = { ...result, problemId };
             setSynthesizedSolution(finalSolution);
 
-            const newConversation: Omit<Conversation, 'id'> = {
+            const newConversation: Omit<Conversation, 'id' | 'timestamp'> = {
                 userId: user.uid,
                 topic: `Human-led: ${humanLedTitle}`,
                 userResponse: humanLedDescription,
-                timestamp: new Date().toISOString(),
-                synthesizedAlgorithm: finalSolution
+                synthesizedAlgorithm: finalSolution,
+                timestamp: serverTimestamp(),
             };
 
-            const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
-            setConversationHistory(prev => [{...newConversation, id: docRef.id}, ...prev]);
+            await addDoc(collection(firestore, "conversations"), newConversation);
 
             setHumanLedTitle('');
             setHumanLedDescription('');
@@ -230,19 +194,18 @@ export default function DashboardPage() {
             const problemId = Date.now();
             const finalSolution: SynthesizedAlgorithm = { ...result, problemId };
             setSynthesizedSolution(finalSolution);
-            setActiveConversation(null); 
+setActiveConversation(null); 
 
             // Save to Firestore
-            const newConversation: Omit<Conversation, 'id'> = {
+            const newConversation: Omit<Conversation, 'id' | 'timestamp'> = {
                 userId: user.uid,
                 topic: updatedConversation.topic, // This is the Question
                 userResponse: userMessage.content, // This is the Answer
-                timestamp: new Date().toISOString(),
-                synthesizedAlgorithm: finalSolution // This is the Algorithm
+                synthesizedAlgorithm: finalSolution, // This is the Algorithm
+                timestamp: serverTimestamp(),
             };
 
-            const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
-            setConversationHistory(prev => [{...newConversation, id: docRef.id}, ...prev]);
+            await addDoc(collection(firestore, "conversations"), newConversation);
 
         } catch (error) {
             console.error('Failed to synthesize from conversation:', error);
@@ -260,12 +223,6 @@ export default function DashboardPage() {
         } finally {
             setIsSendingMessage(false);
         }
-    };
-
-    const loadConversationFromHistory = (conversation: Conversation) => {
-        setSynthesizedSolution(conversation.synthesizedAlgorithm);
-        setActiveConversation(null);
-        setIsHistoryOpen(false);
     };
     
     const getSpinnerButtonContent = () => {
@@ -310,27 +267,10 @@ export default function DashboardPage() {
                      {getSpinnerButtonContent()}
                   </button>
                   <div>
-                    <button onClick={() => setIsHistoryOpen(true)} disabled={isHistoryLoading || conversationHistory.length === 0}>
-                        {isHistoryLoading ? 'Loading...' : `View History (${conversationHistory.length})`}
-                    </button>
+                    <p style={{fontSize: '0.8em', fontStyle: 'italic', maxWidth: '200px', margin: '0 auto'}}>Your interactions are anonymously saved to improve the system, but are not tied to you and will not be displayed.</p>
                    </div>
               </div>
             </div>
-
-            {isHistoryOpen && (
-                <div className="card" style={{ marginTop: '1.5rem'}}>
-                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                        <h3>Conversation History</h3>
-                        <button onClick={() => setIsHistoryOpen(false)}>Close</button>
-                    </div>
-                     {conversationHistory.map(conv => (
-                        <div key={conv.id} className="card" style={{margin: '0.5rem 0', cursor: 'pointer'}} onClick={() => loadConversationFromHistory(conv)}>
-                            <p style={{fontWeight: 'bold', margin: 0}}>{conv.topic}</p>
-                            <p style={{fontSize: '0.8em', margin: 0}}>Saved on: {new Date(conv.timestamp).toLocaleString()}</p>
-                        </div>
-                     ))}
-                </div>
-            )}
 
             {activeConversation && !synthesizedSolution && (
               <div className="card" style={{ marginTop: '1.5rem', backgroundColor: '#000', color: '#fff' }}>

@@ -1,3 +1,5 @@
+import { FieldValue } from "firebase/firestore";
+
 export type SummationStep = {
   title: string;
   description: string;
@@ -18,7 +20,7 @@ export type Conversation = {
   userId: string; // The anonymous user ID
   topic: string; // The Question
   userResponse: string; // The Answer
-  timestamp: string; // ISO 8601 format
+  timestamp: FieldValue | string; // ISO 8601 format or server timestamp
   synthesizedAlgorithm: SynthesizedAlgorithm; // The resulting Algorithm
 };
 
@@ -32,3 +34,5 @@ export type AlgorithmicSolution = {
   synthesizedAlgorithm: SynthesizedAlgorithm;
   sourceHistory: any;
 };
+
+    
