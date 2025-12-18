@@ -9,6 +9,7 @@ const menuItems = [
   { href: "/", label: "Home" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/casestudies", label: "Case Studies" },
+  { href: "/grandchallenges", label: "Grand Challenges" },
   { href: "/whitepaper", label: "White Paper" },
   { href: "/about", label: "About" },
   { href: "/partnership", label: "Partnership" },
