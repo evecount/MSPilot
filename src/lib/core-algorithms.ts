@@ -42,4 +42,10 @@ export const CORE_ALGORITHMS = [
     formula: 'argmax(d(c_ref, c_prop))',
     href: '/serendipityengine'
   },
+  {
+    title: 'Logical Reasoning',
+    description: 'Symbolic Deduction: What is decided is the what regardless of other whats available, based on what has been definied as what.',
+    formula: 'IF p THEN q',
+    href: '/logicalreasoning'
+  },
 ];
