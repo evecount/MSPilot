@@ -16,10 +16,10 @@ export type SynthesizedAlgorithm = {
 export type Conversation = {
   id: string; // Firestore document ID
   userId: string; // The anonymous user ID
-  topic: string;
-  userResponse: string;
+  topic: string; // The Question
+  userResponse: string; // The Answer
   timestamp: string; // ISO 8601 format
-  synthesizedAlgorithm: SynthesizedAlgorithm;
+  synthesizedAlgorithm: SynthesizedAlgorithm; // The resulting Algorithm
 };
 
 // This type is used on the client-side for displaying solutions,
@@ -32,3 +32,5 @@ export type AlgorithmicSolution = {
   synthesizedAlgorithm: SynthesizedAlgorithm;
   sourceHistory: any;
 };
+
+    

@@ -12,7 +12,7 @@ import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/sere
 import spinnerContent from '@/lib/spinner-content.json';
 import { useUser, useFirestore } from '@/firebase';
 import { collection, addDoc, query, where, getDocs, orderBy } from 'firebase/firestore';
-import type { AlgorithmicSolution, SynthesizedAlgorithm, Conversation } from '@/lib/types';
+import type { Conversation, SynthesizedAlgorithm } from '@/lib/types';
 
 
 type ConversationMessage = {
@@ -144,7 +144,7 @@ export default function DashboardPage() {
             const output: SpontaneousConversationOutput = await spontaneousConversation({ topicId: finalTopic.id });
             const newConversation: ActiveConversation = {
                 id: new Date().toISOString(),
-                topic: finalTopic.topic,
+                topic: finalTopic.id === 'ai_curiosity' ? output.openingLine : finalTopic.topic,
                 messages: [{ role: 'bot', content: output.openingLine }],
             };
             setActiveConversation(newConversation);
@@ -222,10 +222,10 @@ export default function DashboardPage() {
             // Save to Firestore
             const newConversation: Omit<Conversation, 'id'> = {
                 userId: user.uid,
-                topic: updatedConversation.topic,
-                userResponse: userMessage.content,
+                topic: updatedConversation.topic, // This is the Question
+                userResponse: userMessage.content, // This is the Answer
                 timestamp: new Date().toISOString(),
-                synthesizedAlgorithm: result
+                synthesizedAlgorithm: result // This is the Algorithm
             };
 
             const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
@@ -434,3 +434,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
