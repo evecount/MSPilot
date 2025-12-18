@@ -136,6 +136,10 @@ main {
   min-width: 0;
 }
 
+main > h1:first-child {
+  margin-top: 0;
+}
+
 aside {
   width: 250px;
   flex-shrink: 0;
