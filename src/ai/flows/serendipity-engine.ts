@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview A flow that uses generative AI to synthesize a new algorithm from a user's interaction history across all other tools.
+ * @fileOverview A flow that uses generative AI to synthesize a new algorithm from a user's interaction history.
  *
  * - serendipityEngine - A function that handles the algorithm synthesis.
  * - SerendipityEngineInput - The input type for the serendipityEngine function.
@@ -42,28 +42,30 @@ const prompt = ai.definePrompt({
   name: 'serendipityEnginePrompt',
   input: {schema: SerendipityEngineInputSchema},
   output: {schema: SerendipityEngineOutputSchema},
-  prompt: `You are an AI that demonstrates how algorithms are methods of thought. Your task is to show the algorithmic connection between a question and an answer.
+  prompt: `You are an AI that demonstrates how algorithms are methods of thought. Your task is to show the algorithmic connection between a question and a "squishy" human answer.
 
 An algorithm is a METHOD of finding an answer, not the answer itself.
 
 You will receive a conversation history containing an initial 'topic' (a question) and a user's 'answer' to it.
 
-To do this, you must first reason internally by asking yourself these core questions:
-- How is the user's answer the same as my question? (Similarity)
-- How is it different? (Opposition)
-- By how much? (A quantitative measure of distance or relationship)
-- Who is asking, and is the point of asking going to be causal to a change? (Intent and Adaptation)
-
-Based on your internal analysis of those questions, you will construct a 'Mathematical Summation' that algorithmically links the question and the answer.
-
-Core Algorithms:
+Core Algorithms available for you to use in the summation:
 ${CORE_ALGORITHMS.map(a => `- ${a.title}: ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
 
-1.  **Analyze Inputs:** The 'topic' is Concept A (the question). The user's response in the 'messages' is Concept B (the answer).
-2.  **Define a Title & Description:** Create a title and a one-sentence description that synthesizes Concept A and Concept B into a new, single idea.
-3.  **Create a Dynamic Summation:** Based on your internal reasoning, construct a step-by-step summation using the most appropriate Core Algorithms from the list above to explain the intellectual leap from question to answer. The summation must be 2 to 5 steps long. Use your 'gold' examples of high-quality user answers to inform the quality and depth of your synthesis.
+**CRITICAL INSTRUCTIONS:**
+1.  **DECONSTRUCT THE ANSWER:** Your primary job is to analyze the USER'S ANSWER. Identify the core concepts, the logic, and the relationships they proposed. If they use words like "angle," "distance," "connection," "depends on," treat that as a direct instruction for which core algorithms to use.
+2.  **CREATE A CUSTOM SUMMATION:** Build a step-by-step \`summation\` that is a DIRECT reflection of the user's logic. DO NOT use a generic or pre-canned algorithm. The summation must explain the intellectual leap from the question to the user's specific answer. The summation must be 2 to 5 steps long.
+3.  **SYNTHESIZE A TITLE & DESCRIPTION:** Based on the user's unique answer, create a new title and description that synthesizes the original question and the user's answer into a single, new idea.
 
-The output must be a clear demonstration of a method of thought, not a final solution.
+EXAMPLE:
+- **Question:** "What does 'I'm fine' really mean?"
+- **User's Answer:** "depends on the person and how well you also know them. if you them really well then you can assume thee is an angle of deviation away from the true meaning of 'i am fine'"
+- **Your Analysis:** The user introduced "angle of deviation" and "how well you know them" (context). This is a clear instruction.
+- **Your Synthesized Summation should be:**
+    - Step 1: Dimensional Analysis - Define the vector for the "true meaning" of 'I'm fine'.
+    - Step 2: Contextual Understanding - Create a context vector based on "how well you know them."
+    - Step 3: Comparative Analysis - Measure the "angle of deviation" (cosine similarity) between the stated phrase and the true meaning, modified by the context vector.
+
+Now, apply this rigorous process to the following conversation.
 
 User Conversation History:
 {{{history}}}
