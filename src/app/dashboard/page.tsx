@@ -266,9 +266,6 @@ setActiveConversation(null);
                   >
                      {getSpinnerButtonContent()}
                   </button>
-                  <div>
-                    <p style={{fontSize: '0.8em', fontStyle: 'italic', maxWidth: '200px', margin: '0 auto'}}>Your interactions are anonymously saved for system improvement, but are not displayed back to you.</p>
-                   </div>
               </div>
             </div>
 
@@ -399,5 +396,3 @@ setActiveConversation(null);
     </div>
   )
 }
-
-    
