@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link'
@@ -246,8 +247,10 @@ export default function DashboardPage() {
             console.error('Failed to synthesize from conversation:', error);
             const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
             
+            // Revert the optimistic UI update on failure
             setActiveConversation(prev => {
                 if (prev) {
+                    // This creates a new array without the last message
                     const revertedMessages = prev.messages.slice(0, -1);
                     return { ...prev, messages: revertedMessages };
                 }
@@ -305,12 +308,11 @@ export default function DashboardPage() {
             </div>
 
             {activeConversation && !synthesizedSolution && (
-              <div className="card" style={{ marginTop: '1.5rem', backgroundColor: '#000', color: '#fff' }}>
+              <div className="card" style={{ marginTop: '1.5rem' }}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid hsl(var(--border))', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
                   </div>
-                  <p>Let's explore this idea together to find and solve a problem.</p>
-                  <div style={{ height: '400px', overflowY: 'auto', border: '2px solid hsl(var(--foreground))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#000', color: '#fff' }}>
+                  <div style={{ height: '300px', overflowY: 'auto', border: '2px solid hsl(var(--border))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', marginTop: '1rem' }}>
                       {activeConversation.messages.map((msg, index) => (
                           <div key={index} style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
@@ -330,9 +332,9 @@ export default function DashboardPage() {
                            <div style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
-                                  border: '2px solid #444',
+                                  border: '2px solid hsl(var(--border))',
                                   borderRadius: 'var(--radius)',
-                                  backgroundColor: '#111',
+                                  backgroundColor: 'hsl(var(--muted))',
                                   float: 'left',
                                   maxWidth: '80%',
                                   display: 'flex',
@@ -345,12 +347,11 @@ export default function DashboardPage() {
                       <div ref={messagesEndRef} />
                   </div>
                   <form onSubmit={handleSendMessage} style={{border: 'none', boxShadow: 'none', padding: 0}}>
-                      <input
-                          type="text"
-                          placeholder={isSendingMessage ? "Synthesizing your response..." : "Type your response..."}
+                      <textarea
+                          placeholder={isSendingMessage ? "Synthesizing your response..." : "Type your single, intuitive response here..."}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
-                          style={{ flex: 1, backgroundColor: '#fff', color: '#000' }}
+                          style={{ flex: 1 }}
                           disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}
                       />
                       <button type="submit" style={{marginTop: '0.5rem', width: '100%'}} disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}>
@@ -395,16 +396,16 @@ export default function DashboardPage() {
         </div>
           
         {synthesizedSolution && (
-            <div className="card" style={{ margin: '2rem 0', backgroundColor: 'hsl(var(--primary) / 0.2)' }}>
+            <div className="card" style={{ margin: '2rem 0' }}>
                 <h2>Algorithm Created Successfully!</h2>
-                <h3>Problem #{synthesizedSolution.problemId}: {synthesizedSolution.title}</h3>
+                <h3>#{synthesizedSolution.problemId}: {synthesizedSolution.title}</h3>
                 <p>{synthesizedSolution.description}</p>
                 <hr />
                 <h3>Mathematical Summation</h3>
                 {synthesizedSolution.summation.map((step, index) => {
                     const coreAlgo = CORE_ALGORITHMS.find(a => a.title.includes(step.title) || step.title.includes(a.title));
                     return (
-                        <div key={index} className="card" style={{margin: '1rem 0'}}>
+                        <div key={index} className="card" style={{margin: '1rem 0', backgroundColor: 'hsl(var(--background))'}}>
                             <h4><Link href={coreAlgo?.href || '/dashboard'}>{step.title}</Link></h4>
                             <p>{step.description}</p>
                             <code>{step.formula}</code>

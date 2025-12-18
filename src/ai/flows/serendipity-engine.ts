@@ -46,19 +46,19 @@ const prompt = ai.definePrompt({
 
 An algorithm is a METHOD of finding an answer, not the answer itself.
 
-You will receive a conversation history containing an initial 'topic' (a question) and a user's 'answer' to it.
+You will receive a conversation history containing an initial 'topic' (a question) and the user's 'answer' to it, which is the final message in the history.
 
 Core Algorithms available for you to use in the summation:
 ${CORE_ALGORITHMS.map(a => `- ${a.title}: ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
 
 **CRITICAL INSTRUCTIONS:**
-1.  **DECONSTRUCT THE ANSWER:** Your primary job is to analyze the USER'S ANSWER. Identify the core concepts, the logic, and the relationships they proposed. If they use words like "angle," "distance," "connection," "depends on," treat that as a direct instruction for which core algorithms to use.
+1.  **DECONSTRUCT THE ANSWER:** Your primary job is to analyze the USER'S ANSWER (the last message in the history). Identify the core concepts, the logic, and the relationships they proposed. If they use words like "angle," "distance," "connection," "depends on," treat that as a direct instruction for which core algorithms to use.
 2.  **CREATE A CUSTOM SUMMATION:** Build a step-by-step 'summation' that is a DIRECT reflection of the user's logic. DO NOT use a generic or pre-canned algorithm. The summation must explain the intellectual leap from the question to the user's specific answer. The summation must be 2 to 5 steps long.
 3.  **SYNTHESIZE A TITLE & DESCRIPTION:** Based on the user's unique answer, create a new title and description that synthesizes the original question and the user's answer into a single, new idea.
 
 EXAMPLE:
 - **Question:** "What does 'I'm fine' really mean?"
-- **User's Answer:** "depends on the person and how well you also know them. if you them really well then you can assume thee is an angle of deviation away from the true meaning of 'i am fine'"
+- **User's Answer:** "it depends on the person and how well you also know them. if you know them really well then you can assume there is an angle of deviation away from the true meaning of 'i am fine'"
 - **Your Analysis:** The user introduced "angle of deviation" and "how well you know them" (context). This is a clear instruction.
 - **Your Synthesized Summation should be:**
     - Step 1: Dimensional Analysis - Define the vector for the "true meaning" of 'I'm fine'.
