@@ -12,18 +12,6 @@
         {
           "fieldPath": "timestamp",
           "order": "DESCENDING"
-        },
-        {
-          "fieldPath": "topic",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "userResponse",
-          "order": "ASCENDING"
-        },
-        {
-          "fieldPath": "synthesizedAlgorithm",
-          "order": "ASCENDING"
         }
       ]
     }
