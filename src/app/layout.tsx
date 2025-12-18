@@ -1,7 +1,6 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
-import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
   title: "MS Pilot | Gwendalynn Lim | Quantum Resilience Speaker & Consultant",
@@ -16,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-          <Providers>{children}</Providers>
+          {children}
       </body>
     </html>
   );

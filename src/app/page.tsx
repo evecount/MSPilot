@@ -1,6 +1,4 @@
 
-import Link from 'next/link';
-
 export default function HomePage() {
   return (
     <div style={{
@@ -20,31 +18,31 @@ export default function HomePage() {
         An interactive white paper and toolkit for deconstructing complexity.
       </p>
       <div style={{ display: 'flex', gap: '1rem' }}>
-        <Link href="/whitepaper">
-          <button style={{
-            backgroundColor: '#000',
-            color: '#fff',
-            border: '1px solid #fff',
-            padding: '0.8rem 1.5rem',
-            fontSize: '1rem',
-            cursor: 'pointer'
-          }}>
-            Read White Paper
-          </button>
-        </Link>
-        <Link href="/dashboard">
-          <button style={{
-            backgroundColor: '#fff',
-            color: '#000',
-            border: '1px solid #fff',
-            padding: '0.8rem 1.5rem',
-            fontSize: '1rem',
-            cursor: 'pointer',
-            fontWeight: 'bold'
-          }}>
-            Make Algorithm
-          </button>
-        </Link>
+          <a href="/whitepaper">
+            <button style={{
+              backgroundColor: '#000',
+              color: '#fff',
+              border: '1px solid #fff',
+              padding: '0.8rem 1.5rem',
+              fontSize: '1rem',
+              cursor: 'pointer'
+            }}>
+              Read White Paper
+            </button>
+          </a>
+          <a href="/dashboard">
+            <button style={{
+              backgroundColor: '#fff',
+              color: '#000',
+              border: '1px solid #fff',
+              padding: '0.8rem 1.5rem',
+              fontSize: '1rem',
+              cursor: 'pointer',
+              fontWeight: 'bold'
+            }}>
+              Make Algorithm
+            </button>
+          </a>
       </div>
     </div>
   );
