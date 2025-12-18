@@ -1,6 +1,47 @@
 
 [
   {
+    "id": "2025-12-18T10:00:00.007Z",
+    "problemId": 1007,
+    "title": "Algorithm for Identifying Asymmetrical Actions (Selfishness)",
+    "timestamp": "18/12/2025, 18:00:07",
+    "synthesizedAlgorithm": {
+      "problemId": 1007,
+      "title": "Algorithm for Identifying Asymmetrical Actions (Selfishness)",
+      "description": "An algorithm to identify actions where the benefit flows primarily to one party at the expense of another, indicating a lack of reciprocity or fairness in an exchange.",
+      "summation": [
+        {
+          "title": "Dimensional Analysis (State Definition)",
+          "description": "Define the state of each party (A and B) before and after the transaction as vectors in a shared value space (e.g., resources, effort, information).",
+          "formula": "Transaction -> {v_A_initial, v_B_initial, v_A_final, v_B_final}"
+        },
+        {
+          "title": "Adaptive Anticipation (Value Change Calculation)",
+          "description": "Calculate the change in value (delta) for each party by measuring the difference between their final and initial state vectors.",
+          "formula": "ΔA = ||v_A_final - v_A_initial||; ΔB = ||v_B_final - v_B_initial||"
+        },
+        {
+          "title": "Comparative Analysis (Asymmetry Measurement)",
+          "description": "Measure the ratio or difference between the value changes (deltas) of the two parties. A high ratio or large difference indicates a highly asymmetrical or 'selfish' transaction.",
+          "formula": "AsymmetryScore = |ΔA - ΔB| or ΔA / ΔB"
+        }
+      ]
+    },
+    "sourceHistory": {
+      "topic": "An algorithm to define actions that are only self-serving/selfish.",
+      "messages": [
+        {
+          "role": "bot",
+          "content": "How would you define a 'selfish' action in the context of an exchange between two people?"
+        },
+        {
+          "role": "user",
+          "content": "It's when there is no return for an exchange, or high levels of inequality. One person benefits far more than the other."
+        }
+      ]
+    }
+  },
+  {
     "id": "2025-12-18T10:00:00.001Z",
     "problemId": 1001,
     "title": "Deviation from Expected State (Error) Algorithm",
@@ -571,27 +612,27 @@
       "summation": [
         {
           "title": "Concept Definition",
-          "description": "Deconstruct raw, unstructured customer feedback into quantifiable dimensions (e.g., pain points, feature requests) and sentiment metrics.",
+          "description": "Deconstructs raw, unstructured customer feedback into quantifiable dimensions (e.g., pain points, feature requests) and sentiment metrics.",
           "formula": "F_raw -> {D₁, S₁}, {D₂, S₂}, ..., {Dₙ, Sₙ}"
         },
         {
           "title": "Relational Measurement",
-          "description": "Quantify the relationships between defined feedback dimensions, business objectives, and user impact to determine the relative priority of each potential improvement.",
+          "description": "Quantifies the relationships between defined feedback dimensions, business objectives, and user impact to determine the relative priority of each potential improvement.",
           "formula": "P_i = Σ(w_j * R(D_i, Obj_j))"
         },
         {
           "title": "Adaptive System Design",
-          "description": "Integrate the prioritized insights into the existing product development pipeline, dynamically adjusting roadmaps, resource allocation, and sprint planning.",
+          "description": "Integrates the prioritized insights into the existing product development pipeline, dynamically adjusting roadmaps, resource allocation, and sprint planning.",
           "formula": "Roadmap_{t+1} = Update(Roadmap_t, P_{ranked})"
         },
         {
           "title": "Creative Synthesis",
-          "description": "Generate innovative product features, solutions, or modifications that effectively address the highest-priority feedback dimensions, fostering novel enhancements.",
+          "description": "Generates innovative product features, solutions, or modifications that effectively address the highest-priority feedback dimensions, fostering novel enhancements.",
           "formula": "P_k -> {Solution_1, Solution_2, ..., Solution_m}"
         },
         {
           "title": "Emergent Learning",
-          "description": "Monitor the performance and user reception of newly implemented features, identifying emergent patterns in user behavior and satisfaction, which then feed new data back for continuous refinement.",
+          "description": "Monitors the performance and user reception of newly implemented features, identifying emergent patterns in user behavior and satisfaction, which then feed new data back for continuous refinement.",
           "formula": "F_new = Analyze(U_{metrics})"
         }
       ]
