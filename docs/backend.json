@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "Question": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Question",
+      "type": "object",
+      "description": "Represents a question asked by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Question entity."
+        },
+        "text": {
+          "type": "string",
+          "description": "The text of the question asked by the user."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The date and time when the question was asked.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "timestamp"
+      ]
+    },
+    "Answer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Answer",
+      "type": "object",
+      "description": "Represents an answer to a specific question.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Answer entity."
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Reference to Question. (Relationship: Question 1:N Answer)"
+        },
+        "text": {
+          "type": "string",
+          "description": "The text of the answer provided."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The date and time when the answer was given.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "questionId",
+        "text",
+        "timestamp"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/questions/{questionId}",
+        "definition": {
+          "entityName": "Question",
+          "schema": {
+            "$ref": "#/backend/entities/Question"
+          },
+          "description": "Stores questions asked by users.",
+          "params": [
+            {
+              "name": "questionId",
+              "description": "Unique identifier for the question."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/questions/{questionId}/answers/{answerId}",
+        "definition": {
+          "entityName": "Answer",
+          "schema": {
+            "$ref": "#/backend/entities/Answer"
+          },
+          "description": "Stores answers related to specific questions.",
+          "params": [
+            {
+              "name": "questionId",
+              "description": "Unique identifier for the parent question."
+            },
+            {
+              "name": "answerId",
+              "description": "Unique identifier for the answer."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to store questions and their corresponding answers within the ParadoxPilot application. To ensure data integrity, security, and scalability, the following approach has been adopted:\n\n1.  **Questions Collection:** A top-level collection `/questions` stores all questions. Each document represents a single question, identified by a unique ID. Question documents contain fields like `text` and `timestamp`.\n2.  **Answers Subcollection:** Each question document has a subcollection named `answers`. This subcollection stores all answers related to that specific question. Each answer document contains fields like `text`, `timestamp`, and a reference to the parent question's ID (`questionId`). This hierarchical structure ensures that answers are directly associated with their respective questions and simplifies querying.\n\n**Authorization Independence:**\n\nThis structure inherently simplifies authorization. There's no need for complex `get()` calls to determine access rights. Since there are no specific user roles defined at this time, we assume public read access, however, this structure can be adapted as needed to use a membership model if questions and answers needed to be restricted to certain users.\n\n**QAPs Support:**\n\n*   Secure List Operations: The segregation of questions and answers into separate collections and subcollections facilitates secure list operations. Rules can be applied at the collection and subcollection levels to restrict access to specific questions or answers based on the application's requirements."
+  }
+}

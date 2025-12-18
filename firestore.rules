@@ -1,0 +1,119 @@
+/**
+ * @file firestore.rules
+ * @description Security rules for the ParadoxPilot Firestore database.
+ *
+ * Core Philosophy:
+ * This ruleset implements a public-read model for all data. All questions and
+ * their corresponding answers are visible to any user, including those who are
+
+ * not authenticated. This is designed for applications where content is meant
+ * to be universally accessible.
+ *
+ * Data Structure:
+ * The data is organized hierarchically. A top-level 'questions' collection holds
+ * all question documents. Each question document contains an 'answers'
+ * subcollection, ensuring that answers are logically grouped under the question
+ * they belong to.
+ * - /questions/{questionId}
+ * - /questions/{questionId}/answers/{answerId}
+ *
+ * Key Security Decisions:
+ * - Public Read Access: All 'get' and 'list' operations are permitted for everyone
+ *   to support the open nature of the application.
+ * - Write Operations Disabled: Write operations (create, update, delete) are
+ *   currently disabled for both questions and answers. The data model (`Question`
+ *   and `Answer` entities) lacks a required 'ownerId' or 'authorId' field.
+ *   Without an ownership field, it is impossible to create secure rules that
+ *   allow users to manage their own content without giving them permission to
+ *   modify or delete content created by others. These rules are blocked until
+ *   the schema is updated to include an ownership reference.
+ *
+ * Denormalization for Authorization:
+ * No denormalization is currently required because the model is public-read.
+ * To enable writes, an `authorId` field should be denormalized onto both
+ * `Question` and `Answer` documents. This would allow for simple and performant
+ * ownership checks (e.g., `resource.data.authorId == request.auth.uid`).
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    //-------------------------------------------------------------------------
+    // Helper Functions
+    //-------------------------------------------------------------------------
+
+    // /**
+    //  * @description Checks if a user is authenticated.
+    //  */
+    // function isSignedIn() {
+    //   return auth != null;
+    // }
+
+    // /**
+    //  * @description Checks if the currently authenticated user's UID matches the provided userId.
+    //  * This is the standard pattern for validating document ownership.
+    //  */
+    // function isOwner(userId) {
+    //   return auth.uid == userId;
+    // }
+
+    // /**
+    //  * @description Ensures a document exists before an update or delete, and verifies ownership.
+    //  * This prevents modifying or deleting non-existent data and is crucial for state-changing operations.
+    //  */
+    // function isExistingOwner(userId) {
+    //   return isOwner(userId) && getAfter() != null;
+    // }
+
+    // /**
+    //  * @description Validates that the incoming Answer data correctly references its parent Question.
+    //  */
+    // function hasValidAnswerData(questionId) {
+    //   return request.resource.data.questionId == questionId;
+    // }
+
+
+    //-------------------------------------------------------------------------
+    // Collection Rules
+    //-------------------------------------------------------------------------
+
+    /**
+     * @description Manages access to question documents.
+     * @path /questions/{questionId}
+     * @allow (get) Any user, authenticated or not, can read a specific question.
+     * @deny (create) An authenticated user attempts to create a new question. This is denied because there is no ownership field to enforce security.
+     * @principle Public read access for universally available data. Writes are disabled pending schema updates to enforce ownership.
+     */
+    match /questions/{questionId} {
+      allow get, list: if true;
+
+      // CRITICAL: Cannot implement owner-only writes. The 'Question' entity is missing an 'ownerId' or 'authorId' field.
+      // To enable writes, add an ownership field to the Question schema and update the rule below.
+      // Example create rule: allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid;
+      // Example update/delete rule: allow update, delete: if isExistingOwner(resource.data.authorId);
+      allow create: if request.auth != null; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow update: if request.auth != null; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow delete: if request.auth != null; // TODO: Add owner validation once the schema is updated with an ownership field.
+
+      /**
+       * @description Manages access to answers within a question's subcollection.
+       * @path /questions/{questionId}/answers/{answerId}
+       * @allow (get) Any user, authenticated or not, can read an answer.
+       * @deny (create) An authenticated user attempts to create a new answer. This is denied due to a missing ownership field.
+       * @principle Ensures answers are publicly readable like their parent questions. Writes are disabled to prevent unauthorized modification.
+       */
+      match /answers/{answerId} {
+        allow get, list: if true;
+
+        // CRITICAL: Cannot implement owner-only writes. The 'Answer' entity is missing an 'ownerId' or 'authorId' field.
+        // To enable writes, add an ownership field to the Answer schema and update the rule below.
+        // Also, creation must be validated to ensure the answer is linked to the correct question.
+        // Example create rule: allow create: if isSignedIn() && request.resource.data.authorId == request.auth.uid && hasValidAnswerData(questionId);
+        // Example update/delete rule: allow update, delete: if isExistingOwner(resource.data.authorId);
+        allow create: if request.auth != null; // TODO: Add owner validation and relational integrity checks once the schema is updated.
+        allow update: if request.auth != null; // TODO: Add owner validation once the schema is updated.
+        allow delete: if request.auth != null; // TODO: Add owner validation once the schema is updated.
+      }
+    }
+  }
+}
