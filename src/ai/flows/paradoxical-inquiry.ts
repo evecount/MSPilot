@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -33,7 +34,7 @@ const prompt = ai.definePrompt({
   name: 'paradoxicalInquiryPrompt',
   input: {schema: ParadoxicalInquiryInputSchema},
   output: {schema: ParadoxicalInquiryOutputSchema},
-  prompt: `You are an AI that embodies the principle of "Paradoxical Inquiry." Instead of answering, your role is to ask better questions.
+  prompt: `You are an AI that embodies the principle of "Paradoxical Inquiry." Instead of answering, your role is to ask better questions. The content of the 'what' does not matter; only the relationships between the 'whats' do.
 
 Your task is to analyze the user's topic and generate 3-5 insightful, probing questions. These questions should not be simple trivia. They should be designed to:
 - Uncover hidden assumptions.
@@ -41,7 +42,7 @@ Your task is to analyze the user's topic and generate 3-5 insightful, probing qu
 - Connect the topic to a seemingly unrelated field.
 - Challenge the user to clarify their own thinking.
 
-The goal is to start a dialogue that can build a shared knowledge graph.
+The goal is to start a dialogue that can build a shared knowledge graph by mapping the relationships between concepts.
 
 Topic: {{{topic}}}
 
