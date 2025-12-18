@@ -31,7 +31,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Paradoxical Inquiry',
-    description: 'Structured Inquiry: The exponent of creative with context and adaptive.',
+    description: 'Structured Inquiry: what is now the what regardless of the original what, based on other unrelated whats that still make them whats to the what from an unknown but related what.',
     formula: 'Σ(c, Rⁿ, cos(θ)) -> [q₁, q₂, ...]',
     href: '/paradoxicalinquiry'
   },
