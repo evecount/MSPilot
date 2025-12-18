@@ -15,91 +15,91 @@
     {
         "id": "dimensional_analysis",
         "topic": "Dimensional Analysis",
-        "openingLine": "If you had to map the concept of 'justice' into a vector space, what would be the first three dimensions you would define?",
+        "openingLine": "What are the three most important features that make a 'good' movie?",
         "randomQuestions": [
-            "What are the features of an abstract concept?",
-            "How do you measure what you can't see?",
-            "Is similarity just a matter of distance?",
-            "Can any idea be quantified?",
-            "What is the 'shape' of a problem?"
+            "What makes a good movie?",
+            "How do you define 'success'?",
+            "What are the ingredients of a great vacation?",
+            "How would you describe a perfect meal?",
+            "What defines a 'fun' weekend?"
         ]
     },
     {
         "id": "comparative_analysis",
         "topic": "Comparative Analysis",
-        "openingLine": "Consider two opposing ideas: 'absolute freedom' and 'total security'. What is the geometric relationship between them, and where does the point of optimal balance lie?",
+        "openingLine": "What's the bigger priority for a city: building more parks or more parking lots?",
         "randomQuestions": [
-            "What is the opposite of 'complexity'?",
-            "How can two contradictory things both be true?",
-            "Is opposition a conflict or a tension?",
-            "What does a cosine similarity of zero truly mean?",
-            "How do you measure the 'distance' between two feelings?"
+            "More parks or more parking?",
+            "Career or personal life?",
+            "Save money or travel the world?",
+            "What's more important: comfort or style?",
+            "Spontaneity or a detailed plan?"
         ]
     },
     {
         "id": "creative_synthesis",
         "topic": "Creative Synthesis",
-        "openingLine": "Imagine you have to create a new form of music by blending the vectors for 'heavy metal' and 'classical baroque'. What would the resulting synthesis sound and feel like?",
+        "openingLine": "If you had to combine a library with a coffee shop, what's a new, creative service you could offer?",
         "randomQuestions": [
-            "Is creativity combination or invention?",
-            "Can an algorithm generate a truly novel idea?",
-            "What is the formula for an 'aha!' moment?",
-            "How do you blend concepts without just averaging them?",
-            "Where do new ideas come from?"
+            "How could you combine a gym and a library?",
+            "What if a restaurant was also a concert hall?",
+            "Design a car that feels like a living room.",
+            "What's a new food that combines sweet and spicy?",
+            "Invent a sport that mixes swimming and basketball."
         ]
     },
     {
         "id": "adaptive_anticipation",
         "topic": "Adaptive Anticipation",
-        "openingLine": "If a user's recent actions are a vector trajectory pointing towards 'learning guitar', what is the next logical need (Vn+1) we should anticipate for them before they even ask?",
+        "openingLine": "After someone buys a plane ticket, what's the most helpful thing you could suggest to them next?",
         "randomQuestions": [
-            "Is prediction just pattern recognition?",
-            "How do you know what someone wants before they do?",
-            "What's the difference between helping and intruding?",
-            "Can you predict intent from behavior?",
-            "How does a system learn to be proactive?"
+            "What's the next step after buying a concert ticket?",
+            "Someone just finished a marathon. What do they need?",
+            "After a big project launch, what should a team do?",
+            "You see storm clouds. What do you do?",
+            "Your friend is moving. How can you help?"
         ]
     },
     {
         "id": "emergent_inquiry",
         "topic": "Emergent Inquiry",
-        "openingLine": "I have a single word: 'truth'. I need to build a knowledge graph around it, but I know nothing. What is the first question you would have me ask to begin this journey?",
+        "openingLine": "Let's talk about 'community'. To understand it better, what's the first question I should ask?",
         "randomQuestions": [
-            "Is knowledge discovered or created?",
-            "What is the most powerful question you can ask?",
-            "How does a dialogue create a shared understanding?",
-            "Can an AI be truly curious?",
-            "When is a question more valuable than an answer?"
+            "How can we understand 'leadership'?",
+            "What's the first step to learning a new skill?",
+            "I want to understand 'creativity'. Where do I start?",
+            "Let's explore the idea of 'balance'.",
+            "How would you explain 'sustainability' to me?"
         ]
     },
     {
         "id": "serendipity_engine",
         "topic": "Serendipity Engine",
-        "openingLine": "We need to improve battery technology. The Serendipity Engine suggests we look at fungal mycelium. What is the non-obvious, geometrically distant connection between these two concepts?",
+        "openingLine": "To design a better traffic light, an AI suggested studying how ants find food. What could be the surprising connection?",
         "randomQuestions": [
-            "What is the algorithm for a lucky break?",
-            "How do you find what you're not looking for?",
-            "Is innovation a random walk or a guided search?",
-            "What's the value of an 'interesting' mistake?",
-            "How do you formalize the process of 'stumbling upon' a solution?"
+            "What can we learn about teamwork from a flock of birds?",
+            "How could a spider web inspire a new building material?",
+            "What does a forest have in common with a city?",
+            "How is a river like the internet?",
+            "What could a chef learn from a musician?"
         ]
     },
     {
         "id": "contextual_understanding",
         "topic": "Contextual Understanding",
-        "openingLine": "A user says, 'This is great.' How do you algorithmically determine if the subtext vector (v) indicates genuine delight or biting sarcasm, and how does its angle to the literal meaning (u) reveal the truth?",
+        "openingLine": "Your friend says, 'I'm fine' after a bad day. What do they *really* mean?",
         "randomQuestions": [
-            "What's the difference between what is said and what is meant?",
-            "Can you quantify subtext?",
-            "Is language a code or a landscape?",
-            "How does context change the 'shape' of a word?",
-            "What is the vector for irony?"
+            "What's the hidden meaning in a sigh?",
+            "Is 'This is interesting' a compliment or not?",
+            "How do you know when 'yes' really means 'no'?",
+            "What's the subtext of a one-word text message?",
+            "What does 'Don't worry about it' actually mean?"
         ]
     },
     {
         "id": "riemann_hypothesis",
         "topic": "How do prime numbers hide their patterns? (Riemann Hypothesis)",
-        "openingLine": "Prime numbers often feel like random anomalies, yet the Riemann Hypothesis suggests a profound hidden melody orchestrating their appearance. What's your first thought about how such a fundamental pattern could remain so elusive?",
+        "openingLine": "Prime numbers seem to appear randomly. What's your gut feeling on how they might actually be connected?",
         "randomQuestions": [
             "Are prime numbers random or deterministic?",
             "What does it mean for numbers to have 'geometry'?",
@@ -111,7 +111,7 @@
     {
         "id": "hodge_conjecture",
         "topic": "Is there a universal pattern connecting number theory and geometry? (Hodge Conjecture)",
-        "openingLine": "Consider this: what if the elegance of geometric shapes, from the simplest circle to the most complex manifold, secretly arose from the abstract world of numbers, woven by a universal pattern we're only just beginning to grasp?",
+        "openingLine": "Imagine a beautiful painting. Could you describe its essence using only numbers?",
         "randomQuestions": [
             "Can every shape be described by an equation?",
             "What is the relationship between form and formula?",
@@ -123,7 +123,7 @@
     {
         "id": "yang_mills",
         "topic": "Is there a mathematical 'Theory of Everything'? (Yang-Mills and Mass Gap)",
-        "openingLine": "The Yang-Mills theory describes the forces that hold atoms together, yet it predicts massless particles. How can something with no mass create the solid world we see? What's your intuition?",
+        "openingLine": "In physics, some particles that create forces are massless. How can something with no mass create the solid world we see?",
         "randomQuestions": [
             "How can something emerge from nothing?",
             "What is the difference between a particle and a wave?",
@@ -135,7 +135,7 @@
     {
         "id": "navier_stokes",
         "topic": "How does turbulence in air and water really work? (Navier-Stokes Equation)",
-        "openingLine": "Turbulence, from smoke from a candle to the currents of the ocean, remains one of physics' great mysteries. If turbulence is the 'answer', what was the 'question'?",
+        "openingLine": "Think about smoke swirling from a candle. Is that motion complete chaos, or is there a hidden order to it?",
         "randomQuestions": [
             "Is turbulence chaos or a higher form of order?",
             "Can we ever fully predict the weather?",
@@ -147,7 +147,7 @@
     {
         "id": "p_vs_np",
         "topic": "What's the fastest way to solve any 'find the answer' problem? (P vs NP)",
-        "openingLine": "If finding a solution to a problem was as easy as verifying a given solution is correct, what would be the first 'unsolvable' problem you would try to tackle?",
+        "openingLine": "Is it harder to come up with a brilliant new idea, or to recognize one when you see it?",
         "randomQuestions": [
             "What's the difference between solving and checking?",
             "Could creativity be automated?",
