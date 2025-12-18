@@ -194,7 +194,7 @@ export default function DashboardPage() {
             const problemId = Date.now();
             const finalSolution: SynthesizedAlgorithm = { ...result, problemId };
             setSynthesizedSolution(finalSolution);
-setActiveConversation(null); 
+            setActiveConversation(null); 
 
             // Save to Firestore
             const newConversation: Omit<Conversation, 'id' | 'timestamp'> = {
