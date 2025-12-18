@@ -152,9 +152,10 @@ async function getWhitepaperContent() {
     try {
         const fileContent = await fs.readFile(filePath, 'utf8');
         return fileContent;
-    } catch (error) {
+    } catch (error: any) {
         console.error("Error reading whitepaper:", error);
-        return "Error: Could not load the whitepaper content. The file may be missing or unreadable.";
+        // Return a user-friendly error message to be displayed on the page
+        return `Error: Could not load the whitepaper content. The file may be missing or unreadable.\n\nDetails: ${error.message}`;
     }
 }
 
