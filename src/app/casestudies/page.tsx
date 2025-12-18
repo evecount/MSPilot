@@ -110,7 +110,163 @@ const briefs = [
             }
         ]
     },
-    // ... other briefs
+    {
+        id: "retail",
+        name: "Retail",
+        company: "Amazon / Netflix",
+        problem: "How can we build a recommendation engine that not only suggests similar items but also introduces users to novel, serendipitous discoveries they wouldn't have found otherwise?",
+        steps: [
+            {
+                step: 1,
+                title: "Vectorize User & Item Profiles",
+                description: "Convert user preferences and item attributes into high-dimensional vectors.",
+                tools: ["Dimensional Analysis"]
+            },
+            {
+                step: 2,
+                title: "Measure Similarity",
+                description: "Use cosine similarity to find items that are conceptually aligned with a user's known preferences, providing reliable recommendations.",
+                tools: ["Comparative Analysis"]
+            },
+            {
+                step: 3,
+                title: "Introduce Serendipity",
+                description: "Intentionally select items that are geometrically distant but share a subtle, non-obvious connection to the user's profile, sparking novel discovery.",
+                tools: ["Serendipity Engine"]
+            },
+            {
+                step: 4,
+                title: "Adapt to Feedback",
+                description: "Analyze how users interact with both similar and serendipitous recommendations to continuously refine their profile vector.",
+                tools: ["Adaptive Anticipation"]
+            }
+        ],
+        summation: [
+            {
+                title: "Vector Definition",
+                description: "Map users and items to vectors in a shared N-dimensional space.",
+                formula: "User -> u, Item -> v"
+            },
+            {
+                title: "Similarity Recommendation",
+                description: "Recommend items where the cosine similarity between the user and item vector is high.",
+                formula: "recommend if cos(u, v) > 0.8"
+            },
+            {
+                title: "Serendipity Recommendation",
+                description: "Recommend items that are geometrically distant but share a minimal, non-zero alignment, maximizing novelty.",
+                formula: "recommend if argmax(d(u, v)) s.t. cos(u, v) > 0.1"
+            },
+            {
+                title: "Profile Adaptation",
+                description: "Update the user's vector based on their interaction with recommendations, refining future suggestions.",
+                formula: "u_t+1 = f(u_t, interaction)"
+            }
+        ]
+    },
+    {
+        id: "real-estate",
+        name: "Real Estate",
+        company: "McDonald's",
+        problem: "How can we predict the next high-growth neighborhood (gentrification) by analyzing subtle, leading indicators before property values skyrocket?",
+        steps: [
+            {
+                step: 1,
+                title: "Define Neighborhood Vectors",
+                description: "For each neighborhood, create a vector of features including demographics, business types, permit applications, and social media activity.",
+                tools: ["Dimensional Analysis"]
+            },
+            {
+                step: 2,
+                title: "Track Vector Trajectories",
+                description: "Analyze the change (velocity) of these neighborhood vectors over time to identify which features are changing most rapidly.",
+                tools: ["Adaptive Anticipation"]
+            },
+            {
+                step: 3,
+                title: "Compare to Growth Patterns",
+                description: "Compare the trajectory of a target neighborhood to the historical trajectories of previously gentrified areas to find a pattern match.",
+                tools: ["Comparative Analysis"]
+            },
+            {
+                step: 4,
+                title: "Generate Growth Score",
+                description: "Synthesize the rate of change and pattern match into a single 'Gentrification Score' to rank neighborhoods by future potential.",
+                tools: ["Creative Synthesis"]
+            }
+        ],
+        summation: [
+            {
+                title: "Vector Definition",
+                description: "Define each neighborhood as a time-series of vectors.",
+                formula: "Neighborhood -> [v_t1, v_t2, v_t3...]"
+            },
+            {
+                title: "Velocity Calculation",
+                description: "Calculate the 'velocity' of change for each neighborhood vector to measure its rate of transformation.",
+                formula: "Δv = v_t2 - v_t1"
+            },
+            {
+                title: "Pattern Matching",
+                description: "Measure the similarity between a neighborhood's velocity vector (Δv_target) and the historical velocity vectors of known growth areas (Δv_growth).",
+                formula: "cos(Δv_target, Δv_growth)"
+            },
+            {
+                title: "Score Synthesis",
+                description: "Blend the magnitude of the velocity and the pattern match score to produce a final predictive ranking.",
+                formula: "Score = blend(||Δv_target||, cos(Δv))"
+            }
+        ]
+    },
+    {
+        id: "finance",
+        name: "Finance",
+        company: "Bridgewater",
+        problem: "How can we quantify a company's 'brand value' or 'trustworthiness'—intangible assets not found on a balance sheet—to make better investment decisions?",
+        steps: [
+            {
+                step: 1,
+                title: "Extract Semantic Concepts",
+                description: "Analyze news articles, social media, and earnings calls to extract semantic concepts related to the company.",
+                tools: ["Contextual Understanding"]
+            },
+            {
+                step: 2,
+                title: "Vectorize Intangibles",
+                description: "Define abstract concepts like 'trust', 'innovation', and 'risk' as vectors based on the extracted semantic data.",
+                tools: ["Dimensional Analysis"]
+            },
+            {
+                step: 3,
+                title: "Measure Alignment",
+                description: "Compare the company's 'trust' vector against an ideal 'trustworthy company' benchmark vector to quantify its brand alignment.",
+                tools: ["Comparative Analysis"]
+            },
+            {
+                step: 4,
+                title: "Synthesize into a Score",
+                description: "Combine the alignment scores for various intangible assets (trust, innovation, etc.) into a single, actionable 'Brand Value Score'.",
+                tools: ["Creative Synthesis"]
+            }
+        ],
+        summation: [
+            {
+                title: "Semantic Vectorization",
+                description: "Convert textual data about a company into a semantic vector representing concepts like 'trust' or 'innovation'.",
+                formula: "f(text_corpus) -> v_trust"
+            },
+            {
+                title: "Benchmark Comparison",
+                description: "Measure the cosine similarity between the company's 'trust' vector and an idealized 'benchmark' trust vector.",
+                formula: "cos(v_trust, v_benchmark)"
+            },
+            {
+                title: "Score Synthesis",
+                description: "Create a composite 'Brand Value' score by taking a weighted blend of the alignment scores for various intangible vectors.",
+                formula: "Value = blend(cos_trust, cos_innovation, ...)"
+            }
+        ]
+    }
 ];
 
 export default function CaseStudiesPage() {

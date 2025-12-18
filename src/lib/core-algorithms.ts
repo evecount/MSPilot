@@ -8,7 +8,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Contextual Understanding',
-    icon: 'MessageSquareText',
+    icon: 'MessageSquare',
     description: 'Semantic Deconstruction: Separating literal meaning from subtext.',
     formula: 'f(x) -> { u, v }',
     href: '/contextualunderstanding'
@@ -29,7 +29,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Adaptive Anticipation',
-    icon: 'Sparkles',
+    icon: 'Sparkle',
     description: 'Intent Projection: What because of what.',
     formula: 'ƒ(V₁, V₂...Vₙ) -> Vₙ₊₁',
     href: '/adaptiveanticipation'
@@ -43,7 +43,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Serendipity Engine',
-    icon: 'Sparkles',
+    icon: 'Flame',
     description: 'Constrained Randomness: What exists alongside what is that is akin to.',
     formula: 'argmax(d(c_ref, c_prop))',
     href: '/serendipityengine'
