@@ -6,7 +6,6 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { spontaneousConversation, type SpontaneousConversationOutput } from '@/ai/flows/spontaneous-conversation';
 import { AppSidebar } from '@/components/AppSidebar';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
-import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
 import spinnerContent from '@/lib/spinner-content.json';
 import { useUser, useFirestore } from '@/firebase/provider';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -205,13 +204,11 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
 
         try {
-            const historyPayload = {
-                topic: updatedConversation.topic,
-                messages: updatedConversation.messages,
-            };
-
-            const result: SerendipityEngineOutput = await serendipityEngine({
-              history: JSON.stringify(historyPayload),
+            // Use proposeSummation for the AI-led flow, treating the topic as the title
+            // and the user's message as the description.
+            const result: ProposeSummationOutput = await proposeSummation({
+              title: updatedConversation.topic,
+              description: userMessage.content,
             });
 
             const problemId = Date.now();
@@ -431,5 +428,5 @@ export default function DashboardPage() {
         </div>
       </main>
     </div>
-  )
+  );
 }
