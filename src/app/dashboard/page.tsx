@@ -1,9 +1,7 @@
-
 'use client';
 
 import Link from 'next/link'
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { Loader2 } from 'lucide-react'
 import { spontaneousConversation, type SpontaneousConversationOutput } from '@/ai/flows/spontaneous-conversation';
 import { AppSidebar } from '@/components/AppSidebar';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
@@ -270,7 +268,7 @@ export default function DashboardPage() {
     
     const getSpinnerButtonContent = () => {
         if (isStartingConversation || isUserLoading) {
-            return <Loader2 className="animate-spin" />;
+            return "Starting...";
         }
         return spinningContent.topic;
     };
@@ -366,7 +364,7 @@ export default function DashboardPage() {
                                   display: 'flex',
                                   alignItems: 'center',
                               }}>
-                                  <Loader2 className="animate-spin" style={{marginRight: '0.5rem'}} /> Synthesizing...
+                                  Synthesizing...
                               </div>
                           </div>
                       )}
@@ -382,7 +380,7 @@ export default function DashboardPage() {
                           disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}
                       />
                       <button type="submit" style={{marginTop: '0.5rem', width: '100%'}} disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}>
-                        {isSendingMessage ? <Loader2 className="animate-spin" /> : 'Send & Synthesize'}
+                        {isSendingMessage ? "Synthesizing..." : 'Send & Synthesize'}
                       </button>
                   </form>
               </div>
@@ -416,7 +414,7 @@ export default function DashboardPage() {
                     />
                 </div>
                 <button type="submit" disabled={isProposing || isSendingMessage || isUserLoading} style={{width: '100%'}}>
-                    {isProposing ? <><Loader2 className="animate-spin" /> Proposing...</> : 'Propose Summation'}
+                    {isProposing ? "Proposing..." : 'Propose Summation'}
                 </button>
               </form>
           </div>

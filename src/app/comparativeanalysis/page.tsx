@@ -1,16 +1,8 @@
 
 'use client';
 import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { AppSidebar } from "@/components/AppSidebar";
 import { comparativeAnalysis, type ComparativeAnalysisInput, type ComparativeAnalysisOutput } from "@/ai/flows/comparative-analysis";
-
-const formSchema = z.object({
-  conceptA: z.string().min(3, { message: "Please enter a concept." }),
-  conceptB: z.string().min(3, { message: "Please enter a concept." }),
-});
 
 type HistoryItem = {
   id: string;
@@ -20,6 +12,8 @@ type HistoryItem = {
 };
 
 export default function ComparativeAnalysisPage() {
+  const [conceptA, setConceptA] = useState('');
+  const [conceptB, setConceptB] = useState('');
   const [result, setResult] = useState<ComparativeAnalysisOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -49,17 +43,16 @@ export default function ComparativeAnalysisPage() {
     alert("History Cleared");
   };
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      conceptA: "",
-      conceptB: "",
-    },
-  });
-
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!conceptA || !conceptB) {
+      alert("Please enter both concepts.");
+      return;
+    }
+    
     setIsLoading(true);
     setResult(null);
+    const values = { conceptA, conceptB };
     try {
       const output = await comparativeAnalysis(values);
       setResult(output);
@@ -86,7 +79,7 @@ export default function ComparativeAnalysisPage() {
         </div>
         <div className="brutalist-grid brutalist-grid-2-col">
           <div className="card">
-              <form onSubmit={form.handleSubmit(onSubmit)} style={{border: 'none', padding: 0, boxShadow: 'none'}}>
+              <form onSubmit={onSubmit} style={{border: 'none', padding: 0, boxShadow: 'none'}}>
                   <h3>Comparison Tool</h3>
                   <p>Enter two concepts to measure their semantic relationship.</p>
                   
@@ -97,9 +90,9 @@ export default function ComparativeAnalysisPage() {
                           id="conceptA"
                           placeholder="e.g., 'Ship a tomato from Peru to France'"
                           style={{width: '100%', minHeight: '100px'}}
-                          {...form.register("conceptA")}
+                          value={conceptA}
+                          onChange={(e) => setConceptA(e.target.value)}
                       />
-                      {form.formState.errors.conceptA && <p style={{color: 'red'}}>{form.formState.errors.conceptA.message}</p>}
                     </div>
                     <div>
                       <label htmlFor="conceptB">Concept B</label>
@@ -107,9 +100,9 @@ export default function ComparativeAnalysisPage() {
                           id="conceptB"
                           placeholder="e.g., 'Bring a book from Manhattan to the Bronx'"
                           style={{width: '100%', minHeight: '100px'}}
-                          {...form.register("conceptB")}
+                          value={conceptB}
+                          onChange={(e) => setConceptB(e.target.value)}
                       />
-                       {form.formState.errors.conceptB && <p style={{color: 'red'}}>{form.formState.errors.conceptB.message}</p>}
                     </div>
                   </div>
                   <button type="submit" disabled={isLoading} style={{width: '100%'}}>

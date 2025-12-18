@@ -1,15 +1,8 @@
 
 'use client';
 import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { AppSidebar } from "@/components/AppSidebar";
 import { adaptiveAnticipation, type AdaptiveAnticipationInput, type AdaptiveAnticipationOutput } from "@/ai/flows/adaptive-anticipation";
-
-const formSchema = z.object({
-  message: z.string().min(1, { message: "Message cannot be empty." }),
-});
 
 type Message = {
   role: "user" | "bot";
@@ -35,6 +28,7 @@ export default function AdaptiveAnticipationPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [feedbackText, setFeedbackText] = useState("");
+  const [currentMessage, setCurrentMessage] = useState("");
 
   useEffect(() => {
     const storedHistory = localStorage.getItem("adaptiveAnticipationHistory");
@@ -86,14 +80,11 @@ export default function AdaptiveAnticipationPage() {
     setFeedbackText("");
   };
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: { message: "" },
-  });
-
-  function onMessageSubmit(values: z.infer<typeof formSchema>) {
-    setMessages((prev) => [...prev, { role: "user", content: values.message }]);
-    form.reset();
+  function onMessageSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!currentMessage) return;
+    setMessages((prev) => [...prev, { role: "user", content: currentMessage }]);
+    setCurrentMessage("");
   }
 
   async function onAnticipate() {
@@ -166,10 +157,10 @@ export default function AdaptiveAnticipationPage() {
                 ))}
               </div>
               <form
-                onSubmit={form.handleSubmit(onMessageSubmit)}
+                onSubmit={onMessageSubmit}
                 style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem', border: 'none', padding: 0, boxShadow: 'none' }}
               >
-                <input type="text" {...form.register('message')} placeholder="Type your message..." style={{flexGrow: 1}}/>
+                <input type="text" value={currentMessage} onChange={(e) => setCurrentMessage(e.target.value)} placeholder="Type your message..." style={{flexGrow: 1}}/>
                 <button type="submit">Send</button>
               </form>
             </div>

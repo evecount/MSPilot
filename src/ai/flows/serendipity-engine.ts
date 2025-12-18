@@ -53,7 +53,7 @@ ${CORE_ALGORITHMS.map(a => `- ${a.title}: ${a.description} - Formula: ${a.formul
 
 **CRITICAL INSTRUCTIONS:**
 1.  **DECONSTRUCT THE ANSWER:** Your primary job is to analyze the USER'S ANSWER. Identify the core concepts, the logic, and the relationships they proposed. If they use words like "angle," "distance," "connection," "depends on," treat that as a direct instruction for which core algorithms to use.
-2.  **CREATE A CUSTOM SUMMATION:** Build a step-by-step \`summation\` that is a DIRECT reflection of the user's logic. DO NOT use a generic or pre-canned algorithm. The summation must explain the intellectual leap from the question to the user's specific answer. The summation must be 2 to 5 steps long.
+2.  **CREATE A CUSTOM SUMMATION:** Build a step-by-step 'summation' that is a DIRECT reflection of the user's logic. DO NOT use a generic or pre-canned algorithm. The summation must explain the intellectual leap from the question to the user's specific answer. The summation must be 2 to 5 steps long.
 3.  **SYNTHESIZE A TITLE & DESCRIPTION:** Based on the user's unique answer, create a new title and description that synthesizes the original question and the user's answer into a single, new idea.
 
 EXAMPLE:

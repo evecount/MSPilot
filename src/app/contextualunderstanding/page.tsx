@@ -1,17 +1,9 @@
 
 'use client';
 import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { AppSidebar } from "@/components/AppSidebar";
 import { contextualUnderstanding, type ContextualUnderstandingInput, type ContextualUnderstandingOutput } from "@/ai/flows/contextual-understanding";
 
-const formSchema = z.object({
-  userInput: z.string().min(10, {
-    message: "Please enter at least 10 characters.",
-  }),
-});
 
 type HistoryItem = {
   id: string;
@@ -27,6 +19,7 @@ type HistoryItem = {
 const feedbackEmojis = ["👍", "👎", "🤯", "🤔", "😂"];
 
 export default function ContextualUnderstandingPage() {
+  const [userInput, setUserInput] = useState('');
   const [result, setResult] = useState<ContextualUnderstandingOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -77,16 +70,15 @@ export default function ContextualUnderstandingPage() {
     setFeedbackText("");
   };
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      userInput: "",
-    },
-  });
-
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (userInput.length < 10) {
+      alert("Please enter at least 10 characters.");
+      return;
+    }
     setIsLoading(true);
     setResult(null);
+    const values = { userInput };
     try {
       const output = await contextualUnderstanding(values);
       setResult(output);
@@ -113,15 +105,15 @@ export default function ContextualUnderstandingPage() {
         </div>
         <div className="brutalist-grid brutalist-grid-2-col">
           <div className="card">
-              <form onSubmit={form.handleSubmit(onSubmit)} style={{border: 'none', padding: 0, boxShadow: 'none'}}>
+              <form onSubmit={onSubmit} style={{border: 'none', padding: 0, boxShadow: 'none'}}>
                   <h3>Analysis Tool</h3>
                   <p>Enter text to explore its hidden layers.</p>
                   <textarea
                       placeholder="Enter any text, phrase, or feeling you'd like to explore..."
                       style={{minHeight: '150px', width: '100%', margin: '1rem 0'}}
-                      {...form.register("userInput")}
+                      value={userInput}
+                      onChange={(e) => setUserInput(e.target.value)}
                   />
-                  {form.formState.errors.userInput && <p style={{color: 'red'}}>{form.formState.errors.userInput.message}</p>}
                   <button type="submit" disabled={isLoading} style={{width: '100%'}}>
                     {isLoading ? "Analyzing..." : "Analyze"}
                   </button>

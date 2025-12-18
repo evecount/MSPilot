@@ -1,16 +1,9 @@
 
 'use client';
 import { useState, useEffect } from "react";
-import { useForm, useFieldArray } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { AppSidebar } from "@/components/AppSidebar";
 import { creativeSynthesis, type CreativeSynthesisInput, type CreativeSynthesisOutput } from "@/ai/flows/creative-synthesis";
 
-const formSchema = z.object({
-  concepts: z.array(z.object({ value: z.string().min(1, "Concept cannot be empty.") })).min(2, "At least two concepts are required."),
-  synthesisType: z.enum(['idea', 'artwork', 'story']),
-});
 
 type HistoryItem = {
   id: string;
@@ -26,6 +19,8 @@ type HistoryItem = {
 const feedbackEmojis = ["👍", "👎", "🤯", "🤔", "😂"];
 
 export default function CreativeSynthesisPage() {
+  const [concepts, setConcepts] = useState(['', '']);
+  const [synthesisType, setSynthesisType] = useState<'idea' | 'artwork' | 'story'>('idea');
   const [result, setResult] = useState<CreativeSynthesisOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -76,25 +71,33 @@ export default function CreativeSynthesisPage() {
     setFeedbackText("");
   };
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      concepts: [{ value: "" }, { value: "" }],
-      synthesisType: "idea",
-    },
-  });
+  const handleConceptChange = (index: number, value: string) => {
+    const newConcepts = [...concepts];
+    newConcepts[index] = value;
+    setConcepts(newConcepts);
+  };
 
-  const { fields, append, remove } = useFieldArray({
-    control: form.control,
-    name: "concepts",
-  });
+  const addConcept = () => {
+    setConcepts([...concepts, '']);
+  };
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  const removeConcept = (index: number) => {
+    const newConcepts = concepts.filter((_, i) => i !== index);
+    setConcepts(newConcepts);
+  };
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const filteredConcepts = concepts.filter(c => c.trim() !== '');
+    if (filteredConcepts.length < 2) {
+      alert("Please provide at least two concepts.");
+      return;
+    }
+    
     setIsLoading(true);
     setResult(null);
     try {
-      const concepts = values.concepts.map(c => c.value);
-      const input = { concepts, synthesisType: values.synthesisType };
+      const input = { concepts: filteredConcepts, synthesisType };
       const output = await creativeSynthesis(input);
       setResult(output);
       saveToHistory(input, output);
@@ -120,41 +123,41 @@ export default function CreativeSynthesisPage() {
         </div>
         <div className="brutalist-grid brutalist-grid-2-col">
           <div className="card">
-            <form onSubmit={form.handleSubmit(onSubmit)} style={{border: 'none', padding: 0, boxShadow: 'none'}}>
+            <form onSubmit={onSubmit} style={{border: 'none', padding: 0, boxShadow: 'none'}}>
               <h3>Synthesis Tool</h3>
               <p>Enter two or more concepts to generate a novel creation.</p>
               
               <div style={{margin: '1rem 0'}}>
                   <label>Concepts to Synthesize</label>
-                  {fields.map((field, index) => (
-                      <div key={field.id} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                  {concepts.map((concept, index) => (
+                      <div key={index} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
                           <input 
                               placeholder={`Concept ${index + 1}...`} 
-                              {...form.register(`concepts.${index}.value`)}
+                              value={concept}
+                              onChange={(e) => handleConceptChange(index, e.target.value)}
                               style={{flexGrow: 1}}
                           />
-                          {fields.length > 2 && (
-                              <button type="button" onClick={() => remove(index)}>X</button>
+                          {concepts.length > 2 && (
+                              <button type="button" onClick={() => removeConcept(index)}>X</button>
                           )}
                       </div>
                   ))}
-                  <button type="button" onClick={() => append({ value: "" })}>
+                  <button type="button" onClick={addConcept}>
                       + Add Concept
                   </button>
-                  {form.formState.errors.concepts && <p style={{color: 'red'}}>{form.formState.errors.concepts.message}</p>}
               </div>
 
               <div style={{margin: '1rem 0'}}>
                   <label>Synthesis Type</label>
                   <div style={{display: 'flex', gap: '1rem'}}>
                       <label>
-                          <input type="radio" {...form.register("synthesisType")} value="idea" /> Idea
+                          <input type="radio" name="synthesisType" value="idea" checked={synthesisType === 'idea'} onChange={() => setSynthesisType('idea')} /> Idea
                       </label>
                       <label>
-                          <input type="radio" {...form.register("synthesisType")} value="artwork" /> Artwork
+                          <input type="radio" name="synthesisType" value="artwork" checked={synthesisType === 'artwork'} onChange={() => setSynthesisType('artwork')} /> Artwork
                       </label>
                       <label>
-                          <input type="radio" {...form.register("synthesisType")} value="story" /> Story
+                          <input type="radio" name="synthesisType" value="story" checked={synthesisType === 'story'} onChange={() => setSynthesisType('story')} /> Story
                       </label>
                   </div>
               </div>

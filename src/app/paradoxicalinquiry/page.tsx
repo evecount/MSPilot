@@ -1,17 +1,8 @@
 
 'use client';
 import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { AppSidebar } from "@/components/AppSidebar";
 import { paradoxicalInquiry, type ParadoxicalInquiryOutput } from "@/ai/flows/paradoxical-inquiry";
-
-const formSchema = z.object({
-  topic: z.string().min(10, {
-    message: "Please enter at least 10 characters.",
-  }),
-});
 
 type ConversationMessage = {
   role: 'user' | 'bot';
@@ -34,6 +25,7 @@ type ActiveInquiry = {
 }
 
 export default function ParadoxicalInquiryPage() {
+  const [topic, setTopic] = useState('');
   const [activeInquiry, setActiveInquiry] = useState<ActiveInquiry | null>(null);
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -68,27 +60,25 @@ export default function ParadoxicalInquiryPage() {
   const clearHistory = () => {
     setHistory([]);
     setActiveInquiry(null);
-    form.reset();
+    setTopic('');
     localStorage.removeItem("emergentInquiryHistory");
     alert("History Cleared");
     setIsHistoryOpen(false);
   }
   
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      topic: "",
-    },
-  });
-
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (topic.length < 10) {
+      alert("Please enter a topic with at least 10 characters.");
+      return;
+    }
     setIsLoading(true);
     setActiveInquiry(null);
     try {
-      const output: ParadoxicalInquiryOutput = await paradoxicalInquiry(values);
+      const output: ParadoxicalInquiryOutput = await paradoxicalInquiry({ topic });
       const newInquiry: ActiveInquiry = {
         id: new Date().toISOString(),
-        topic: values.topic,
+        topic: topic,
         questions: output.questions,
         conversation: []
       };
@@ -118,7 +108,7 @@ export default function ParadoxicalInquiryPage() {
   }
 
   const loadFromHistory = (item: HistoryItem) => {
-    form.setValue('topic', item.topic);
+    setTopic(item.topic);
     setActiveInquiry({
       id: item.id,
       topic: item.topic,
@@ -130,7 +120,7 @@ export default function ParadoxicalInquiryPage() {
   
   const startNewInquiry = () => {
       setActiveInquiry(null);
-      form.reset();
+      setTopic('');
   }
 
   return (
@@ -179,13 +169,13 @@ export default function ParadoxicalInquiryPage() {
                           )}
                       </div>
                       {!activeInquiry ? (
-                            <form onSubmit={form.handleSubmit(onSubmit)} style={{border: 'none', boxShadow: 'none', padding: 0}}>
+                            <form onSubmit={onSubmit} style={{border: 'none', boxShadow: 'none', padding: 0}}>
                               <textarea
                                   placeholder="For example: 'The history of artificial intelligence...'"
                                   style={{minHeight: '150px', width: '100%', margin: '1rem 0'}}
-                                  {...form.register("topic")}
+                                  value={topic}
+                                  onChange={(e) => setTopic(e.target.value)}
                               />
-                              {form.formState.errors.topic && <p style={{color: 'red'}}>{form.formState.errors.topic.message}</p>}
                               <button type="submit" disabled={isLoading} style={{width: '100%'}}>
                                 {isLoading ? "Generating Questions..." : "Start Inquiry"}
                               </button>
