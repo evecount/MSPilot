@@ -86,8 +86,8 @@ export default function LogicalReasoningPage() {
          Explore rule-based symbolic deduction. Define a context and a set of rules, and let the AI determine the logical outcome.
         </p>
          <div className="card" style={{ margin: '1rem 0' }}>
-            <p><strong>Core Principle:</strong> The algorithm of symbolic deduction: What is decided is the what regardless of other whats available, based on what has been definied as what.</p>
-            <p><strong>Cognitive Architecture:</strong> A conclusion is reached by applying a set of rules to a given state. <code>IF p THEN q</code></p>
+            <p><strong>Core Principle:</strong> The algorithm of symbolic deduction: What is decided is the what regardless of other whats available, based on what has been defined as what. Logic is not truth; it's validity within a chosen perspective (a vector plane).</p>
+            <p><strong>Cognitive Architecture:</strong> A conclusion is reached by applying a set of rules (a defined perspective) to a given state. <code>IF p (in this context) THEN q</code></p>
         </div>
         <div className="brutalist-grid brutalist-grid-2-col">
           <div className="card">
@@ -106,7 +106,7 @@ export default function LogicalReasoningPage() {
                   </div>
                   
                   <div style={{ margin: '1rem 0' }}>
-                    <label>Rules (IF... THEN...)</label>
+                    <label>Rules (Your Perspective / Vector Plane)</label>
                     {rules.map((rule, index) => (
                       <div key={index} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
                         <input type="text" value={rule} readOnly style={{flexGrow: 1, backgroundColor: 'hsl(var(--muted))'}} />
@@ -170,12 +170,12 @@ export default function LogicalReasoningPage() {
               <p>The core logic of symbolic deduction.</p>
               <div>
                   <h4>State & Rule Definition</h4>
-                  <p>The current situation is defined as a state (p), and the rules are defined as a series of conditional statements.</p>
+                  <p>The current situation is defined as a state (p), and the rules are defined as a series of conditional statements that represent a specific perspective or 'vector plane'.</p>
                   <code>State -> p, Rules -> [IF p₁ THEN q₁, IF p₂ THEN q₂]</code>
               </div>
                <div>
                   <h4>Rule Application</h4>
-                  <p>The engine evaluates if the current state (p) satisfies the condition of any rule. If a match is found (p matches pᵢ), the corresponding consequence (qᵢ) is executed or returned as the conclusion.</p>
+                  <p>The engine evaluates if the current state (p) satisfies the condition of any rule within the defined perspective. If a match is found (p matches pᵢ), the corresponding consequence (qᵢ) is executed or returned as the conclusion.</p>
                   <code>IF p == pᵢ THEN qᵢ</code>
               </div>
           </div>
