@@ -289,8 +289,8 @@ export default function DashboardPage() {
                       onClick={handleSpinClick}
                       disabled={isStartingConversation || isSendingMessage || isProposing}
                       style={{
-                          height: '150px',
-                          width: '150px',
+                          height: '180px',
+                          width: '180px',
                           borderRadius: '50%',
                           border: '2px outset #f0f0f0',
                           backgroundColor: '#000',
