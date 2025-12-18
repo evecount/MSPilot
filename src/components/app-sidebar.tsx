@@ -15,14 +15,13 @@ const menuItems = [
 ]
 
 const tools = [
-    { href: "/dimensional-analysis", label: "Dimensional Analysis" },
-    { href: "/contextual-understanding", label: "Contextual Understanding" },
-    { href: "/comparative-analysis", label: "Comparative Analysis" },
-    { href: "/paradoxical-inquiry", label: "Paradoxical Inquiry" },
-    { href: "/creative-synthesis", label: "Creative Synthesis" },
-    { href: "/adaptive-anticipation", label: "Adaptive Anticipation" },
-    { href: "/emergent-inquiry", label: "Emergent Inquiry" },
-    { href: "/serendipity-engine", label: "Serendipity Engine" },
+    { href: "/dimensionalanalysis", label: "Dimensional Analysis" },
+    { href: "/contextualunderstanding", label: "Contextual Understanding" },
+    { href: "/comparativeanalysis", label: "Comparative Analysis" },
+    { href: "/paradoxicalinquiry", label: "Paradoxical Inquiry" },
+    { href: "/creativesynthesis", label: "Creative Synthesis" },
+    { href: "/adaptiveanticipation", label: "Adaptive Anticipation" },
+    { href: "/emergentinquiry", label: "Emergent Inquiry" },
 ]
 
 const contactEmail = "gwen@evecount.com";

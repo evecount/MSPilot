@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -150,7 +151,7 @@ export default function CaseStudiesPage() {
                                       <p>{step.description}</p>
                                       <div>
                                           {step.tools.map((tool) => (
-                                              <Link href={`/${tool.toLowerCase().replace(/ /g, '-')}`} key={tool}>
+                                              <Link href={`/${tool.toLowerCase().replace(/ /g, '')}`} key={tool}>
                                                   <button style={{ marginRight: '0.5rem' }}>{tool}</button>
                                               </Link>
                                           ))}
