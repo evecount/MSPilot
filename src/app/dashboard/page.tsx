@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Link from 'next/link'
@@ -10,7 +9,7 @@ import { AppSidebar } from '@/components/AppSidebar';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
 import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
 import spinnerContent from '@/lib/spinner-content.json';
-import { useUser, useFirestore } from '@/firebase';
+import { useUser, useFirestore } from '@/firebase/provider';
 import { collection, addDoc, query, where, getDocs, orderBy } from 'firebase/firestore';
 import type { Conversation, SynthesizedAlgorithm } from '@/lib/types';
 
@@ -82,10 +81,10 @@ export default function DashboardPage() {
     }, [user, firestore]);
     
     useEffect(() => {
-        if (user && !isUserLoading) {
+        if (user && !isUserLoading && firestore) {
             fetchHistory();
         }
-    }, [user, isUserLoading, fetchHistory]);
+    }, [user, isUserLoading, firestore, fetchHistory]);
 
     const handleProposeSummation = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -439,3 +438,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    

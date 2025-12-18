@@ -21,9 +21,9 @@ export interface FirebaseContextState {
 
 // Return type for useFirebase()
 export interface FirebaseServicesAndUser {
-  firebaseApp: FirebaseApp;
-  firestore: Firestore;
-  auth: Auth;
+  firebaseApp: FirebaseApp | null;
+  firestore: Firestore | null;
+  auth: Auth | null;
   user: User | null;
   isUserLoading: boolean;
   userError: Error | null;
@@ -71,13 +71,17 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
 
   return (
     <FirebaseContext.Provider value={contextValue}>
-      <FirebaseErrorListener />
-      <FirebaseAuthInitializer
-        auth={auth}
-        setUser={setUser}
-        setIsUserLoading={setIsUserLoading}
-        setUserError={setUserError}
-      />
+      {contextValue.areServicesAvailable && (
+        <>
+          <FirebaseErrorListener />
+          <FirebaseAuthInitializer
+            auth={auth}
+            setUser={setUser}
+            setIsUserLoading={setIsUserLoading}
+            setUserError={setUserError}
+          />
+        </>
+      )}
       {children}
     </FirebaseContext.Provider>
   );
@@ -95,8 +99,16 @@ export const useFirebase = (): FirebaseServicesAndUser => {
     throw new Error('useFirebase must be used within a FirebaseProvider.');
   }
 
-  if (!context.areServicesAvailable || !context.firebaseApp || !context.firestore || !context.auth) {
-    throw new Error('Firebase core services not available. Check FirebaseProvider props.');
+  // Do not throw an error on the server, just return null services
+  if (!context.areServicesAvailable) {
+    return {
+        firebaseApp: null,
+        firestore: null,
+        auth: null,
+        user: null,
+        isUserLoading: true,
+        userError: null
+    };
   }
 
   return {
@@ -110,19 +122,19 @@ export const useFirebase = (): FirebaseServicesAndUser => {
 };
 
 /** Hook to access Firebase Auth instance. */
-export const useAuth = (): Auth => {
+export const useAuth = (): Auth | null => {
   const { auth } = useFirebase();
   return auth;
 };
 
 /** Hook to access Firestore instance. */
-export const useFirestore = (): Firestore => {
+export const useFirestore = (): Firestore | null => {
   const { firestore } = useFirebase();
   return firestore;
 };
 
 /** Hook to access Firebase App instance. */
-export const useFirebaseApp = (): FirebaseApp => {
+export const useFirebaseApp = (): FirebaseApp | null => {
   const { firebaseApp } = useFirebase();
   return firebaseApp;
 };
@@ -144,6 +156,13 @@ export function useMemoFirebase<T>(factory: () => T, deps: DependencyList): T | 
  * @returns {UserHookResult} Object with user, isUserLoading, userError.
  */
 export const useUser = (): UserHookResult => {
-  const { user, isUserLoading, userError } = useFirebase(); 
+  const context = useContext(FirebaseContext);
+  if (context === undefined) {
+    // Return a loading state if used outside the provider, but don't throw.
+    return { user: null, isUserLoading: true, userError: new Error("useUser must be used within a FirebaseProvider.") };
+  }
+  const { user, isUserLoading, userError } = context; 
   return { user, isUserLoading, userError };
 };
+
+    
