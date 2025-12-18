@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { AppSidebar } from '@/components/AppSidebar';
 
@@ -52,3 +53,5 @@ export default function PartnershipPage() {
     </div>
   );
 }
+
+    

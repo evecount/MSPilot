@@ -1,3 +1,4 @@
+
 import { promises as fs } from 'fs';
 import path from 'path';
 import { AppSidebar } from '@/components/AppSidebar';
@@ -172,7 +173,7 @@ export default async function WhitepaperPage() {
           An exploration into the fundamental patterns of thought that power our world.
         </p>
 
-         <div style={{border: '2px solid #ccc', padding: '1rem', margin: '1rem 0'}}>
+         <div style={{border: '2px solid #000', padding: '1rem', margin: '1rem 0'}}>
           <h3>Cognitive Architecture in Practice</h3>
           <p>
             Each case study is an application of a core mathematical principle.
@@ -184,10 +185,12 @@ export default async function WhitepaperPage() {
           ))}
          </div>
 
-        <div style={{border: '2px solid #ccc', padding: '1rem', marginTop: '1rem'}}>
+        <div style={{border: '2px solid #000', padding: '1rem', marginTop: '1rem'}}>
             <Markdown content={content} />
         </div>
       </main>
     </div>
   );
 }
+
+    

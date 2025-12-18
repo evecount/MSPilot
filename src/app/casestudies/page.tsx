@@ -17,7 +17,7 @@ const briefs = [
               step: 1,
               title: "Understand the User's Need",
               description: "Turn a vague query like 'somewhere fun for a weekend' into actionable parameters by analyzing its semantic and emotional content.",
-              tools: ["Contextual Understanding", "Emergent Inquiry"]
+              tools: ["Contextual Understanding", "Paradoxical Inquiry"]
             },
             {
               step: 2,
@@ -343,3 +343,5 @@ export default function CaseStudiesPage() {
     </div>
   );
 }
+
+    

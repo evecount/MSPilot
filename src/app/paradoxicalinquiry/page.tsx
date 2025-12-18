@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AppSidebar } from "@/components/AppSidebar";
-import { emergentInquiry, type EmergentInquiryOutput } from "@/ai/flows/emergent-inquiry";
+import { paradoxicalInquiry, type ParadoxicalInquiryOutput } from "@/ai/flows/paradoxical-inquiry";
 
 const formSchema = z.object({
   topic: z.string().min(10, {
@@ -85,7 +85,7 @@ export default function ParadoxicalInquiryPage() {
     setIsLoading(true);
     setActiveInquiry(null);
     try {
-      const output: EmergentInquiryOutput = await emergentInquiry(values);
+      const output: ParadoxicalInquiryOutput = await paradoxicalInquiry(values);
       const newInquiry: ActiveInquiry = {
         id: new Date().toISOString(),
         topic: values.topic,
@@ -159,7 +159,7 @@ export default function ParadoxicalInquiryPage() {
                           </h3>
                           <button onClick={() => setIsHistoryOpen(!isHistoryOpen)}>View History</button>
                           {isHistoryOpen && (
-                              <div style={{position: 'fixed', top: 0, right: 0, width: '300px', height: '100%', background: 'hsl(var(--card))', borderLeft: '1px solid hsl(var(--border))', padding: '1rem', overflowY: 'auto', zIndex: 10}}>
+                              <div style={{position: 'fixed', top: 0, right: 0, width: '300px', height: '100%', background: 'hsl(var(--card))', borderLeft: '2px solid hsl(var(--border))', padding: '1rem', overflowY: 'auto', zIndex: 10}}>
                                   <h3>Inquiry History</h3>
                                   <button onClick={() => setIsHistoryOpen(false)}>Close</button>
                                    {history.length > 0 ? (
@@ -209,7 +209,7 @@ export default function ParadoxicalInquiryPage() {
                               
                               <div className="card" style={{ height: '600px', display: 'flex', flexDirection: 'column'}}>
                                   <h4>Knowledge-Building Dialogue</h4>
-                                  <div style={{flexGrow: 1, overflowY: 'auto', border: '1px solid hsl(var(--border))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', background: 'hsl(var(--background))'}}>
+                                  <div style={{flexGrow: 1, overflowY: 'auto', border: '2px solid hsl(var(--border))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', background: 'hsl(var(--background))'}}>
                                       {activeInquiry.conversation.length === 0 && (
                                            <div>Answer my questions here to build our knowledge base.</div>
                                       )}
@@ -218,7 +218,7 @@ export default function ParadoxicalInquiryPage() {
                                               key={index}
                                               style={{textAlign: message.role === "user" ? "right" : "left", marginBottom: '0.5rem'}}
                                           >
-                                              <div style={{display: 'inline-block', border: '1px solid hsl(var(--border))', padding: '0.5rem', borderRadius: 'var(--radius)', backgroundColor: message.role === 'user' ? 'hsl(var(--primary))' : 'hsl(var(--card))', color: message.role === 'user' ? 'hsl(var(--primary-foreground))' : 'hsl(var(--card-foreground))'}}>
+                                              <div style={{display: 'inline-block', border: '2px solid hsl(var(--border))', padding: '0.5rem', borderRadius: 'var(--radius)', backgroundColor: message.role === 'user' ? 'hsl(var(--primary))' : 'hsl(var(--card))', color: message.role === 'user' ? 'hsl(var(--primary-foreground))' : 'hsl(var(--card-foreground))'}}>
                                                   <p><strong>{message.role}:</strong> {message.content}</p>
                                               </div>
                                           </div>

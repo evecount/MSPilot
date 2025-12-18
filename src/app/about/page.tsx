@@ -1,3 +1,4 @@
+
 import { AppSidebar } from "@/components/AppSidebar";
 
 const concepts = [
@@ -22,7 +23,7 @@ const concepts = [
     description: "Creativity is the resolution of a tension: the merging of things that don't belong together. This tool takes disparate concepts and forges them into a new, coherent whole, demonstrating how novelty emerges from friction.",
   },
   {
-    title: 'Emergent Inquiry',
+    title: 'Paradoxical Inquiry',
     description: "The algorithm of knowledge is that the wisest answer is often a better question. Here, we flip the script. You provide the topic, and the AI asks the questions, creating a shared space where knowledge can emerge organically.",
   },
   {
@@ -49,7 +50,7 @@ export default function AboutPage() {
 
         <div>
             {concepts.map((concept) => (
-                <div key={concept.title} style={{ border: '2px solid #ccc', padding: '1rem', marginBottom: '1rem' }}>
+                <div key={concept.title} style={{ border: '2px solid #000', padding: '1rem', marginBottom: '1rem' }}>
                     <h3>{concept.title}</h3>
                     <p>{concept.description}</p>
                 </div>
@@ -59,3 +60,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    
