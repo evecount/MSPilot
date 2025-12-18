@@ -14,15 +14,15 @@
           "order": "DESCENDING"
         },
         {
-          "fieldPath": "synthesizedAlgorithm",
-          "order": "ASCENDING"
-        },
-        {
           "fieldPath": "topic",
           "order": "ASCENDING"
         },
         {
           "fieldPath": "userResponse",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "synthesizedAlgorithm",
           "order": "ASCENDING"
         }
       ]
