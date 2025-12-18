@@ -2,7 +2,7 @@
 
 **MS Pilot is more than an AI; it's an environment for exploration. It's built on a single, core idea: true intelligence and creativity arise from the ability to understand and apply complex computational algorithms as simple geometric reasonings.**
 
-This project serves as an interactive white paper and a toolkit for deconstructing complexity. It proposes that all core decision-making processes—from observation to anticipation—can be reduced to fundamental geometric operations on vectors. An algorithm is not a rigid set of instructions, but a fluid mode of reasoning applied to a pattern.
+This project is a form of solution solving for vector space. It serves as an interactive white paper and a toolkit for deconstructing complexity. It proposes that all core decision-making processes—from observation to anticipation—can be reduced to fundamental geometric operations on vectors. An algorithm is not a rigid set of instructions, but a fluid mode of reasoning applied to a pattern.
 
 [**Read the full White Paper here.**](./docs/whitepaper.md)
 
@@ -20,6 +20,7 @@ MS Pilot is composed of a suite of tools, each representing a core algorithm—a
 | **Adaptive** | What because of what. | Intent Projection |
 | **Emergent** | The exponent of creative with context and adaptive. | Structured Inquiry |
 | **Serendipity** | What exists alongside what is that is akin to. | Constrained Randomness |
+| **Logical** | What is decided is the what regardless of other whats available, based on what has been definied as what. | Symbolic Deduction |
 
 Explore each of these tools within the application to see how they can be composed to solve complex problems, from optimizing logistics for DHL to predicting gentrification for McDonald's real estate division.
 

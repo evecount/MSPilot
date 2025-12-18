@@ -12,6 +12,8 @@ Emergent is the exponent of creative with context and adaptive.
 
 Serendipity is what is shared between what is distant.
 
+Logical is what is decided is the what regardless of other whats available, based on what has been definied as what.
+
 > **A Note on "What":** The word "what" is used deliberately. It is an open invitation, a blank space for you to fill. It is where your definition goes. When you read "Comparative is what has instead of what," you are being prompted to think, "Profit is what revenue has instead of expenses." The entire framework is a tool for you to deconstruct your own world by substituting "what" with your own concepts.
 
 ---
@@ -108,6 +110,7 @@ This algorithm institutionalizes the "Aha!" moment by targeting high-value geome
 | **Adaptive:** What because of what.                         | Intent Projection                      | `f(V1, V2...Vn) -> Vn+1`                                     |
 | **Paradoxical Inquiry:** What is now the what regardless of the original what... | Structured Inquiry                     | `sum(C, R^n, cos(theta), f(Vn)) -> q`                           |
 | **Serendipity:** What is shared between what is distant. | Constrained Randomness                 | `argmax(d(c_ref, c_prop)) such that cos(theta) > epsilon`         |
+| **Logical:** What is decided is the what regardless of other whats available... | Symbolic Deduction | `IF p THEN q` |
 
 These principles form a buildable architecture. We have shown how to represent concepts and how to operate on them. Now, we will revisit the very nature of that representation.
 
