@@ -10,7 +10,7 @@ import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/sere
 import spinnerContent from '@/lib/spinner-content.json';
 import { useUser, useFirestore } from '@/firebase/provider';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import type { Conversation, SynthesizedAlgorithm } from '@/lib/types';
+import type { Conversation, SynthesizedAlgorithm, AlgorithmicSolution } from '@/lib/types';
 import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
 
@@ -52,6 +52,17 @@ export default function DashboardPage() {
         scrollToBottom()
     }, [activeConversation?.messages, isSendingMessage]);
     
+    const saveToLocalStorage = (solution: AlgorithmicSolution) => {
+        try {
+            const existingSolutionsRaw = localStorage.getItem('serendipityEngineHistory');
+            const existingSolutions: AlgorithmicSolution[] = existingSolutionsRaw ? JSON.parse(existingSolutionsRaw) : [];
+            const updatedSolutions = [solution, ...existingSolutions];
+            localStorage.setItem('serendipityEngineHistory', JSON.stringify(updatedSolutions));
+        } catch (e) {
+            console.error("Failed to save to local storage:", e);
+        }
+    };
+    
     const handleProposeSummation = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!humanLedTitle || !humanLedDescription) {
@@ -59,7 +70,7 @@ export default function DashboardPage() {
             return;
         }
         if (!user || !firestore) {
-            alert("You must be logged in to create an algorithm.");
+            alert("Anonymous user not ready. Please try again in a moment.");
             return;
         }
 
@@ -82,7 +93,17 @@ export default function DashboardPage() {
                 timestamp: serverTimestamp(),
             };
 
-            await addDoc(collection(firestore, "conversations"), newConversation);
+            const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
+
+            const solutionForLocalStorage: AlgorithmicSolution = {
+                id: docRef.id,
+                problemId: finalSolution.problemId,
+                title: finalSolution.title,
+                timestamp: new Date().toLocaleString(),
+                synthesizedAlgorithm: finalSolution,
+                sourceHistory: { topic: newConversation.topic, messages: [{role: 'bot', content: 'Human-led proposal.'}, {role: 'user', content: humanLedDescription}] },
+            }
+            saveToLocalStorage(solutionForLocalStorage);
 
             setHumanLedTitle('');
             setHumanLedDescription('');
@@ -165,7 +186,7 @@ export default function DashboardPage() {
         e.preventDefault();
         if (!message.trim() || !activeConversation || isSendingMessage) return;
         if (!user || !firestore) {
-            alert("You must be logged in to synthesize an algorithm.");
+            alert("Anonymous user not ready. Please try again in a moment.");
             return;
         }
 
@@ -205,7 +226,18 @@ export default function DashboardPage() {
                 timestamp: serverTimestamp(),
             };
 
-            await addDoc(collection(firestore, "conversations"), newConversation);
+            const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
+            
+            const solutionForLocalStorage: AlgorithmicSolution = {
+                id: docRef.id,
+                problemId: finalSolution.problemId,
+                title: finalSolution.title,
+                timestamp: new Date().toLocaleString(),
+                synthesizedAlgorithm: finalSolution,
+                sourceHistory: { topic: updatedConversation.topic, messages: [{role: 'bot', content: updatedConversation.messages[0].content}, {role: 'user', content: userMessage.content}] },
+            }
+            saveToLocalStorage(solutionForLocalStorage);
+
 
         } catch (error) {
             console.error('Failed to synthesize from conversation:', error);
@@ -367,9 +399,10 @@ export default function DashboardPage() {
                 <hr />
                 <h3>Mathematical Summation</h3>
                 {synthesizedSolution.summation.map((step, index) => {
+                    const coreAlgo = CORE_ALGORITHMS.find(a => a.title.includes(step.title) || step.title.includes(a.title));
                     return (
                         <div key={index} className="card" style={{margin: '1rem 0'}}>
-                            <h4>{step.title}</h4>
+                            <h4><Link href={coreAlgo?.href || '/dashboard'}>{step.title}</Link></h4>
                             <p>{step.description}</p>
                             <code>{step.formula}</code>
                         </div>
@@ -396,3 +429,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    

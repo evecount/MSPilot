@@ -4,80 +4,57 @@
 import { useState, useEffect } from 'react';
 import { AppSidebar } from "@/components/AppSidebar";
 import type { AlgorithmicSolution } from '@/lib/types';
-import { useUser, useFirestore } from '@/firebase/provider';
-import { collection, query, where, orderBy, onSnapshot } from 'firebase/firestore';
+import Link from 'next/link';
 
 export default function SerendipityEnginePage() {
-  const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
   const [solutions, setSolutions] = useState<AlgorithmicSolution[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (isUserLoading || !firestore || !user) {
-      if (!isUserLoading) {
-        setIsLoading(false);
+    // This component now loads data from localStorage, which is synchronous.
+    // The effect will only run once on the client-side.
+    try {
+      const storedSolutions = localStorage.getItem('serendipityEngineHistory');
+      if (storedSolutions) {
+        setSolutions(JSON.parse(storedSolutions));
       }
-      return;
+    } catch (error) {
+      console.error("Failed to parse solutions from localStorage:", error);
+      alert("There was an error loading your session history.");
     }
+    setIsLoading(false);
+  }, []);
+  
+  const clearHistory = () => {
+    localStorage.removeItem('serendipityEngineHistory');
+    setSolutions([]);
+    alert("Your session's algorithm archive has been cleared.");
+  }
 
-    setIsLoading(true);
-
-    const conversationsRef = collection(firestore, 'conversations');
-    const q = query(
-      conversationsRef,
-      where('userId', '==', user.uid),
-      orderBy('timestamp', 'desc')
-    );
-
-    const unsubscribe = onSnapshot(
-      q,
-      (querySnapshot) => {
-        const userSolutions: AlgorithmicSolution[] = [];
-        querySnapshot.forEach((doc) => {
-          const data = doc.data();
-          // Ensure timestamp is a usable string or number
-          let timestampStr = '';
-          if (data.timestamp && typeof data.timestamp.toDate === 'function') {
-            timestampStr = data.timestamp.toDate().toLocaleString();
-          } else if (data.timestamp) {
-            timestampStr = new Date(data.timestamp).toLocaleString();
-          }
-          
-          userSolutions.push({
-            id: doc.id,
-            problemId: data.synthesizedAlgorithm.problemId,
-            title: data.synthesizedAlgorithm.title,
-            timestamp: timestampStr,
-            synthesizedAlgorithm: data.synthesizedAlgorithm,
-            sourceHistory: { topic: data.topic, messages: [{role: 'bot', content: ''}, {role: 'user', content: data.userResponse}] },
-          });
-        });
-        setSolutions(userSolutions);
-        setIsLoading(false);
-      },
-      (error) => {
-        console.error("Error fetching solutions:", error);
-        setIsLoading(false);
-        alert("Failed to load your synthesized algorithms.");
-      }
-    );
-
-    return () => unsubscribe();
-  }, [user, firestore, isUserLoading]);
 
   return (
     <div className="app-container">
       <AppSidebar />
       <main>
-        <h1>Serendipity Engine: Algorithm Archive</h1>
-        <p>
-          This is an archive of all algorithms you have synthesized through the co-creation process on the dashboard. Each entry represents a unique insight captured from the dialogue between your intuition and AI analysis.
-        </p>
+        <h1>Serendipity Engine: Session Algorithm Archive</h1>
+        
+        <div className="card" style={{border: '2px solid red', backgroundColor: 'hsl(var(--destructive) / 0.1)'}}>
+            <h3>Important Notice: Your Work is Not Saved</h3>
+            <p>
+                As an open-source exploration, this platform **does not save your data to a server**. All algorithms you create are only stored in your browser for your current session.
+            </p>
+            <p>
+                To permanently save your work, you **must take a screenshot** of the synthesized algorithm. If you close your browser or clear your cache, this history will be lost. Ensure you have a stable connection while creating.
+            </p>
+        </div>
+
+        {solutions.length > 0 && (
+            <button onClick={clearHistory} style={{marginTop: '1rem'}}>Clear Session History</button>
+        )}
 
         {isLoading ? (
-          <div className="card">
-            <p>Loading your algorithm archive...</p>
+          <div className="card" style={{marginTop: '1.5rem'}}>
+            <p>Loading algorithm archive from your session...</p>
           </div>
         ) : solutions.length > 0 ? (
           <div>
@@ -90,7 +67,7 @@ export default function SerendipityEnginePage() {
                 <h4>Source Insight</h4>
                 <div className="card" style={{backgroundColor: 'hsl(var(--background))'}}>
                     <p><strong>Question:</strong> {solution.sourceHistory.topic}</p>
-                    <p><strong>Your Answer:</strong> {solution.sourceHistory.messages.find(m => m.role === 'user')?.content}</p>
+                    <p><strong>Your Answer:</strong> {solution.sourceHistory.messages.find((m: any) => m.role === 'user')?.content}</p>
                 </div>
                 <h4>Mathematical Summation</h4>
                 {solution.synthesizedAlgorithm.summation.map((step, index) => (
@@ -104,10 +81,10 @@ export default function SerendipityEnginePage() {
             ))}
           </div>
         ) : (
-          <div className="card">
-            <h2>No algorithms have been synthesized yet.</h2>
+          <div className="card" style={{marginTop: '1.5rem'}}>
+            <h2>No algorithms have been synthesized in this session.</h2>
             <p>
-              Go to the <a href="/dashboard">Dashboard</a> to start the co-creation process. Engage with the spinner or the form to synthesize your first algorithm.
+              Go to the <Link href="/dashboard">Dashboard</Link> to start the co-creation process. Engage with the spinner or the form to synthesize your first algorithm.
             </p>
           </div>
         )}
@@ -115,3 +92,5 @@ export default function SerendipityEnginePage() {
     </div>
   );
 }
+
+    
