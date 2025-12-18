@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { FirebaseClientProvider } from "@/firebase/client-provider";
 
 export const metadata: Metadata = {
   title: "MS Pilot | Gwendalynn Lim | Quantum Resilience Speaker & Consultant",
@@ -14,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-          {children}
+          <FirebaseClientProvider>{children}</FirebaseClientProvider>
       </body>
     </html>
   );
