@@ -8,7 +8,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Contextual Understanding',
-    description: 'Semantic Deconstruction: What because what exists before the next what',
+    description: 'Semantic Deconstruction: What because what exists before the next what.',
     formula: 'f(x) -> { u, v }',
     href: '/contextualunderstanding'
   },
@@ -26,7 +26,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Adaptive Anticipation',
-    description: 'Intent Projection: What because of what as what being the reason to make it a valid what',
+    description: 'Intent Projection: What because of what as what being the reason to make it a valid what.',
     formula: 'ƒ(V₁, V₂...Vₙ) -> Vₙ₊₁',
     href: '/adaptiveanticipation'
   },
@@ -38,7 +38,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Serendipity Engine',
-    description: 'Constrained Randomness: What exists alongside what is that is akin to.',
+    description: 'Constrained Randomness: What is shared between what is distant.',
     formula: 'argmax(d(c_ref, c_prop))',
     href: '/serendipityengine'
   },
