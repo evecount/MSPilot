@@ -22,7 +22,7 @@ export default function HomePage() {
             <button style={{
               backgroundColor: '#000',
               color: '#fff',
-              border: '1px solid #fff',
+              border: '2px solid #fff',
               padding: '0.8rem 1.5rem',
               fontSize: '1rem',
               cursor: 'pointer'
@@ -34,7 +34,7 @@ export default function HomePage() {
             <button style={{
               backgroundColor: '#fff',
               color: '#000',
-              border: '1px solid #fff',
+              border: '2px solid #fff',
               padding: '0.8rem 1.5rem',
               fontSize: '1rem',
               cursor: 'pointer',

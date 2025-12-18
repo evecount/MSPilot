@@ -195,7 +195,7 @@ export default function GrandChallengesPage() {
                               <h3>Mathematical Summation</h3>
                               <p>The proposed algorithmic pathway to reframe the problem.</p>
                               {activeChallenge.summation.map((sum) => (
-                                   <div key={sum.title} style={{ marginTop: '1rem', borderTop: '1px solid hsl(var(--border))', paddingTop: '1rem' }}>
+                                   <div key={sum.title} style={{ marginTop: '1rem', borderTop: '2px solid hsl(var(--border))', paddingTop: '1rem' }}>
                                       <h4>{sum.title}</h4>
                                       <p>{sum.description}</p>
                                       <code>{sum.formula}</code>

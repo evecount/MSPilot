@@ -111,7 +111,7 @@ export default function ComparativeAnalysisPage() {
               </form>
             
               {result && (
-                <div style={{marginTop: '2rem', borderTop: '1px solid hsl(var(--border))', paddingTop: '1rem'}}>
+                <div style={{marginTop: '2rem', borderTop: '2px solid hsl(var(--border))', paddingTop: '1rem'}}>
                   <h3>Analysis Result</h3>
                   
                   <div>
@@ -137,12 +137,12 @@ export default function ComparativeAnalysisPage() {
                 </div>
               )}
                {history.length > 0 && (
-                <div style={{marginTop: '2rem', borderTop: '1px solid hsl(var(--border))', paddingTop: '1rem'}}>
+                <div style={{marginTop: '2rem', borderTop: '2px solid hsl(var(--border))', paddingTop: '1rem'}}>
                   <h3>History</h3>
                   <button onClick={clearHistory}>Clear History</button>
                   <div style={{maxHeight: '400px', overflowY: 'auto'}}>
                     {history.map((item) => (
-                      <details key={item.id} style={{borderBottom: '1px solid hsl(var(--border))', padding: '0.5rem 0'}}>
+                      <details key={item.id} style={{borderBottom: '2px solid hsl(var(--border))', padding: '0.5rem 0'}}>
                         <summary>"{item.input.conceptA}" vs "{item.input.conceptB}" ({item.timestamp})</summary>
                         <div style={{paddingLeft: '1rem'}}>
                            <div>

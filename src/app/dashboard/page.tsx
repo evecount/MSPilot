@@ -306,16 +306,16 @@ export default function DashboardPage() {
 
             {activeConversation && !synthesizedSolution && (
               <div className="card" style={{ marginTop: '1.5rem', backgroundColor: '#000', color: '#fff' }}>
-                  <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid hsl(var(--border))', paddingBottom: '0.5rem'}}>
+                  <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid hsl(var(--border))', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
                   </div>
                   <p>Let's explore this idea together to find and solve a problem.</p>
-                  <div style={{ height: '400px', overflowY: 'auto', border: '1px solid hsl(var(--foreground))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#000', color: '#fff' }}>
+                  <div style={{ height: '400px', overflowY: 'auto', border: '2px solid hsl(var(--foreground))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#000', color: '#fff' }}>
                       {activeConversation.messages.map((msg, index) => (
                           <div key={index} style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
-                                  border: '1px solid hsl(var(--border))',
+                                  border: '2px solid hsl(var(--border))',
                                   borderRadius: 'var(--radius)',
                                   backgroundColor: msg.role === 'user' ? 'hsl(var(--primary))' : 'hsl(var(--card))',
                                   color: msg.role === 'user' ? 'hsl(var(--primary-foreground))' : 'hsl(var(--card-foreground))',
@@ -330,7 +330,7 @@ export default function DashboardPage() {
                            <div style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
-                                  border: '1px solid #444',
+                                  border: '2px solid #444',
                                   borderRadius: 'var(--radius)',
                                   backgroundColor: '#111',
                                   float: 'left',

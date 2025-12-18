@@ -132,7 +132,7 @@ export default function AdaptiveAnticipationPage() {
             <div className="card">
               <h3>Conversation</h3>
               <p>Your dialogue shapes the AI's understanding.</p>
-              <div style={{border: '1px solid hsl(var(--border))', borderRadius: 'var(--radius)', padding: '0.5rem', height: '400px', overflowY: 'auto', background: 'hsl(var(--background))'}}>
+              <div style={{border: '2px solid hsl(var(--border))', borderRadius: 'var(--radius)', padding: '0.5rem', height: '400px', overflowY: 'auto', background: 'hsl(var(--background))'}}>
                 {messages.length === 0 && (
                     <div>Start the conversation by typing a message below.</div>
                 )}
@@ -145,7 +145,7 @@ export default function AdaptiveAnticipationPage() {
                       style={{
                         display: 'inline-block',
                         padding: '0.5rem 1rem',
-                        border: '1px solid hsl(var(--border))',
+                        border: '2px solid hsl(var(--border))',
                         borderRadius: 'var(--radius)',
                         backgroundColor: message.role === 'user' ? 'hsl(var(--primary))' : 'hsl(var(--card))',
                         color: message.role === 'user' ? 'hsl(var(--primary-foreground))' : 'hsl(var(--card-foreground))',
@@ -189,7 +189,7 @@ export default function AdaptiveAnticipationPage() {
                 <button onClick={clearHistory}>Clear History</button>
                 <div>
                   {history.map((item) => (
-                    <details key={item.id} style={{borderBottom: '1px solid hsl(var(--border))', padding: '0.5rem 0'}}>
+                    <details key={item.id} style={{borderBottom: '2px solid hsl(var(--border))', padding: '0.5rem 0'}}>
                       <summary>Anticipation from {item.timestamp}</summary>
                       <div style={{paddingLeft: '1rem'}}>
                           <h4>Interaction History</h4>

@@ -72,7 +72,7 @@ button, input, textarea, select {
   font-family: inherit;
   font-size: 1em;
   padding: 0.5rem 1rem;
-  border: 1px solid hsl(var(--border));
+  border: 2px solid hsl(var(--border));
   background-color: hsl(var(--card));
   color: hsl(var(--card-foreground));
   border-radius: var(--radius);
@@ -113,7 +113,7 @@ textarea {
 }
 
 form {
-    border: 1px solid hsl(var(--border));
+    border: 2px solid hsl(var(--border));
     background-color: hsl(var(--card));
     padding: 1.5em;
     border-radius: var(--radius);
@@ -121,7 +121,7 @@ form {
 
 hr {
     border: none;
-    border-top: 1px solid hsl(var(--border));
+    border-top: 2px solid hsl(var(--border));
     margin: 2em 0;
 }
 
@@ -139,7 +139,7 @@ main {
 aside {
   width: 250px;
   flex-shrink: 0;
-  border-right: 1px solid hsl(var(--border));
+  border-right: 2px solid hsl(var(--border));
   padding: 2rem;
   background-color: hsl(var(--background));
 }
@@ -152,7 +152,7 @@ aside {
     width: 100%;
     height: auto;
     border-right: none;
-    border-bottom: 1px solid hsl(var(--border));
+    border-bottom: 2px solid hsl(var(--border));
   }
 }
 
@@ -177,5 +177,5 @@ aside {
   color: hsl(var(--card-foreground));
   padding: 1.5rem;
   border-radius: var(--radius);
-  border: 1px solid hsl(var(--border));
+  border: 2px solid hsl(var(--border));
 }
