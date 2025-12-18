@@ -34,7 +34,7 @@ export default function DashboardPage() {
     const [message, setMessage] = useState('');
     const [isStartingConversation, setIsStartingConversation] = useState(false);
     const [isSendingMessage, setIsSendingMessage] = useState(false);
-    const [spinningContent, setSpinningContent] = useState<{ id: string, topic: string }>({ id: '', topic: 'Click to Start' });
+    const [spinningContent, setSpinningContent] = useState<{ id: string, topic: string, randomQuestions: string[] }>({ id: '', topic: 'Click to Start', randomQuestions: [] });
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
     
@@ -132,13 +132,14 @@ export default function DashboardPage() {
     };
 
 
-    const stopSpinningAndStartConversation = useCallback(async (finalTopic: {id: string, topic: string}) => {
+    const stopSpinningAndStartConversation = useCallback(async (finalTopic: {id: string, topic: string, randomQuestions: string[]}) => {
         setIsSpinning(false);
         if (spinInterval.current) {
             clearInterval(spinInterval.current);
             spinInterval.current = null;
         }
 
+        setSpinningContent(finalTopic);
         setIsStartingConversation(true);
         setActiveConversation(null); 
         setSynthesizedSolution(null);
@@ -165,20 +166,27 @@ export default function DashboardPage() {
         setActiveConversation(null);
         setSynthesizedSolution(null);
         
+        const randomTopic = spinnerContent[Math.floor(Math.random() * spinnerContent.length)];
+
+        let questionIndex = 0;
         spinInterval.current = setInterval(() => {
-            const randomContent = spinnerContent[Math.floor(Math.random() * spinnerContent.length)];
-            setSpinningContent({ id: randomContent.id, topic: randomContent.topic });
+            setSpinningContent({ 
+                id: randomTopic.id, 
+                topic: randomTopic.randomQuestions[questionIndex % randomTopic.randomQuestions.length],
+                randomQuestions: randomTopic.randomQuestions
+            });
+            questionIndex++;
         }, 150);
+
+        // Stop spinning after a delay and select the topic
+        setTimeout(() => {
+            stopSpinningAndStartConversation(randomTopic);
+        }, Math.random() * 2000 + 1000); // spin for 1-3 seconds
     };
 
     const handleSpinClick = () => {
-        if (isStartingConversation || isSendingMessage || isProposing || isUserLoading) return;
-
-        if (isSpinning) {
-            stopSpinningAndStartConversation(spinningContent);
-        } else {
-            startSpinning();
-        }
+        if (isStartingConversation || isSendingMessage || isProposing || isUserLoading || isSpinning) return;
+        startSpinning();
     };
     
     useEffect(() => {
@@ -264,10 +272,7 @@ export default function DashboardPage() {
         if (isStartingConversation || isUserLoading) {
             return <Loader2 className="animate-spin" />;
         }
-        if (isSpinning) {
-            return spinningContent.topic;
-        }
-        return "Click to Start";
+        return spinningContent.topic;
     };
 
   return (
@@ -286,7 +291,7 @@ export default function DashboardPage() {
               <div style={{ padding: '2rem 0', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                   <button
                       onClick={handleSpinClick}
-                      disabled={isStartingConversation || isSendingMessage || isProposing || isUserLoading}
+                      disabled={isStartingConversation || isSendingMessage || isProposing || isUserLoading || isSpinning}
                       style={{
                           height: '180px',
                           width: '180px',

@@ -30,10 +30,10 @@ export const CORE_ALGORITHMS = [
     href: '/adaptiveanticipation'
   },
   {
-    title: 'Emergent Inquiry',
+    title: 'Paradoxical Inquiry',
     description: 'Structured Inquiry: The exponent of creative with context and adaptive.',
     formula: 'Σ(c, Rⁿ, cos(θ)) -> [q₁, q₂, ...]',
-    href: '/emergentinquiry'
+    href: '/paradoxicalinquiry'
   },
   {
     title: 'Serendipity Engine',

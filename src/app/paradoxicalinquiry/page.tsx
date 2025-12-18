@@ -33,7 +33,7 @@ type ActiveInquiry = {
   conversation: ConversationMessage[];
 }
 
-export default function EmergentInquiryPage() {
+export default function ParadoxicalInquiryPage() {
   const [activeInquiry, setActiveInquiry] = useState<ActiveInquiry | null>(null);
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -137,7 +137,7 @@ export default function EmergentInquiryPage() {
     <div className="app-container">
       <AppSidebar />
       <main>
-        <h1>Emergent Inquiry</h1>
+        <h1>Paradoxical Inquiry</h1>
         <p>
           This is not a simple Q&A. Provide a topic, and I will ask questions. Our dialogue—the history of our exchange—will shape a new, shared knowledge base together. Future answers are shaped by previous questions.
         </p>
