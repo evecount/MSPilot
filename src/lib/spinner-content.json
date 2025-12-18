@@ -98,8 +98,8 @@
     },
     {
         "id": "riemann_hypothesis",
-        "topic": "The Riemann Hypothesis",
-        "openingLine": "The Riemann Hypothesis suggests a profound, hidden harmony in the distribution of prime numbers. If this pattern is a 'melody', what kind of instrument is playing it?",
+        "topic": "How do prime numbers hide their patterns? (Riemann Hypothesis)",
+        "openingLine": "Prime numbers often feel like random anomalies, yet the Riemann Hypothesis suggests a profound hidden melody orchestrating their appearance. What's your first thought about how such a fundamental pattern could remain so elusive?",
         "randomQuestions": [
             "Are prime numbers random or deterministic?",
             "What does it mean for numbers to have 'geometry'?",
@@ -110,8 +110,8 @@
     },
     {
         "id": "hodge_conjecture",
-        "topic": "The Hodge Conjecture",
-        "openingLine": "The Hodge Conjecture proposes a bridge between the world of pure geometry and the world of algebraic equations. If you could ask one question to the universe to understand this bridge, what would it be?",
+        "topic": "Is there a universal pattern connecting number theory and geometry? (Hodge Conjecture)",
+        "openingLine": "Consider this: what if the elegance of geometric shapes, from the simplest circle to the most complex manifold, secretly arose from the abstract world of numbers, woven by a universal pattern we're only just beginning to grasp?",
         "randomQuestions": [
             "Can every shape be described by an equation?",
             "What is the relationship between form and formula?",
@@ -122,7 +122,7 @@
     },
     {
         "id": "yang_mills",
-        "topic": "Yang-Mills and Mass Gap",
+        "topic": "Is there a mathematical 'Theory of Everything'? (Yang-Mills and Mass Gap)",
         "openingLine": "The Yang-Mills theory describes the forces that hold atoms together, yet it predicts massless particles. How can something with no mass create the solid world we see? What's your intuition?",
         "randomQuestions": [
             "How can something emerge from nothing?",
@@ -134,7 +134,7 @@
     },
     {
         "id": "navier_stokes",
-        "topic": "The Navier-Stokes Equation",
+        "topic": "How does turbulence in air and water really work? (Navier-Stokes Equation)",
         "openingLine": "Turbulence, from smoke from a candle to the currents of the ocean, remains one of physics' great mysteries. If turbulence is the 'answer', what was the 'question'?",
         "randomQuestions": [
             "Is turbulence chaos or a higher form of order?",
@@ -146,7 +146,7 @@
     },
     {
         "id": "p_vs_np",
-        "topic": "P vs NP",
+        "topic": "What's the fastest way to solve any 'find the answer' problem? (P vs NP)",
         "openingLine": "If finding a solution to a problem was as easy as verifying a given solution is correct, what would be the first 'unsolvable' problem you would try to tackle?",
         "randomQuestions": [
             "What's the difference between solving and checking?",
@@ -157,15 +157,15 @@
         ]
     },
     {
-        "id": "consciousness",
-        "topic": "The Nature of Consciousness",
-        "openingLine": "Is consciousness an emergent property of complex computation, like the wetness of water, or is it a fundamental property of the universe, like spacetime?",
+        "id": "good_life",
+        "topic": "The meaning of a 'good life'.",
+        "openingLine": "If you had to distill 'a good life' down to its most essential, non-material component, what would it be?",
         "randomQuestions": [
-            "Can a machine ever truly 'feel'?",
-            "What is the algorithm of 'self'?",
-            "Is the 'I' that is thinking a process or a thing?",
-            "If you could upload your mind, would it still be 'you'?",
-            "What is the difference between being intelligent and being aware?"
+            "Is happiness a goal or a byproduct?",
+            "What is the relationship between purpose and contentment?",
+            "Can a life be good without being happy?",
+            "How do you measure a life well-lived?",
+            "What is the 'vector' for fulfillment?"
         ]
     }
 ]
