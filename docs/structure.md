@@ -50,11 +50,14 @@ Each Genkit flow is an atomic AI skill designed to perform a specific task. They
 -   **`continue-conversation.ts`**:
     -   **Purpose:** The heart of the co-creation dialogue. It takes the current conversation history and generates the AI's next intelligent response, creating a dynamic, back-and-forth exchange.
 
--   **`classify-algorithm-step.ts`**:
-    -   **Purpose:** The core AI classifier. It takes a single, human-defined algorithm step (title, description, formula) and maps it to one of the core MS Pilot algorithms by selecting the appropriate icon name from `src/lib/core-algorithms.ts`. **This is used in the "Human-Led Creation" path.**
+-   **`propose-summation.ts`**:
+    -   **Purpose:** The core AI for the "Human-Led Creation" path. It takes a user's defined problem title and description and proposes a full mathematical summation.
 
 -   **`serendipity-engine.ts`**:
-    -   **Purpose:** The "master compiler." It analyzes the user's *entire interaction history* across all tools (both dialogue and tool usage) to find a hidden, emergent pattern. It then synthesizes a completely new, structured `AlgorithmicSolution` from this journey. **This is used in the "AI-Led Co-Creation" path.**
+    -   **Purpose:** The core AI for the "AI-Led Co-Creation" path. It analyzes the user's `(Question, Answer)` tuple from the spinner dialogue and synthesizes a new, structured `AlgorithmicSolution` that reflects the user's unique insight. This is the "Spinner's classification engine".
+
+-   **`classify-algorithm-step.ts`**:
+    -   **Purpose:** This flow is a lower-level utility that could be used in a more manual algorithm builder. It takes a single step and maps it to a core algorithm. *Note: This is different from `propose-summation`, which generates all steps at once.*
 
 -   **Tool-Specific Flows (`dimensional-analysis.ts`, `comparative-analysis.ts`, etc.)**:
     -   **Purpose:** Each of the eight tool pages is powered by its own dedicated Genkit flow. Each flow is prompted to take specific user inputs and return a structured JSON object containing its analysis, which is then displayed to the user and saved in local storage.
@@ -71,12 +74,12 @@ The entire system is designed to capture user and AI interactions as structured 
 2.  **The `AlgorithmicSolution` Schema:**
     -   This is the master schema defined in `src/lib/types.ts`. It's designed to capture the full story of an algorithm's creation.
     -   **`sourceHistory`**: This field holds the raw JSON data pulled from Local Storage. It's the complete, unfiltered record of the user's journey.
-    -   **`synthesizedAlgorithm`**: This field holds the clean, structured algorithm produced by either the `Serendipity Engine` (for AI-led creation) or the manual form submission (for human-led creation).
-        -   **`summation`**: This is an array of steps. Each step includes the user's `title`, `description`, `formula`, and, crucially, the **`icon`** provided by the `classifyAlgorithmStep` flow.
+    -   **`synthesizedAlgorithm`**: This field holds the clean, structured algorithm produced by either the `serendipityEngine` (for AI-led creation) or the `proposeSummation` flow (for human-led creation).
+        -   **`summation`**: This is an array of steps. Each step includes the user's `title`, `description`, and `formula`.
 
 3.  **Synthesis & Saving:**
-    -   **AI-Led:** When the user clicks "Synthesize Algorithm," the `serendipityEngine` flow is called with the entire `sourceHistory`. It returns a fully formed `synthesizedAlgorithm` object.
-    -   **Human-Led:** When the user clicks "Save Algorithm," each step they defined is sent to the `classifyAlgorithmStep` flow to get the correct icon.
+    -   **AI-Led:** When the user clicks "Send & Synthesize," the `serendipityEngine` flow is called with the `(Question, Answer)` tuple. It returns a fully formed `synthesizedAlgorithm` object.
+    -   **Human-Led:** When the user clicks "Propose Summation," the `proposeSummation` flow is called with the user's defined problem. It returns a fully formed `synthesizedAlgorithm` object.
     -   In both cases, a complete `AlgorithmicSolution` object is constructed and saved to the `src/lib/algorithmic-solutions.json` file via the `saveAlgorithm` server action.
 
 This structure ensures that every insight, whether from a human or an AI, is captured in a consistent format, allowing for the final, elegant synthesis of a new algorithm.

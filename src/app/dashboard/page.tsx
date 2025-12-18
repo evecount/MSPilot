@@ -328,12 +328,12 @@ export default function DashboardPage() {
             )}
 
             {activeConversation && !synthesizedSolution && (
-              <div className="card" style={{ marginTop: '1.5rem'}}>
+              <div className="card" style={{ marginTop: '1.5rem', backgroundColor: '#000', color: '#fff' }}>
                   <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid hsl(var(--border))', paddingBottom: '0.5rem'}}>
                     <h3>Topic: {activeConversation.topic}</h3>
                   </div>
                   <p>Let's explore this idea together to find and solve a problem.</p>
-                  <div style={{ height: '400px', overflowY: 'auto', border: '1px solid hsl(var(--foreground))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: 'hsl(var(--background))', color: 'hsl(var(--foreground))' }}>
+                  <div style={{ height: '400px', overflowY: 'auto', border: '1px solid hsl(var(--foreground))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#000', color: '#fff' }}>
                       {activeConversation.messages.map((msg, index) => (
                           <div key={index} style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
@@ -439,7 +439,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
-
-    
