@@ -343,16 +343,16 @@ export default function DashboardPage() {
                       )}
                       <div ref={messagesEndRef} />
                   </div>
-                  <form onSubmit={handleSendMessage} style={{border: 'none', boxShadow: 'none', padding: 0}}>
+                  <form onSubmit={handleSendMessage} style={{display: 'flex', gap: '0.5rem', border: 'none', boxShadow: 'none', padding: 0}}>
                       <textarea
                           placeholder={isSendingMessage ? "Synthesizing your response..." : "Type your single, intuitive response here..."}
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
-                          style={{ flex: 1 }}
+                          style={{ flex: 1, backgroundColor: 'hsl(var(--background))', color: 'hsl(var(--foreground))' }}
                           disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}
                       />
-                      <button type="submit" style={{marginTop: '0.5rem', width: '100%'}} disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}>
-                        {isSendingMessage ? "Synthesizing..." : 'Send & Synthesize'}
+                      <button type="submit" style={{width: 'auto'}} disabled={isSendingMessage || activeConversation.messages.some(m => m.role === 'user')}>
+                        {isSendingMessage ? "..." : 'Send'}
                       </button>
                   </form>
               </div>
@@ -430,5 +430,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
