@@ -5,7 +5,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 const menuItems = [
-  { href: "/", label: "Dashboard" },
+  { href: "/", label: "Home" },
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/whitepaper", label: "White Paper" },
   { href: "/about", label: "About" },
@@ -21,7 +22,6 @@ const tools = [
     { href: "/creative-synthesis", label: "Creative Synthesis" },
     { href: "/adaptive-anticipation", label: "Adaptive Anticipation" },
     { href: "/emergent-inquiry", label: "Emergent Inquiry" },
-    { href: "/serendipity-engine", label: "Serendipity Engine" },
 ]
 
 const contactEmail = "gwen@evecount.com";
@@ -83,5 +83,3 @@ export function AppSidebar() {
     </aside>
   )
 }
-
-    

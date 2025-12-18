@@ -35,13 +35,11 @@ export async function saveAlgorithm(newSolution: AlgorithmicSolution) {
     }
 
     console.log('Algorithm saved successfully.');
-    // Return the new solution specifically so the client knows what to display
-    return { success: true, message: 'Algorithm saved successfully.', solution: newSolution };
+    // Return the full, updated list of solutions
+    return { success: true, message: 'Algorithm saved successfully.', solutions };
   } catch (error) {
     console.error('Failed to save algorithm:', error);
     const message = error instanceof Error ? error.message : 'An unknown error occurred.';
-    return { success: false, message: `Failed to save the algorithm: ${message}` };
+    return { success: false, message: `Failed to save the algorithm: ${message}`, solutions: await getSolutions() };
   }
 }
-
-    

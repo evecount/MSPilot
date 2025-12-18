@@ -103,8 +103,8 @@ export default function DashboardPage() {
             };
 
             const saveResult = await saveAlgorithm(newSolution);
-            if (saveResult.success && saveResult.solution) {
-                setSynthesizedSolution(saveResult.solution);
+            if (saveResult.success && saveResult.solutions) {
+                setSynthesizedSolution(newSolution);
                 setHumanLedTitle('');
                 setHumanLedDescription('');
             } else {
@@ -184,6 +184,8 @@ export default function DashboardPage() {
         if (!message.trim() || !activeConversation || isSendingMessage) return;
 
         const userMessage: ConversationMessage = { role: 'user', content: message };
+        
+        // This is the crucial change: create the final state *before* any async calls.
         const updatedConversation: ActiveConversation = {
             ...activeConversation,
             messages: [...activeConversation.messages, userMessage],
@@ -195,7 +197,7 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
 
         try {
-             const historyPayload = {
+            const historyPayload = {
                 topic: updatedConversation.topic,
                 messages: updatedConversation.messages,
             };
@@ -221,9 +223,12 @@ export default function DashboardPage() {
             };
 
             const saveResult = await saveAlgorithm(newSolution);
-            if (saveResult.success && saveResult.solution) {
-                setSynthesizedSolution(saveResult.solution);
-                const updatedHistory = conversationHistory.map(conv => conv.id === updatedConversation.id ? updatedConversation : conv);
+            if (saveResult.success && saveResult.solutions) {
+                setSynthesizedSolution(newSolution);
+                // Update history with the final, successful conversation
+                const updatedHistory = conversationHistory.map(conv => 
+                    conv.id === updatedConversation.id ? updatedConversation : conv
+                );
                 saveHistory(updatedHistory);
                 setActiveConversation(null); 
             } else {
@@ -237,12 +242,13 @@ export default function DashboardPage() {
             // Revert UI state on failure
             setActiveConversation(prev => {
                 if (prev) {
-                    return { ...prev, messages: prev.messages.slice(0, -1) };
+                    const revertedMessages = prev.messages.slice(0, -1);
+                    return { ...prev, messages: revertedMessages };
                 }
                 return null;
             });
 
-            alert(`Synthesis Failed: ${errorMessage}\n\nYour conversation progress has been saved. Please try your response again.`);
+            alert(`Synthesis Failed: ${errorMessage}\n\nPlease try your response again.`);
         } finally {
             setIsSendingMessage(false);
         }
@@ -451,5 +457,3 @@ export default function DashboardPage() {
     </div>
   )
 }
-
-    
