@@ -62,7 +62,7 @@ export default function AdaptiveAnticipationPage() {
         </p>
         <div style={{ border: '2px solid #000', padding: '1rem', margin: '1rem 0' }}>
             <p><strong>Core Principle:</strong> The algorithm of assistance: The most effective help is not just responsive, but predictive. It answers the question you haven’t yet asked.</p>
-            <p><strong>Cognitive Architecture:</strong> We can predict future intent by analyzing the trajectory of vectors over time. <code>ƒ(Vn) -&gt; Vn+1</code></p>
+            <p><strong>Cognitive Architecture:</strong> We can predict future intent by analyzing the trajectory of vectors over time. <code>ƒ(Vn) -> Vn+1</code></p>
         </div>
         
         <div className="brutalist-grid brutalist-grid-2-col">
@@ -98,7 +98,7 @@ export default function AdaptiveAnticipationPage() {
                   <div>
                     <h4>Intent Projection (Regression)</h4>
                     <p>The tool applies a regression function (f) to the sequence of vectors to predict the most probable next vector (Vₙ₊₁), effectively anticipating the user's next logical need or question.</p>
-                    <code>ƒ(V₁, V₂...Vₙ) -&gt; Vₙ₊₁</code>
+                    <code>ƒ(V₁, V₂...Vₙ) -> Vₙ₊₁</code>
                   </div>
               </div>
           </div>
