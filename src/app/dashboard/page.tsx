@@ -393,17 +393,17 @@ export default function DashboardPage() {
         </div>
           
         {synthesizedSolution && (
-            <div className="card" style={{ margin: '2rem 0' }}>
+            <div className="card" style={{ margin: '2rem 0', backgroundColor: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))' }}>
                 <h2>Algorithm Created Successfully!</h2>
                 <h3>#{synthesizedSolution.problemId}: {synthesizedSolution.title}</h3>
                 <p>{synthesizedSolution.description}</p>
-                <hr />
+                <hr style={{borderColor: 'hsl(var(--primary-foreground))'}} />
                 <h3>Mathematical Summation</h3>
                 {synthesizedSolution.summation.map((step, index) => {
                     const coreAlgo = CORE_ALGORITHMS.find(a => a.title.includes(step.title) || step.title.includes(a.title));
                     return (
-                        <div key={index} className="card" style={{margin: '1rem 0', backgroundColor: 'hsl(var(--background))'}}>
-                            <h4><Link href={coreAlgo?.href || '/dashboard'}>{step.title}</Link></h4>
+                        <div key={index} className="card" style={{margin: '1rem 0', backgroundColor: 'hsl(var(--background))', color: 'hsl(var(--foreground))'}}>
+                            <h4><Link href={coreAlgo?.href || '/dashboard'} style={{color: 'hsl(var(--foreground))'}}>{step.title}</Link></h4>
                             <p>{step.description}</p>
                             <code>{step.formula}</code>
                         </div>
