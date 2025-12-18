@@ -10,7 +10,9 @@ Adaptive is what because of what.
 
 Emergent is the exponent of creative with context and adaptive.
 
-Serendipity is what exists alongside what is that is akin to.
+Serendipity is what is shared between what is distant.
+
+> **A Note on "What":** The word "what" is used deliberately. It is an open invitation, a blank space for you to fill. It is where your definition goes. When you read "Comparative is what has instead of what," you are being prompted to think, "Profit is what revenue has instead of expenses." The entire framework is a tool for you to deconstruct your own world by substituting "what" with your own concepts.
 
 ---
 
@@ -74,7 +76,7 @@ True creation is not making something from nothing, but seeing the hidden connec
 
 Imagine a user desires a travel experience that is both `[ adventurous, rugged, remote ]` and `[ luxurious, comfortable, refined ]`. A simple average or blend of these two vectors might produce a new vector pointing towards "Glamping"—a concept that synthesizes the core desires of both inputs into a novel, coherent idea. MS Pilot uses this to generate creative itineraries, combining user preferences into a unique plan.
 
-#### 2.5 The Algorithm of Knowledge: Emergent Inquiry
+#### 2.5 The Algorithm of Knowledge: Paradoxical Inquiry
 
 The wisest answer is often a better question. This algorithm inverts the typical human-AI interaction. Instead of providing answers, it analyzes a topic vector to identify areas of ambiguity or low-density in the known vector space. It is a summation of the other algorithms, appearing as a simple extraction.
 
@@ -85,7 +87,7 @@ Internally, however, this is a multi-step synthesis of our other core algorithms
 2.  **Comparative Analysis:** It then compares this topic vector against its existing knowledge graph, identifying concepts that are similar (high cosine similarity), orthogonal, or contradictory. It looks for the "gaps"—the areas of low vector density.
 3.  **Creative & Adaptive Synthesis:** A truly insightful question often connects the user's topic to a related but distinct domain (`Creative Synthesis`) or anticipates where the user's inquiry might lead next (`Adaptive Anticipation`).
 
-The final output—the question—is an "extraction" from this complex analysis. The AI identifies a conceptual void and formulates a natural language query to probe it. This process treats knowledge not as a static possession, but as an emergent property of structured curiosity, which is demonstrated in the **Emergent Inquiry** tool by having the AI lead the dialogue to build a knowledge base from scratch.
+The final output—the question—is an "extraction" from this complex analysis. The AI identifies a conceptual void and formulates a natural language query to probe it. This process treats knowledge not as a static possession, but as an emergent property of structured curiosity, which is demonstrated in the **Paradoxical Inquiry** tool by having the AI lead the dialogue to build a knowledge base from scratch.
 
 #### 2.6 The Algorithm of Serendipity: Serendipity Engine
 If Creative Synthesis explores nearby vector combinations, Serendipity explores the distant, non-obvious connections. This algorithm deliberately maximizes the distance between a reference concept (`c_ref`) and a proposed solution (`c_prop`), while still ensuring some minimal, non-zero level of alignment (`cos(theta) > 0`).
@@ -104,8 +106,8 @@ This algorithm institutionalizes the "Aha!" moment by targeting high-value geome
 | **Comparative:** What has instead of what.                  | Relational Measurement                 | `cos(theta) = (u * v) / (||u|| * ||v||)`                          |
 | **Creative:** What is from whats.                           | Novelty Generation                     | `blend(c1, c2) -> c_n`                                           |
 | **Adaptive:** What because of what.                         | Intent Projection                      | `f(V1, V2...Vn) -> Vn+1`                                     |
-| **Emergent:** The exponent of creative with context and adaptive. | Structured Inquiry                     | `sum(C, R^n, cos(theta), f(Vn)) -> q`                           |
-| **Serendipity:** What exists alongside what is that is akin to. | Constrained Randomness                 | `argmax(d(c_ref, c_prop)) such that cos(theta) > epsilon`         |
+| **Paradoxical Inquiry:** What is now the what regardless of the original what... | Structured Inquiry                     | `sum(C, R^n, cos(theta), f(Vn)) -> q`                           |
+| **Serendipity:** What is shared between what is distant. | Constrained Randomness                 | `argmax(d(c_ref, c_prop)) such that cos(theta) > epsilon`         |
 
 These principles form a buildable architecture. We have shown how to represent concepts and how to operate on them. Now, we will revisit the very nature of that representation.
 
