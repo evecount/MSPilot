@@ -1,3 +1,4 @@
+
 export const CORE_ALGORITHMS = [
   {
     title: 'Dimensional Analysis',
@@ -7,7 +8,7 @@ export const CORE_ALGORITHMS = [
   },
   {
     title: 'Contextual Understanding',
-    description: 'Semantic Deconstruction: Separating literal meaning from subtext.',
+    description: 'Semantic Deconstruction: what because what exists before the next what',
     formula: 'f(x) -> { u, v }',
     href: '/contextualunderstanding'
   },
