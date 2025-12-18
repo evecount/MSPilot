@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -10,11 +11,10 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import spinnerContent from '@/lib/spinner-content.json';
 
 const SpontaneousConversationInputSchema = z.object({
-  topic: z
-    .string()
-    .describe('The random topic for the AI to start a conversation about.'),
+  topicId: z.string().describe('The ID of the topic selected from the spinner.'),
 });
 export type SpontaneousConversationInput = z.infer<typeof SpontaneousConversationInputSchema>;
 
@@ -24,34 +24,16 @@ const SpontaneousConversationOutputSchema = z.object({
 });
 export type SpontaneousConversationOutput = z.infer<typeof SpontaneousConversationOutputSchema>;
 
+// This flow now just retrieves pre-written content from the JSON file, making it reliable.
 export async function spontaneousConversation(input: SpontaneousConversationInput): Promise<SpontaneousConversationOutput> {
-  return spontaneousConversationFlow(input);
-}
+  const content = spinnerContent.find(item => item.id === input.topicId);
 
-const prompt = ai.definePrompt({
-  name: 'spontaneousConversationPrompt',
-  input: {schema: SpontaneousConversationInputSchema},
-  output: {schema: SpontaneousConversationOutputSchema},
-  prompt: `You are an AI that excels at starting deep and interesting conversations.
-
-You have been given the following random topic. Your task is to generate:
-1.  A single, thought-provoking opening question or a compelling statement to kickstart a dialogue with a human.
-2.  A list of 5-7 additional, related, and equally thought-provoking questions that can be flashed on screen while the user is "spinning the wheel".
-
-The user has just spun a wheel of topics and landed on this. Make your opening line engaging and open-ended. The random questions should be diverse and interesting.
-
-Topic: {{{topic}}}
-`,
-});
-
-const spontaneousConversationFlow = ai.defineFlow(
-  {
-    name: 'spontaneousConversationFlow',
-    inputSchema: SpontaneousConversationInputSchema,
-    outputSchema: SpontaneousConversationOutputSchema,
-  },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  if (!content) {
+    throw new Error(`Content for topic ID "${input.topicId}" not found.`);
   }
-);
+
+  return {
+    openingLine: content.openingLine,
+    randomQuestions: content.randomQuestions,
+  };
+}

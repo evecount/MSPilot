@@ -1,0 +1,63 @@
+
+[
+    {
+        "id": "travel",
+        "topic": "Travel (Airbnb)",
+        "openingLine": "If you could design the perfect weekend getaway that balances adventure and relaxation, what's the one non-negotiable experience it would have to include?",
+        "randomQuestions": [
+            "How does 'place' influence 'experience'?",
+            "What is the line between tourism and exploration?",
+            "Can an algorithm truly capture the feeling of a place?",
+            "What makes a travel experience 'authentic'?",
+            "How do we balance discovery with over-tourism?"
+        ]
+    },
+    {
+        "id": "logistics",
+        "topic": "Logistics (DHL)",
+        "openingLine": "The 'Traveling Salesman Problem' is famously complex. If you had to explain the challenge of finding the most efficient delivery route to a five-year-old, what would you say?",
+        "randomQuestions": [
+            "Is the shortest path always the best path?",
+            "How do you optimize a system that is constantly changing?",
+            "What is the relationship between efficiency and resilience?",
+            "Can a perfect system be fragile?",
+            "How does a small delay ripple through a large network?"
+        ]
+    },
+    {
+        "id": "retail",
+        "topic": "Retail",
+        "openingLine": "Beyond just purchase history, what's one subtle, almost unconscious signal that could predict what a customer truly wants, even before they know it themselves?",
+        "randomQuestions": [
+            "Is personalization a service or a surveillance tool?",
+            "What is the 'shape' of a customer's desire?",
+            "How do you recommend something novel without being irrelevant?",
+            "Can we predict desire, or only react to it?",
+            "Where is the line between helping and manipulating?"
+        ]
+    },
+    {
+        "id": "real_estate",
+        "topic": "Real Estate",
+        "openingLine": "Gentrification is a powerful, often controversial force. What is a single, key indicator that a neighborhood is on the cusp of transformation, for better or worse?",
+        "randomQuestions": [
+            "What is the 'value' of a community?",
+            "How do data points translate to human impact?",
+            "Can growth be equitable?",
+            "What does a city's 'health' look like in data?",
+            "Who benefits from urban change, and who is left behind?"
+        ]
+    },
+    {
+        "id": "finance",
+        "topic": "Finance",
+        "openingLine": "A company's value is more than its balance sheet; it includes intangible assets like 'brand perception' and 'market trust.' How would you even begin to mathematically quantify something as abstract as 'trust'?",
+        "randomQuestions": [
+            "What is the algorithm of a 'brand'?",
+            "How do you measure the value of something that can't be touched?",
+            "Is market sentiment a pattern or just noise?",
+            "Can 'value' be truly objective?",
+            "How does a story translate into shareholder value?"
+        ]
+    }
+]

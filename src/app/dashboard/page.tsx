@@ -9,7 +9,7 @@ import { AppSidebar } from '@/components/app-sidebar';
 import { saveAlgorithm } from '@/app/serendipity-engine/actions';
 import type { AlgorithmicSolution, SynthesizedAlgorithm } from '@/lib/types';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
-import { spinnerTopics } from '@/lib/spinner-topics';
+import spinnerContent from '@/lib/spinner-content.json';
 
 
 type ConversationMessage = {
@@ -28,7 +28,7 @@ export default function DashboardPage() {
     const [message, setMessage] = useState('');
     const [isStartingConversation, setIsStartingConversation] = useState(false);
     const [isSendingMessage, setIsSendingMessage] = useState(false);
-    const [spinningContent, setSpinningContent] = useState('Click to Start');
+    const [spinningContent, setSpinningContent] = useState<{ id: string, topic: string }>({ id: '', topic: 'Click to Start' });
     const [isSpinning, setIsSpinning] = useState(false);
     const spinInterval = useRef<NodeJS.Timeout | null>(null);
     
@@ -118,7 +118,7 @@ export default function DashboardPage() {
     };
 
 
-    const stopSpinningAndStartConversation = useCallback(async (finalTopic: string) => {
+    const stopSpinningAndStartConversation = useCallback(async (finalTopic: {id: string, topic: string}) => {
         setIsSpinning(false);
         if (spinInterval.current) {
             clearInterval(spinInterval.current);
@@ -130,10 +130,10 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
 
         try {
-            const output: SpontaneousConversationOutput = await spontaneousConversation({ topic: finalTopic });
+            const output: SpontaneousConversationOutput = await spontaneousConversation({ topicId: finalTopic.id });
             const newConversation: ActiveConversation = {
                 id: new Date().toISOString(),
-                topic: finalTopic,
+                topic: finalTopic.topic,
                 messages: [{ role: 'bot', content: output.openingLine }],
             };
             setActiveConversation(newConversation);
@@ -154,8 +154,8 @@ export default function DashboardPage() {
         setSynthesizedSolution(null);
         
         spinInterval.current = setInterval(() => {
-            const randomTopic = spinnerTopics[Math.floor(Math.random() * spinnerTopics.length)];
-            setSpinningContent(randomTopic);
+            const randomContent = spinnerContent[Math.floor(Math.random() * spinnerContent.length)];
+            setSpinningContent({ id: randomContent.id, topic: randomContent.topic });
         }, 150);
     };
 
@@ -189,10 +189,6 @@ export default function DashboardPage() {
         };
         
         setActiveConversation(updatedConversation);
-        
-        const updatedHistory = conversationHistory.map(conv => conv.id === updatedConversation.id ? updatedConversation : conv);
-        saveHistory(updatedHistory);
-        
         setMessage('');
         setIsSendingMessage(true);
         setSynthesizedSolution(null);
@@ -225,6 +221,8 @@ export default function DashboardPage() {
             const saveResult = await saveAlgorithm(newSolution);
             if (saveResult.success && saveResult.solution) {
                 setSynthesizedSolution(saveResult.solution);
+                const updatedHistory = conversationHistory.map(conv => conv.id === updatedConversation.id ? updatedConversation : conv);
+                saveHistory(updatedHistory);
                 setActiveConversation(null); 
             } else {
                  throw new Error(saveResult.message || 'Failed to save algorithm.');
@@ -251,7 +249,7 @@ export default function DashboardPage() {
             return <Loader2 className="animate-spin" />;
         }
         if (isSpinning) {
-            return spinningContent;
+            return spinningContent.topic;
         }
         return "Click to Start";
     };
