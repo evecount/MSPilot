@@ -32,5 +32,3 @@ export type AlgorithmicSolution = {
   synthesizedAlgorithm: SynthesizedAlgorithm;
   sourceHistory: any;
 };
-
-    

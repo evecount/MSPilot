@@ -104,14 +104,17 @@ export default function DashboardPage() {
 
         try {
             const result: ProposeSummationOutput = await proposeSummation({ title: humanLedTitle, description: humanLedDescription });
-            setSynthesizedSolution(result);
+            
+            const problemId = Date.now();
+            const finalSolution: SynthesizedAlgorithm = { ...result, problemId };
+            setSynthesizedSolution(finalSolution);
 
             const newConversation: Omit<Conversation, 'id'> = {
                 userId: user.uid,
                 topic: `Human-led: ${humanLedTitle}`,
                 userResponse: humanLedDescription,
                 timestamp: new Date().toISOString(),
-                synthesizedAlgorithm: result
+                synthesizedAlgorithm: finalSolution
             };
 
             const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
@@ -216,7 +219,9 @@ export default function DashboardPage() {
               history: JSON.stringify(historyPayload),
             });
 
-            setSynthesizedSolution(result);
+            const problemId = Date.now();
+            const finalSolution: SynthesizedAlgorithm = { ...result, problemId };
+            setSynthesizedSolution(finalSolution);
             setActiveConversation(null); 
 
             // Save to Firestore
@@ -225,7 +230,7 @@ export default function DashboardPage() {
                 topic: updatedConversation.topic, // This is the Question
                 userResponse: userMessage.content, // This is the Answer
                 timestamp: new Date().toISOString(),
-                synthesizedAlgorithm: result // This is the Algorithm
+                synthesizedAlgorithm: finalSolution // This is the Algorithm
             };
 
             const docRef = await addDoc(collection(firestore, "conversations"), newConversation);
@@ -328,15 +333,15 @@ export default function DashboardPage() {
                     <h3>Topic: {activeConversation.topic}</h3>
                   </div>
                   <p>Let's explore this idea together to find and solve a problem.</p>
-                  <div style={{ height: '400px', overflowY: 'auto', border: '1px solid #fff', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: '#000', color: '#fff' }}>
+                  <div style={{ height: '400px', overflowY: 'auto', border: '1px solid hsl(var(--foreground))', borderRadius: 'var(--radius)', padding: '0.5rem', marginBottom: '1rem', backgroundColor: 'hsl(var(--background))', color: 'hsl(var(--foreground))' }}>
                       {activeConversation.messages.map((msg, index) => (
                           <div key={index} style={{ marginBottom: '1rem', clear: 'both', overflow: 'auto' }}>
                               <div style={{
                                   padding: '0.5rem 1rem',
-                                  border: '1px solid #444',
+                                  border: '1px solid hsl(var(--border))',
                                   borderRadius: 'var(--radius)',
-                                  backgroundColor: msg.role === 'user' ? '#333' : '#111',
-                                  color: '#fff',
+                                  backgroundColor: msg.role === 'user' ? 'hsl(var(--primary))' : 'hsl(var(--card))',
+                                  color: msg.role === 'user' ? 'hsl(var(--primary-foreground))' : 'hsl(var(--card-foreground))',
                                   float: msg.role === 'user' ? 'right' : 'left',
                                   maxWidth: '80%',
                               }}>

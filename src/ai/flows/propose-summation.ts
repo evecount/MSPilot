@@ -26,7 +26,6 @@ const SummationStepSchema = z.object({
 });
 
 const ProposeSummationOutputSchema = z.object({
-  problemId: z.number().describe("A unique numeric identifier for this problem/solution, like 45, 101, etc."),
   title: z.string().describe("A compelling, descriptive title for the newly synthesized algorithm/problem."),
   description: z.string().describe("A brief, one-sentence description of what this new algorithm does."),
   summation: z.array(SummationStepSchema).describe("The step-by-step breakdown of the algorithm, with each step referencing a core MS Pilot algorithm."),
@@ -50,7 +49,6 @@ const prompt = ai.definePrompt({
   Analyze the user's problem below. Propose a series of steps (a summation) that would solve this problem. For each step, you must:
   1. Choose the most appropriate core MS Pilot algorithm.
   2. Provide the title, a clear description of the step, and the formal mathematical formula.
-  3. Assign a random, unique Problem ID between 1 and 1000.
 
   The final output should be a complete, well-defined process that translates the user's intent into a structured algorithm.
 

@@ -25,7 +25,6 @@ const SummationStepSchema = z.object({
 });
 
 const SerendipityEngineOutputSchema = z.object({
-  problemId: z.number().describe("A unique numeric identifier for this problem/solution, like 45, 101, etc."),
   title: z.string().describe("A compelling, descriptive title for the newly synthesized algorithm/problem."),
   description: z.string().describe("A brief, one-sentence description of what this new algorithm does."),
   summation: z.array(SummationStepSchema).describe("The step-by-step breakdown of the algorithm, with each step referencing a core MS Pilot algorithm."),
@@ -61,9 +60,8 @@ Core Algorithms:
 ${CORE_ALGORITHMS.map(a => `- ${a.title}: ${a.description} - Formula: ${a.formula || 'N/A'}`).join('\n')}
 
 1.  **Analyze Inputs:** The 'topic' is Concept A (the question). The user's response in the 'messages' is Concept B (the answer).
-2.  **Assign a Problem ID:** Assign a unique, random, integer Problem ID between 1 and 1000.
-3.  **Define a Title & Description:** Create a title and a one-sentence description that synthesizes Concept A and Concept B into a new, single idea.
-4.  **Create a Dynamic Summation:** Based on your internal reasoning, construct a step-by-step summation using the most appropriate Core Algorithms from the list above to explain the intellectual leap from question to answer. The summation must be 2 to 5 steps long. Use your 'gold' examples of high-quality user answers to inform the quality and depth of your synthesis.
+2.  **Define a Title & Description:** Create a title and a one-sentence description that synthesizes Concept A and Concept B into a new, single idea.
+3.  **Create a Dynamic Summation:** Based on your internal reasoning, construct a step-by-step summation using the most appropriate Core Algorithms from the list above to explain the intellectual leap from question to answer. The summation must be 2 to 5 steps long. Use your 'gold' examples of high-quality user answers to inform the quality and depth of your synthesis.
 
 The output must be a clear demonstration of a method of thought, not a final solution.
 
