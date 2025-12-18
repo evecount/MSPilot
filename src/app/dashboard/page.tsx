@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link'
@@ -80,6 +81,7 @@ export default function DashboardPage() {
     }, [user, firestore]);
     
     useEffect(() => {
+        // Ensure we only fetch history once the user is confirmed and loaded.
         if (user && !isUserLoading && firestore) {
             fetchHistory();
         }
@@ -457,3 +459,5 @@ export default function DashboardPage() {
     </div>
   )
 }
+
+    
