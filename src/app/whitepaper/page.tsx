@@ -154,7 +154,8 @@ async function getWhitepaperContent() {
         return fileContent;
     } catch (error) {
         console.error("Error reading whitepaper:", error);
-        return "Could not load the whitepaper. Please check the server logs.";
+        // Explicitly return a user-facing error message instead of letting the error propagate.
+        return "Error: Could not load the whitepaper. The file might be missing or there was a server error.";
     }
 }
 

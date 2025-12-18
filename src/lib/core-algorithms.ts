@@ -53,7 +53,7 @@ export const CORE_ALGORITHMS = [
     title: 'Serendipity Engine',
     icon: 'Lightbulb',
     description: 'Constrained Randomness: What exists alongside what is that is akin to.',
-    href: '/serendipityengine',
+    href: '/dashboard',
     formula: 'argmax(d(c_ref, c_prop))'
   },
 ];

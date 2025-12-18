@@ -1,4 +1,5 @@
 
+
 'use server';
 
 /**
@@ -10,7 +11,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import {z} from 'zod';
 import { CORE_ALGORITHMS } from '@/lib/core-algorithms';
 
 const SerendipityEngineInputSchema = z.object({

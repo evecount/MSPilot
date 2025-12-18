@@ -6,7 +6,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Loader2 } from 'lucide-react'
 import { spontaneousConversation, type SpontaneousConversationOutput } from '@/ai/flows/spontaneous-conversation';
 import { AppSidebar } from '@/components/app-sidebar';
-import { saveAlgorithm } from '@/app/serendipity-engine/actions';
+import { saveAlgorithm } from '@/app/serendipityengine/actions';
 import type { AlgorithmicSolution, SynthesizedAlgorithm } from '@/lib/types';
 import { proposeSummation, type ProposeSummationOutput } from '@/ai/flows/propose-summation';
 import { serendipityEngine, type SerendipityEngineOutput } from '@/ai/flows/serendipity-engine';
