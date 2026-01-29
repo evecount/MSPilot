@@ -1,7 +1,9 @@
 
 'use client';
 
+import { useState } from "react";
 import { AppSidebar } from "@/components/AppSidebar";
+import { numpyTranslator, type NumpyTranslatorOutput } from "@/ai/flows/numpy-translator";
 
 const translations = [
     {
@@ -55,16 +57,88 @@ const translations = [
 ];
 
 export default function NumpyTranslationPage() {
+  const [formulaInput, setFormulaInput] = useState('cos(u, v)');
+  const [translationResult, setTranslationResult] = useState<NumpyTranslatorOutput | null>(null);
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleTranslate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formulaInput.trim()) {
+      setError("Please enter a formula to translate.");
+      return;
+    }
+
+    setIsTranslating(true);
+    setTranslationResult(null);
+    setError(null);
+
+    try {
+      const result = await numpyTranslator({ formula: formulaInput });
+      setTranslationResult(result);
+    } catch (err) {
+      console.error(err);
+      const errorMessage = err instanceof Error ? err.message : "An unknown error occurred.";
+      setError(`Failed to get translation: ${errorMessage}`);
+    } finally {
+      setIsTranslating(false);
+    }
+  };
+
+
   return (
     <div className="app-container">
       <AppSidebar />
       <main>
         <h1>NumPy Translation: From Concept to Code</h1>
         <p>
-            NumPy is specifically designed to make the translation from linear algebra to code very intuitive. Most common linear algebra operations have direct equivalents in NumPy, either as operators or functions. This page is a guide to that translation.
+            This page is a guide for translating linear algebra concepts into executable NumPy code. Use the tool below to translate your own formulas or explore the reference guide.
         </p>
         
+        <div className="card" style={{margin: '1.5rem 0'}}>
+          <h3>Interactive Algorithm Translator</h3>
+          <form onSubmit={handleTranslate} style={{border: 'none', padding: 0, boxShadow: 'none'}}>
+            <div style={{marginBottom: '1rem'}}>
+              <label htmlFor="formulaInput">Enter a formula from an MS Pilot algorithm:</label>
+              <input
+                id="formulaInput"
+                type="text"
+                value={formulaInput}
+                onChange={(e) => setFormulaInput(e.target.value)}
+                placeholder="e.g., cos(u, v), Aᵀ, ||v - u||"
+              />
+            </div>
+            <button type="submit" disabled={isTranslating} style={{width: '100%'}}>
+              {isTranslating ? "Translating..." : "Translate to NumPy"}
+            </button>
+          </form>
+
+          {isTranslating && <div className="spinner" style={{margin: '2rem auto', position: 'relative', height: '40px'}}></div>}
+          
+          {error && (
+            <div className="card" style={{marginTop: '1rem', backgroundColor: 'hsl(var(--destructive) / 0.1)', color: 'hsl(var(--destructive-foreground))'}}>
+              <p><strong>Error:</strong> {error}</p>
+            </div>
+          )}
+
+          {translationResult && (
+            <div style={{marginTop: '1.5rem'}}>
+              <h4>Translation Result</h4>
+              <div className="card" style={{backgroundColor: 'hsl(var(--background))'}}>
+                  <p><strong>Operation:</strong> {translationResult.operationName}</p>
+                  <hr/>
+                  <h5>NumPy Code</h5>
+                  <code>{translationResult.numpyCode}</code>
+                  <hr/>
+                  <h5>Explanation</h5>
+                  <p>{translationResult.explanation}</p>
+              </div>
+            </div>
+          )}
+        </div>
+
         <div className="card" style={{ marginTop: '1.5rem' }}>
+            <h3>Reference Guide</h3>
             {translations.map((item, index) => (
                 <div key={item.title} style={{ borderBottom: index < translations.length - 1 ? '2px solid hsl(var(--border))' : 'none', padding: '1.5rem 0' }}>
                     <h3>{item.title}</h3>
