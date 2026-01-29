@@ -129,8 +129,11 @@ export default function NumpyTranslationPage() {
                   <h5>NumPy Code</h5>
                   <code>{translationResult.numpyCode}</code>
                   <hr/>
-                  <h5>Explanation</h5>
-                  <p>{translationResult.explanation}</p>
+                  <h5>Linear Algebra Explanation</h5>
+                  <p>{translationResult.linearAlgebraExplanation}</p>
+                  <hr/>
+                  <h5>MS Pilot Conceptual Explanation</h5>
+                  <p>{translationResult.conceptualExplanation}</p>
               </div>
             </div>
           )}
