@@ -48,4 +48,10 @@ export const CORE_ALGORITHMS = [
     formula: 'IF p THEN q',
     href: '/logicalreasoning'
   },
+  {
+    title: 'NumPy Translation',
+    description: 'From Concept to Code: How to implement vector operations in Python.',
+    formula: 'A @ B',
+    href: '/numpy-translation'
+  },
 ];
