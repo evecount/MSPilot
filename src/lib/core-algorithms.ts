@@ -2,49 +2,49 @@
 export const CORE_ALGORITHMS = [
   {
     title: 'Dimensional Analysis',
-    description: 'Concept Definition: What is what based on many whats.',
+    description: 'Concept Definition: Translates abstract concepts into measurable, high-dimensional vectors.',
     formula: 'C -> Rⁿ',
     href: '/dimensionalanalysis'
   },
   {
     title: 'Contextual Understanding',
-    description: 'Semantic Deconstruction: What because what exists before the next what.',
+    description: 'Semantic Deconstruction: Analyzes context and sequence to separate literal meaning from subtext.',
     formula: 'f(x) -> { u, v }',
     href: '/contextualunderstanding'
   },
   {
     title: 'Comparative Analysis',
-    description: 'Relational Measurement: What has instead of what.',
+    description: 'Relational Measurement: Quantifies the relationship between concepts by measuring the "distance" or "angle" between their vectors.',
     formula: 'cos(u, v)',
     href: '/comparativeanalysis'
   },
   {
     title: 'Creative Synthesis',
-    description: 'Novelty Generation: What is from whats.',
+    description: 'Novelty Generation: Blends distinct concepts to generate novel ideas or solutions.',
     formula: 'blend(c₁, c₂) -> cₙ',
     href: '/creativesynthesis'
   },
   {
     title: 'Adaptive Anticipation',
-    description: 'Intent Projection: What because of what as what being the reason to make it a valid what.',
+    description: 'Intent Projection: Predicts future states or user intent by analyzing the trajectory of vectors over time.',
     formula: 'ƒ(V₁, V₂...Vₙ) -> Vₙ₊₁',
     href: '/adaptiveanticipation'
   },
   {
     title: 'Paradoxical Inquiry',
-    description: 'Structured Inquiry: What is now the what regardless of the original what, based on other unrelated whats that still make them whats to the what from an unknown but related what.',
+    description: 'Structured Inquiry: Builds a knowledge graph by asking insightful, probing questions to explore a topic\'s boundaries and connections.',
     formula: 'Σ(c, Rⁿ, cos(θ)) -> [q₁, q₂, ...]',
     href: '/paradoxicalinquiry'
   },
   {
     title: 'Serendipity Engine',
-    description: 'Constrained Randomness: What is shared between what is distant.',
+    description: 'Constrained Randomness: Discovers non-obvious connections by searching for concepts that are geometrically distant but share subtle similarities.',
     formula: 'argmax(d(c_ref, c_prop))',
     href: '/serendipityengine'
   },
   {
     title: 'Logical Reasoning',
-    description: 'Symbolic Deduction: What is decided is the what regardless of other whats available, based on what has been definied as what.',
+    description: 'Symbolic Deduction: Applies a set of pre-defined rules to a given context to arrive at a logical conclusion.',
     formula: 'IF p THEN q',
     href: '/logicalreasoning'
   },
