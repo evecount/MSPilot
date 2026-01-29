@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from "react";
@@ -160,7 +159,7 @@ export default function NumpyTranslationPage() {
         <div className="card" style={{ marginTop: '1.5rem' }}>
             <h3>Why This Matters</h3>
             <p>
-                This direct mapping is one of the primary reasons NumPy is so powerful. It allows you to write code that closely resembles the mathematical expressions you're working with. The algorithms we synthesize in MS Pilot, which are defined by their mathematical summations (e.g., <code>cos(u, v)</code>), can be directly implemented using these NumPy operations.
+                This direct mapping is the bridge from theory to practice. It means the conceptual algorithms we co-create in MS Pilot are not just abstract ideas. Each mathematical formula in a 'summation' can be directly translated into a line of NumPy code. This allows you to take the algorithms you synthesize here and implement them directly in computational environments like Jupyter or Google Colab notebooks, turning abstract reasoning into executable analysis.
             </p>
         </div>
 
